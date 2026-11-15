@@ -23,7 +23,7 @@ redirect_from:
 Here is **Yiting Lin（林一挺）**.
 I am currently a research assistant at Beijing Normal-Hong Kong Baptist University (BNBU), advised by [Prof. Donglong CHEN](https://staff.uic.edu.cn/donglongchen/en), within Guangdong Provincial/Zhuhai Key Laboratory of Interdisciplinary Research and Application for Data Science. I am also a PI (Teaching and Research Position/Research Assistant) in [Prof. Wenbin Cheng](https://jsjxy.zsc.edu.cn/szdw/szdwzg/1dje8dg8bfln5.shtml)'s postgraduate research team at University of Electronic Science and Technology of China, Zhongshan Institute. 
 
-I have published over 40 papers since 2022. I have authored 12 highly cited papers according to the Essential Science Indicators (ESI), and 5 hot paper according to the ESI. I have served as a peer reviewer for prestigious journals including IEEE TIFS, IEEE TDSC, IEEE TMM, IEEE TIP, IEEE TCSVT, IEEE TCYB, IEEE TSMC-S, IEEE TCAS-I, IEEE TCAS-II, IEEE TBD, IEEE TII, IEEE TCE, IEEE TIE, ACM TOMM, etc., as well as for publications by  academic publishers such as Elsevier, Springer Nature, Wiley, IOP Publishing, Taylor&Francis, MDPI, etc.
+I have published over 50 papers since 2022. I have authored 12 highly cited papers according to the Essential Science Indicators (ESI), and 5 hot paper according to the ESI. I have served as a peer reviewer for prestigious journals including IEEE TIFS, IEEE TDSC, IEEE TMM, IEEE TIP, IEEE TCSVT, IEEE TCYB, IEEE TSMC-S, IEEE TCAS-I, IEEE TCAS-II, IEEE TBD, IEEE TII, IEEE TCE, IEEE TIE, ACM TOMM, etc., as well as for publications by  academic publishers such as Elsevier, Springer Nature, Wiley, IOP Publishing, Taylor&Francis, MDPI, etc.
 
 If you are interested in any aspect of me, I am always open to discussions and collaborations. Feel free to reach out to me at - YitingLin [at] ieee.org
 
@@ -33,6 +33,7 @@ Real-time data: <a href='https://scholar.google.com/citations?user=yh9vRvQAAAAJ'
 
 ## 🔍 Masterpiece
 * 👍 **Main Representative Publications**
+   * <span style="color: red;">[NEW]</span> Lin, Y.; Chen, D.; Zhang, Y.; Li, Y.; Erkan, U.; Toktas, A.; Gao, S. Beyond the Trade-off: Rate-Efficient and Quality-Preserving Encryption-Embedded Frequency-Domain Image Compression. Information Processing & Management 2027, 64 (2), 105277. [🌏](https://doi.org/10.1016/j.ipm.2026.105277)
    * 🔥 <span style="color: red;">ESI Hot Paper</span>🏆 <span style="color: green;">ESI Highly Cited Paper</span> Lin, Y.; Wei, Y.; Chen, D.; Li, Y.; Erkan, U.; Toktas, A.; Gao, S.; Zhang, Y. Cryptanalysis and Improvement of a Video Cryptosystem via Chaos and S-Box. ACM Transactions on Multimedia Computing, Communications, and Applications 2026, 22(6), 1–28. [🌏](https://doi.org/10.1145/3808699)
    * 🔥 <span style="color: red;">ESI Hot Paper</span>🏆 <span style="color: green;">ESI Highly Cited Paper</span> Lin, Y.; Liao, Y.; Zeng, W.; Wei, Y.; Chen, D.; Yuan, X.; Li, Y.; Erkan, U.; Toktas, A.; Zhang, C.; Zhang, Y.; Gao, S. 3D Non-Degenerate Hyperchaos: Design, Analysis, and Application in Image Encryption. IEEE Transactions on Consumer Electronics. 2026, Early Access.[🌏](https://doi.org/10.1109/tce.2026.3672135.)
    * 🔥 <span style="color: red;">ESI Hot Paper</span>🏆 <span style="color: green;">ESI Highly Cited Paper</span>👉 Lin Y, Xie Z, Chen T, Cheng X, Wen H. Image privacy protection scheme based on high-quality reconstruction DCT compression and nonlinear dynamics. Expert Systems with Applications. 2024;257:124891. 🔯 (**Computer Academy of Guangdong Outstanding Research Papers**-Third Prize-2025) [📖](http://www.yitinglin.top/publication/Image%20privacy%20protection%20scheme%20based%20on%20high-quality%20reconstruction%20DCT%20compression%20and%20nonlinear%20dynamics)
@@ -94,6 +95,10 @@ Alumni (University of Electronic Science and Technology of China):
 * Xinyu Yang, Mphil 2023.9-2026.8, Jobs at Beijing Kuaishou Technology Co., Ltd.​. (Under Prof. Wenbin Cheng)
 
 ## 📢 NEWS
+[48] Yiting Lin; Donglong Chen; Yong Zhang; Yupeng Li; Ugur Erkan; Abdurrahim Toktas; Suo Gao. Beyond the Trade-off: Rate-Efficient and Quality-Preserving Encryption-Embedded Frequency-Domain Image Compression. Information Processing & Management 2027, 64 (2), 105277. https://doi.org/10.1016/j.ipm.2026.105277
+
+[47] Yiting Lin; Xiyuan Cheng; Wenbin Cheng. Cryptanalysis and Improvement of Hyperchaotic Image Cryptosystem via S-Box and RSA. Eur. Phys. J. Plus 2026, 141 (11). https://doi.org/10.1140/epjp/s13360-026-08497-5 
+
 [46] Yiting Lin; Donglong Chen. Cryptanalysis and Improvement of a Robust Image Encryption Method Based on DNA Nucleotide Randomness. Inscrypt 2026. Lecture Notes in Computer Science, 2026, 557–570. https://doi.org/10.1007/978-981-92-7675-2_27
 
 [45] 🐲 [Invited Paper] 🐲 Yiting Lin; Xiyuan Cheng; Yaokang Li; Yunan Wei; Wenbin Cheng. Cryptanalysis of Image Cryptosystem via Finite-Time Projective Synchronization in Fractional-Order Inertial Memristive Neural Networks. Fractal Fract. 2026, 10 (11), 770. https://doi.org/10.3390/fractalfract10110770
