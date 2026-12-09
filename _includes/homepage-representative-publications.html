@@ -1,0 +1,25 @@
+{%- assign homepage_lang = page.lang | default: 'en' -%}
+{%- assign homepage_text = site.data.homepage.labels[homepage_lang] -%}
+{%- for group in site.data.homepage.representative_publications %}
+  <h3>{{ homepage_text[group.heading] }}</h3>
+  <ul>
+    {%- for selected in group.papers %}
+      {%- assign paper = site.publications | where: 'doi', selected.doi | first -%}
+      {%- if paper %}
+        {%- assign paper_title = paper.title | remove: '[ESI Hot Paper]' | remove: '[ESI Highly Cited Paper]' | strip %}
+        <li>
+          {% if selected.new %}<strong>{{ homepage_text.new }}</strong> · {% endif %}
+          {%- if group.full_citation and paper.citation %}
+            {{ paper.citation | split: 'https://doi.org/' | first | strip | escape }}
+          {%- else %}
+            {{ paper_title | escape }}{% if paper.venue %}. <em>{{ paper.venue | escape }}</em>{% endif %}
+          {%- endif -%}
+          {% include publication-labels.html publication=paper %}
+          {% if selected.award %} · {{ selected.award[homepage_lang] | escape }}{% endif %}
+          · <a href="{{ paper.url | relative_url | escape }}" aria-label="{{ homepage_text.publication_details }}: {{ paper_title | escape }}">{{ homepage_text.publication_details }}</a>
+        </li>
+      {%- endif %}
+    {%- endfor %}
+  </ul>
+{%- endfor %}
+<p><a href="{{ site.author.orcid | replace_first: 'http://', 'https://' | escape }}">{{ homepage_text.orcid }}</a></p>

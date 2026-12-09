@@ -6,6 +6,9 @@ permalink: /publication/Secure Optical Image Communication Using Double Random T
 excerpt: 'IF:2.25  SCIE  JCR-Q2  中科院4区  EI  \(2022\)'
 date: 2022-12-30
 venue: 'IEEE Photonics Journal'
+doi: 10.1109/jphot.2022.3233129
+publication_year: 2023
+esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Secure Optical Image Communication Using Double Random Transformation and Memristive Chaos.pdf'
 citation: 'Wen, H., Wu, J., Ma, L., Liu, Z., Lin, Y., Zhou, L., Jian, H., Lin, W., Liu, L., Zheng, T., & Zhang, C. (2023). Secure Optical Image Communication Using Double Random Transformation and Memristive Chaos. In IEEE Photonics Journal (Vol. 15, Issue 1, pp. 1–11). Institute of Electrical and Electronics Engineers (IEEE). https://doi.org/10.1109/jphot.2022.3233129

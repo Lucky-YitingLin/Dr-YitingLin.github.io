@@ -23,6 +23,9 @@
 {% else %}
   {% assign title = post.title %}
 {% endif %}
+{% if post.collection == "publications" %}
+  {% assign title = title | remove: "[ESI Hot Paper]" | remove: "[ESI Highly Cited Paper]" | strip %}
+{% endif %}
 
 <div class="{{ include.type | default: "list" }}__item">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
@@ -53,7 +56,8 @@
         {% if post.collection == 'teaching' %}
           <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif post.collection == 'publications' %}
-          <p>{{ published_in_label }} <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% assign publication_date_year = post.date | date: "%Y" %}
+          <p>{{ published_in_label }} <cite>{{ post.venue | strip | escape }}</cite>, {{ post.publication_year | default: publication_date_year }}{% include publication-labels.html publication=post %}{% if post.doi %} · <a href="https://doi.org/{{ post.doi | escape }}">DOI</a>{% endif %}</p>
         {% elsif post.date %}
          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[page_locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}

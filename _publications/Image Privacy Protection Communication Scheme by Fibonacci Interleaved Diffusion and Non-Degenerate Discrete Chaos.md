@@ -6,6 +6,7 @@ permalink: /publication/Image Privacy Protection Communication Scheme by Fibonac
 excerpt: 'IF:2.0  SCIE  JCR-Q2  中科院3区  \(2025\)'
 date: 2025-07-25
 venue: 'Entropy '
+doi: 10.3390/e27080790
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Image Privacy Protection Communication Scheme by Fibonacci Interleaved Diffusion and Non-Degenerate Discrete Chaos.pdf'
 citation: 'Xie, Z., Xie, W., Cheng, X., Yuan, Z., Cheng, W., & Lin, Y. (2025). Image Privacy Protection Communication Scheme by Fibonacci Interleaved Diffusion and Non-Degenerate Discrete Chaos. Entropy, 27(8), 790. https://doi.org/10.3390/e27080790

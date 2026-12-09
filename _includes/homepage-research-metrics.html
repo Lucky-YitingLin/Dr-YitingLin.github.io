@@ -1,0 +1,17 @@
+{%- assign homepage_lang = page.lang | default: 'en' -%}
+{%- assign homepage_text = site.data.homepage.labels[homepage_lang] -%}
+{%- assign research_metrics = site.data.homepage.research_metrics -%}
+{%- if site.google_scholar_stats_use_cdn -%}
+  {%- assign scholar_data_url = 'https://cdn.jsdelivr.net/gh/' | append: site.repository | append: '@google-scholar-stats/' -%}
+{%- else -%}
+  {%- assign scholar_data_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/' -%}
+{%- endif -%}
+{%- assign citations_url = scholar_data_url | append: 'gs_data_shieldsio.json' | url_encode -%}
+{%- assign h_index_url = scholar_data_url | append: 'gs_data_shieldsio_hindex.json' | url_encode -%}
+<p class="homepage-research-metrics">
+  {{ homepage_text.research_metrics }}<span aria-hidden="true">{% if homepage_lang == 'zh' %}：{% else %}:{% endif %}</span>
+  <a href="{{ site.author.googlescholar | escape }}"><img alt="{{ homepage_text.citations | escape }}" src="https://img.shields.io/endpoint?url={{ citations_url }}&amp;logo=Google%20Scholar&amp;labelColor=f6f6f6&amp;color=9cf&amp;style=flat&amp;label={{ homepage_text.citations | url_encode }}"></a>
+  <a href="{{ site.author.googlescholar | escape }}"><img alt="{{ homepage_text.h_index | escape }}" src="https://img.shields.io/endpoint?url={{ h_index_url }}&amp;logo=Google%20Scholar&amp;labelColor=0000ff&amp;color=ffa500&amp;style=plastic&amp;label={{ homepage_text.h_index | url_encode }}"></a>
+  🔥 <span style="color: red;">{{ homepage_text.esi_hot_papers }}: {{ research_metrics.esi_hot_papers }}</span>
+  🏆 <span style="color: green;">{{ homepage_text.esi_highly_cited_papers }}: {{ research_metrics.esi_highly_cited_papers }}</span>
+</p>

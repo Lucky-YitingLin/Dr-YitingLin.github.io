@@ -6,6 +6,8 @@ permalink: /publication/Cryptanalyzing a bit-level image encryption algorithm ba
 excerpt: 'IF:5.6  SCIE  JCR-Q1  中科院2区  \(2024\)'
 date: 2024-02-12
 venue: 'Engineering Science and Technology, an International Journal'
+doi: 10.1016/j.jestch.2024.101634
+esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Cryptanalyzing a bit-level image encryption algorithm based on chaotic maps.pdf'
 citation: 'Wen, H., Lin, Y., & Feng, Z. (2024). Cryptanalyzing a bit-level image encryption algorithm based on chaotic maps. In Engineering Science and Technology, an International Journal (Vol. 51, p. 101634). Elsevier BV. https://doi.org/10.1016/j.jestch.2024.101634

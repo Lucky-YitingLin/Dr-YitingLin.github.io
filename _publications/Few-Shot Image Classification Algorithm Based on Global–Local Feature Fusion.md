@@ -6,6 +6,7 @@ permalink: /publication/Few-Shot Image Classification Algorithm Based on Global�
 excerpt: 'IF:5.0  ESCI  JCR-Q2  中科院4区  \(2025\)'
 date: 2025-10-09
 venue: 'AI'
+doi: 10.3390/ai6100265
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Few-Shot Image Classification Algorithm Based on Global–Local Feature Fusion.pdf'
 citation: 'Zhang, L., Yang, X., Cheng, X., Cheng, W., & Lin, Y. (2025). Few-Shot Image Classification Algorithm Based on Global–Local Feature Fusion. AI, 6(10), 265. https://doi.org/10.3390/ai6100265

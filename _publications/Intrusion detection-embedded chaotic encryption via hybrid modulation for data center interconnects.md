@@ -6,6 +6,8 @@ permalink: /publication/Intrusion detection-embedded chaotic encryption via hybr
 excerpt: 'IF:3.3  SCIE  JCR-Q2  中科院2区  \(2025\)'
 date: 2025-06-27
 venue: 'Optics Letters'
+doi: 10.1364/ol.566608
+esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Intrusion detection-embedded chaotic encryption via hybrid modulation for data center interconnects.pdf'
 citation: 'Zeng, W., Zhang, C., Liang, X., Xia, J., Lin, Y., & Lin, Y. (2025). Intrusion detection-embedded chaotic encryption via hybrid modulation for data center interconnects. Optics Letters, 50(13), 4450. https://doi.org/10.1364/ol.566608'

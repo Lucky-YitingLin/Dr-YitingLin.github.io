@@ -7,43 +7,25 @@ lang: zh
 locale: zh-CN
 alternate_url: /
 ---
-<meta name="description" content="林一挺，现为北京师范大学—香港浸会大学联合国际学院科研助理，研究方向包括密码学、信息安全和多媒体安全。">
+<meta name="description" content="林一挺，现为北师香港浸会大学（BNBU）科研助理，同时担任电子科技大学中山学院程文斌教授研究生团队的负责人之一。">
 <meta name="keywords" content="林一挺, Yiting Lin, 个人主页, 密码学, 信息安全">
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url_citations = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-{% assign url_hindex = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio_hindex.json" %}
+{% assign research_metrics = site.data.homepage.research_metrics %}
 
 这里是 **林一挺（Yiting Lin）**。
 我目前是北师香港浸会大学（BNBU）的科研助理，指导导师（博导）是[陈东龙教授](https://staff.uic.edu.cn/donglongchen/en)，主要依托广东省/珠海市数据科学跨学科研究与应用重点实验室开展工作。同时兼任电子科技大学中山学院[程文斌教授](https://jsjxy.zsc.edu.cn/szdw/szdwzg/1dje8dg8bfln5.shtml)研究生团队的负责人之一，主要担任教学科研岗/科研助理。
 
-自 2022 年以来，我已发表 30 余篇论文，其中包括 3 篇中国科学院一区期刊论文。根据 Essential Science Indicators（ESI），我拥有 10 篇高被引论文和 3 篇热点论文。我曾为 IEEE TIFS、IEEE TDSC、IEEE TMM、IEEE TIP、IEEE TCSVT、IEEE TCYB、IEEE TSMC-S、IEEE TCAS-I、IEEE TCAS-II、IEEE TBD、IEEE TII、IEEE TCE、IEEE TIE、ACM TOMM 等知名期刊担任同行评审人，也为 Elsevier、Springer Nature、Wiley、IOP Publishing、Taylor & Francis、MDPI 等学术出版机构的期刊提供审稿服务。
+自 {{ research_metrics.first_publication_year }} 年以来，我已发表 {{ research_metrics.publication_count_floor }} 余篇论文。根据 Essential Science Indicators（ESI），其中有 {{ research_metrics.esi_highly_cited_papers }} 篇高被引论文和 {{ research_metrics.esi_hot_papers }} 篇热点论文。我曾为 IEEE TIFS、IEEE TDSC、IEEE TMM、IEEE TIP、IEEE TCSVT、IEEE TCYB、IEEE TSMC-S、IEEE TCAS-I、IEEE TCAS-II、IEEE TBD、IEEE TII、IEEE TCE、IEEE TIE、ACM TOMM 等知名期刊担任同行评审人，也为 Elsevier、Springer Nature、Wiley、IOP Publishing、Taylor & Francis、MDPI 等学术出版机构的期刊提供审稿服务。
 
 如果您对我的任何研究方向感兴趣，我始终乐于交流与合作。欢迎通过 YitingLin [at] ieee.org 与我联系。
 
-实时数据：<a href='https://scholar.google.com/citations?user=yh9vRvQAAAAJ'></a> <a href='https://scholar.google.com/citations?user=yh9vRvQAAAAJ'></a> 🔥 <span style="color: red;">ESI 热点论文：3</span> 🏆 <span style="color: green;">ESI 高被引论文：10</span>
+{% include homepage-research-metrics.html %}
 
 ---
 
 ## 🔍 代表性成果
 
-* 👍 **主要代表性论文**
-  * <span style="color: red;">[最新]</span> Lin, Y.; Wei, Y.; Chen, D.; Li, Y.; Erkan, U.; Toktas, A.; Gao, S.; Zhang, Y. Cryptanalysis and Improvement of a Video Cryptosystem via Chaos and S-Box. ACM Transactions on Multimedia Computing, Communications, and Applications 2026, 22(6), 1–28. [🌏](https://doi.org/10.1145/3808699)
-  * <span style="color: red;">[最新]</span> Lin, Y.; Liao, Y.; Zeng, W.; Wei, Y.; Chen, D.; Yuan, X.; Li, Y.; Erkan, U.; Toktas, A.; Zhang, C.; Zhang, Y.; Gao, S. 3D Non-Degenerate Hyperchaos: Design, Analysis, and Application in Image Encryption. IEEE Transactions on Consumer Electronics. 2026, Early Access. [🌏](https://doi.org/10.1109/tce.2026.3672135.)
-  * 🔥 <span style="color: red;">ESI 热点论文</span> 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Lin Y, Xie Z, Chen T, Cheng X, Wen H. Image privacy protection scheme based on high-quality reconstruction DCT compression and nonlinear dynamics. Expert Systems with Applications. 2024;257:124891. 🔯（**广东省计算机学会优秀学术论文**—2025 年三等奖）[📖](</publication/Image%20privacy%20protection%20scheme%20based%20on%20high-quality%20reconstruction%20DCT%20compression%20and%20nonlinear%20dynamics>)
-* 📌 **其他代表性论文**
-  * 🔥 <span style="color: red;">ESI 热点论文</span> 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Cryptanalysis of an image encryption algorithm using quantum chaotic map and DNA coding. <span style="color: gray;">Expert Systems with Applications.</span> [📖](</publication/Cryptanalysis%20of%20an%20image%20encryption%20algorithm%20using%20quantum%20chaotic%20map%20and%20DNA%20coding>)
-  * 🔥 <span style="color: red;">ESI 热点论文</span> 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Cryptanalyzing an image cipher using multiple chaos and DNA operations. <span style="color: gray;">Journal of King Saud University - Computer and Information Sciences.</span> [📖](</publication/Cryptanalyzing%20an%20image%20cipher%20using%20multiple%20chaos%20and%20DNA%20operations>)
-  * 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Intrusion Detection-Embedded Chaotic Encryption via Hybrid Modulation for Data Center Interconnects. <span style="color: gray;">Optics Letters.</span> [📖](<https://github.com/Dr-YitingLin/Dr-YitingLin.github.io/blob/main/_publications/Intrusion%20detection-embedded%20chaotic%20encryption%20via%20hybrid%20modulation%20for%20data%20center%20interconnects>)
-  * 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Cryptanalysis of an image encryption scheme using variant Hill cipher and chaos. <span style="color: gray;">Expert Systems with Applications.</span> [📖](</publication/Cryptanalysis%20of%20an%20image%20encryption%20scheme%20using%20variant%20Hill%20cipher%20and%20chaos>)
-  * 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Cryptanalyzing a bit-level image encryption algorithm based on chaotic maps. <span style="color: gray;">Engineering Science and Technology, an International Journal.</span> [📖](</publication/Cryptanalyzing%20a%20bit-level%20image%20encryption%20algorithm%20based%20on%20chaotic%20maps>)
-  * 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Secure image encryption algorithm using chaos-based block permutation and weighted bit planes chain diffusion. <span style="color: gray;">iScience.</span> [📖](</publication/Secure%20image%20encryption%20algorithm%20using%20chaos-based%20block%20permutation%20and%20weighted%20bit%20planes%20chain%20diffusion>)
-  * 🏆 <span style="color: green;">ESI 高被引论文</span> 👉 Chaos-based block permutation and dynamic sequence multiplexing for video encryption. <span style="color: gray;">Sci Rep.</span> [📖](</publication/Chaos-based%20block%20permutation%20and%20dynamic%20sequence%20multiplexing%20for%20video%20encryption>)
-  * [查看更多](https://orcid.org/0000-0003-4159-3132)
+{% include homepage-representative-publications.html %}
 
 ---
 
@@ -81,7 +63,7 @@ alternate_url: /
 * **广东省计算机学会优秀学术论文**—2025 年三等奖：Image privacy protection scheme based on high-quality reconstruction DCT compression and nonlinear dynamics. <span style="color: gray;">Expert Systems with Applications.</span> [📖](</publication/Image%20privacy%20protection%20scheme%20based%20on%20high-quality%20reconstruction%20DCT%20compression%20and%20nonlinear%20dynamics>)
 * **广东省计算机学会优秀学术论文**—2025 年三等奖：Cryptanalyzing an image cipher using multiple chaos and DNA operations. <span style="color: gray;">Journal of King Saud University - Computer and Information Sciences.</span> [📖](</publication/Cryptanalyzing%20an%20image%20cipher%20using%20multiple%20chaos%20and%20DNA%20operations>)
 * **广东省计算机学会优秀学术论文**—2023 年三等奖：Cryptanalysis of an image encryption algorithm using quantum chaotic map and DNA coding. <span style="color: gray;">Expert Systems with Applications.</span> [📖](</publication/Cryptanalysis%20of%20an%20image%20encryption%20algorithm%20using%20quantum%20chaotic%20map%20and%20DNA%20coding>)
-* **广东省网络空间安全优秀学术论文**—2023 年三等奖：Secure DNA-Coding Image Optical Communication Using Non-Degenerate Hyperchaos and Dynamic Secret-Key. <span style="color: gray;">Mathematics.</span> [📖](https://doi.org/10.3390/math10173180.)
+* **广东省网络空间安全优秀学术论文**—2023 年三等奖：Secure DNA-Coding Image Optical Communication Using Non-Degenerate Hyperchaos and Dynamic Secret-Key. <span style="color: gray;">Mathematics.</span> [📖](https://doi.org/10.3390/math10173180)
 * [**查看更多**](/zh/awards/)
 
 ---
@@ -96,10 +78,4 @@ alternate_url: /
 
 ## 📢 最新动态
 
-{% assign english_home = site.pages | where: "url", "/" | first %}
-{% if english_home.content contains "## 📢 NEWS" %}
-  {% assign latest_news = english_home.content | split: "## 📢 NEWS" | last %}
-{% else %}
-  {% assign latest_news = english_home.content | split: "📢 NEWS" | last %}
-{% endif %}
-{{ latest_news }}
+{% include publication-news.html %}

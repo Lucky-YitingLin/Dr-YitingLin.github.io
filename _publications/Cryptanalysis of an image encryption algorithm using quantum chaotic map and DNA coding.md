@@ -6,6 +6,10 @@ permalink: /publication/Cryptanalysis of an image encryption algorithm using qua
 excerpt: 'IF:8.5  SCIE  JCR-Q1  中科院1区  TOP期刊  EI  CCF-C  \(2023\)'
 date: 2023-09-18
 venue: 'Expert Systems with Applications'
+doi: 10.1016/j.eswa.2023.121514
+publication_year: 2024
+esi_hot: true
+esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Cryptanalysis of an image encryption algorithm using quantum chaotic map and DNA coding.pdf'
 citation: 'Wen, H., & Lin, Y. (2024). Cryptanalysis of an image encryption algorithm using quantum chaotic map and DNA coding. In Expert Systems with Applications (Vol. 237, p. 121514). Elsevier BV. https://doi.org/10.1016/j.eswa.2023.121514

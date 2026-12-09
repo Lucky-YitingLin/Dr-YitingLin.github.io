@@ -14,8 +14,8 @@ name                     : &name "Yiting Lin"
 description              : &description "personal description"
 url                      : https://www.yitinglin.top # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "Dr-YitingLin/Dr-YitingLin.github.io"
-google_scholar_stats_use_cdn : True
+repository               : "Lucky-YitingLin/Dr-YitingLin.github.io"
+google_scholar_stats_use_cdn : false
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
@@ -86,10 +86,13 @@ author:
 publication_category:
   books:
     title: 'Books'
+    title_zh: '专著'
   manuscripts:
-    title: 'Journal Articles'    
+    title: 'Journal Articles'
+    title_zh: '期刊论文'
   conferences:
     title: 'Conference Papers'
+    title_zh: '会议论文'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"

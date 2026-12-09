@@ -1,0 +1,6 @@
+{%- assign labelled_publication = include.publication -%}
+{%- assign publication_labels_locale = page.locale | default: site.locale -%}
+{%- assign publication_labels = site.data.ui-text[publication_labels_locale] -%}
+{%- if labelled_publication.invited %} · <small class="publication-label">{{ publication_labels.invited_paper_label | default: "Invited Paper" }}</small>{% endif -%}
+{%- if labelled_publication.esi_hot or labelled_publication.title contains "[ESI Hot Paper]" %} · <small class="publication-label">{{ publication_labels.esi_hot_paper_label | default: "ESI Hot Paper" }}</small>{% endif -%}
+{%- if labelled_publication.esi_highly_cited or labelled_publication.title contains "[ESI Highly Cited Paper]" %} · <small class="publication-label">{{ publication_labels.esi_highly_cited_label | default: "ESI Highly Cited Paper" }}</small>{% endif -%}

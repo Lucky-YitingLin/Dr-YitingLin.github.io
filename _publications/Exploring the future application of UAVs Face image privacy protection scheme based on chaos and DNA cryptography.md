@@ -6,6 +6,8 @@ permalink: /publication/Exploring the future application of UAVs Face image priv
 excerpt: 'IF:6.9  SCIE  JCR-Q1  中科院2区  \(2023\)'
 date: 2023-12-14
 venue: 'Journal of King Saud University - Computer and Information Sciences'
+doi: 10.1016/j.jksuci.2023.101871
+publication_year: 2024
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Exploring the future application of UAVsFace image privacy protection scheme based on chaos and DNA cryptography.pdf'
 citation: 'Wen, H., Xie, Z., Wu, Z., Lin, Y., & Feng, W. (2024). Exploring the future application of UAVs: Face image privacy protection scheme based on chaos and DNA cryptography. In Journal of King Saud University - Computer and Information Sciences (Vol. 36, Issue 1, p. 101871). Elsevier BV. https://doi.org/10.1016/j.jksuci.2023.101871

@@ -6,6 +6,7 @@ permalink: /publication/Lightweight Image Encryption Algorithm Using 4D-NDS Comp
 excerpt: 'IF:3.6  SCIE  JCR-Q2  中科院4区  EI  \(2025\)'
 date: 2025-04-15
 venue: 'IEEE Access'
+doi: 10.1109/access.2025.3560686
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Lightweight_Image_Encryption_Algorithm_Using_4D-NDS_Compound_Dynamic_Diffusion_and_Single-Round_Efficiency.pdf'
 citation: 'Liao, Y., Lin, Y., Li, Q., Xing, Z., & Yuan, X. (2025). Lightweight Image Encryption Algorithm Using 4D-NDS: Compound Dynamic Diffusion and Single-Round Efficiency. IEEE Access, 13, 74656–74666. https://doi.org/10.1109/access.2025.3560686'

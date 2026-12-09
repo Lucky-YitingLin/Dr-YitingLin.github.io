@@ -6,6 +6,7 @@ permalink: /publication/Privacy Image Secrecy Scheme Based on Chaos-Driven Fract
 excerpt: 'IF:2.9  SCIE  JCR-Q2  中科院3区 CCF-C \(2025\)'
 date: 2025-03-29
 venue: ' The Visual Computer'
+doi: 10.1007/s00371-025-04014-4
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Privacy Image Secrecy Scheme Based on Chaos-Driven Fractal Sorting Matrix and Fibonacci Q-Matrix.pdf'
 citation: 'Yunlong, L., Yiting, L., Zheng, X., & Xiaochen, Y. (2025). Privacy Image Secrecy Scheme Based on Chaos-Driven Fractal Sorting Matrix and Fibonacci Q-Matrix. The Visual Computer, 41(9), 6931–6941. https://doi.org/10.1007/s00371-025-04014-4

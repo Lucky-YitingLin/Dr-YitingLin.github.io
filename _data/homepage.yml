@@ -1,0 +1,51 @@
+research_metrics:
+  first_publication_year: 2022
+  publication_count_floor: 50
+  esi_hot_papers: 5
+  esi_highly_cited_papers: 12
+
+representative_publications:
+  - heading: featured_heading
+    full_citation: true
+    papers:
+      - doi: 10.1016/j.ipm.2026.105277
+        new: true
+      - doi: 10.1145/3808699
+      - doi: 10.1109/tce.2026.3672135
+      - doi: 10.1016/j.eswa.2024.124891
+        award:
+          en: Computer Academy of Guangdong Outstanding Research Papers, Third Prize, 2025
+          zh: 广东省计算机学会优秀学术论文，2025 年三等奖
+  - heading: other_heading
+    papers:
+      - doi: 10.1016/j.eswa.2023.121514
+      - doi: 10.1016/j.jksuci.2023.101612
+      - doi: 10.1364/ol.566608
+      - doi: 10.1016/j.eswa.2024.123748
+      - doi: 10.1016/j.jestch.2024.101634
+      - doi: 10.1016/j.isci.2023.108610
+      - doi: 10.1038/s41598-023-41082-9
+
+labels:
+  en:
+    research_metrics: Research metrics
+    citations: Citations
+    h_index: H-index
+    esi_hot_papers: ESI Hot Papers
+    esi_highly_cited_papers: ESI Highly Cited Papers
+    featured_heading: Main Representative Publications
+    other_heading: Other Representative Publications
+    new: New
+    publication_details: Publication details
+    orcid: ORCID profile
+  zh:
+    research_metrics: 学术指标
+    citations: 引用次数
+    h_index: H 指数
+    esi_hot_papers: ESI 热点论文
+    esi_highly_cited_papers: ESI 高被引论文
+    featured_heading: 主要代表性论文
+    other_heading: 其他代表性论文
+    new: 最新
+    publication_details: 论文详情
+    orcid: ORCID 个人档案

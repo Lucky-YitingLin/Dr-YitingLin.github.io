@@ -6,6 +6,7 @@ permalink: /publication/Security analysis of a color image encryption based on b
 excerpt: 'IF:3.6  SCIE  JCR-Q2  中科院4区  EI CCF-C  \(2023\)'
 date: 2023-05-23
 venue: 'Multimedia Tools and Applications '
+doi: 10.1007/s11042-023-14921-0
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Security analysis of a color image encryption based on bit-level and chaotic map.pdf'
 citation: 'Wen, H., Chen, R., Yang, J., Zheng, T., Wu, J., Lin, W., Jian, H., Lin, Y., Ma, L., Liu, Z., & Zhang, C. (2023). Security analysis of a color image encryption based on bit-level and chaotic map. In Multimedia Tools and Applications (Vol. 83, Issue 2, pp. 4133–4149). Springer Science and Business Media LLC. https://doi.org/10.1007/s11042-023-14921-0

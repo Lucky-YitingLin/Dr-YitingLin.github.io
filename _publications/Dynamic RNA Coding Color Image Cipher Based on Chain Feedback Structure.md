@@ -6,6 +6,8 @@ permalink: /publication/Dynamic RNA Coding Color Image Cipher Based on Chain Fee
 excerpt: 'IF:2.4  SCIE  JCR-Q1  中科院3区  \(2023\)'
 date: 2023-07-16
 venue: 'Mathematics'
+doi: 10.3390/math11143133
+esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Dynamic RNA Coding Color Image Cipher Based on Chain Feedback Structure.pdf'
 citation: 'Wen, H., Kang, S., Wu, Z., Lin, Y., & Huang, Y. (2023). Dynamic RNA Coding Color Image Cipher Based on Chain Feedback Structure. In Mathematics (Vol. 11, Issue 14, p. 3133). MDPI AG. https://doi.org/10.3390/math11143133

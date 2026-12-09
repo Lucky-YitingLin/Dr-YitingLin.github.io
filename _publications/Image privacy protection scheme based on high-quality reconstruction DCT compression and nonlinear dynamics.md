@@ -7,6 +7,9 @@ permalink: /publication/Image privacy protection scheme based on high-quality re
 excerpt: 'IF:7.5  SCIE  JCR-Q1  中科院1区  TOP期刊  EI  CCF-C  \(2024\)'
 date: 2024-08-14
 venue: 'Expert Systems with Applications'
+doi: 10.1016/j.eswa.2024.124891
+esi_hot: true
+esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Image privacy protection scheme based on high-quality reconstruction DCT compression and nonlinear dynamics.pdf'
 citation: 'Lin, Y., Xie, Z., Chen, T., Cheng, X., & Wen, H. (2024). Image privacy protection scheme based on high-quality reconstruction DCT compression and nonlinear dynamics. In Expert Systems with Applications (Vol. 257, p. 124891). Elsevier BV. https://doi.org/10.1016/j.eswa.2024.124891

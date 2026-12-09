@@ -6,6 +6,9 @@ permalink: /publication/Cryptanalyzing an image cipher using multiple chaos and 
 excerpt: 'IF:6.9  SCIE  JCR-Q1  中科院2区  \(2023\)'
 date: 2023-06-26
 venue: 'Journal of King Saud University - Computer and Information Sciences'
+doi: 10.1016/j.jksuci.2023.101612
+esi_hot: true
+esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Cryptanalyzing an image cipher using multiple chaos and DNA operations.pdf'
 citation: 'Wen, H., & Lin, Y. (2023). Cryptanalyzing an image cipher using multiple chaos and DNA operations. In Journal of King Saud University - Computer and Information Sciences (Vol. 35, Issue 7, p. 101612). Elsevier BV. https://doi.org/10.1016/j.jksuci.2023.101612
