@@ -7,6 +7,8 @@ excerpt: 'IF:8.5  SCIE  JCR-Q1  中科院1区  TOP期刊  EI  CCF-C  \(2023\)'
 date: 2023-09-18
 venue: 'Expert Systems with Applications'
 doi: 10.1016/j.eswa.2023.121514
+code_url: "https://github.com/Lucky-YitingLin/Cryptanalysis-of-an-image-encryption-algorithm-using-quantum-chaotic-map-and-DNA-coding"
+full_citation: "Heping Wen; Yiting Lin. Cryptanalysis of an Image Encryption Algorithm Using Quantum Chaotic Map and DNA Coding. Expert Systems with Applications 2024, 237, 121514."
 publication_year: 2024
 esi_hot: true
 esi_highly_cited: true

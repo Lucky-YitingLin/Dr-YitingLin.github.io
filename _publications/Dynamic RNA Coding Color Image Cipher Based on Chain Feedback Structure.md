@@ -7,6 +7,8 @@ excerpt: 'IF:2.4  SCIE  JCR-Q1  中科院3区  \(2023\)'
 date: 2023-07-16
 venue: 'Mathematics'
 doi: 10.3390/math11143133
+code_url: "https://github.com/Lucky-YitingLin/Dynamic-RNA-Coding-Color-Image-Cipher-Based-on-Chain-Feedback-Structure"
+full_citation: "Heping Wen; Shenghao Kang; Zhuxi Wu; Yiting Lin; Yiming Huang. Dynamic RNA Coding Color Image Cipher Based on Chain Feedback Structure. Mathematics 2023, 11 (14), 3133."
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Dynamic RNA Coding Color Image Cipher Based on Chain Feedback Structure.pdf'

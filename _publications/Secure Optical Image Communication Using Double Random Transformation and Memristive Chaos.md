@@ -7,6 +7,8 @@ excerpt: 'IF:2.25  SCIE  JCR-Q2  中科院4区  EI  \(2022\)'
 date: 2022-12-30
 venue: 'IEEE Photonics Journal'
 doi: 10.1109/jphot.2022.3233129
+code_url: "https://github.com/Lucky-YitingLin/Secure-Optical-Image-Communication-Using-Double-Random-Transformation-and-Memristive-Chaos"
+full_citation: "Heping Wen; Jiahao Wu; Linchao Ma; Zhen Liu; Yiting Lin; Limengnan Zhou; Huilin Jian; Wenxing Lin; Linhao Liu; Tianle Zheng; Chongfu Zhang. Secure Optical Image Communication Using Double Random Transformation and Memristive Chaos. IEEE Photonics J. 2023, 15 (1), 1–11."
 publication_year: 2023
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'

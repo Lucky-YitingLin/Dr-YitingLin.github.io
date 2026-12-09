@@ -7,6 +7,8 @@ excerpt: 'IF:2.738  SCIE  JCR-Q2  中科院3区  \(2022\)'
 date: 2022-09-22
 venue: 'Entropy'
 doi: 10.3390/e24101332
+code_url: "https://github.com/Lucky-YitingLin/Design-and-Embedded-Implementation-of-Secure-Image-Encryption-Scheme-Using-DWT-and-2D-LASM"
+full_citation: "Heping Wen; Zefeng Chen; Jiehong Zheng; Yiming Huang; Shuwei Li; Linchao Ma; Yiting Lin; Zhen Liu; Rui Li; Linhao Liu; Wenxing Lin; Jieyi Yang; Chongfu Zhang; Huaide Yang. Design and Embedded Implementation of Secure Image Encryption Scheme Using DWT and 2D-LASM. Entropy 2022, 24 (10), 1332."
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Design and Embedded Implementation of Secure Image Encryption Scheme Using DWT and 2D-LASM.pdf'
 citation: 'Wen, H., Chen, Z., Zheng, J., Huang, Y., Li, S., Ma, L., Lin, Y., Liu, Z., Li, R., Liu, L., Lin, W., Yang, J., Zhang, C., & Yang, H. (2022). Design and Embedded Implementation of Secure Image Encryption Scheme Using DWT and 2D-LASM. In Entropy (Vol. 24, Issue 10, p. 1332). MDPI AG. https://doi.org/10.3390/e24101332

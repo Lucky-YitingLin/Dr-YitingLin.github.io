@@ -7,6 +7,8 @@ excerpt: 'IF:4.6  SCIE  JCR-Q1  中科院2区  \(2024\)'
 date: 2024-08-19
 venue: 'iScience'
 doi: 10.1016/j.isci.2024.110768
+code_url: "https://github.com/Lucky-YitingLin/Face-privacy-protection-scheme-by-security-enhanced-encryption-structure-and-nonlinear-dynamics"
+full_citation: "Zhiyu Xie; Yiting Lin; Tengyu Liu; Heping Wen. Face Privacy Protection Scheme by Security-Enhanced Encryption Structure and Nonlinear Dynamics. iScience 2024, 27 (9), 110768."
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Face privacy protection scheme by security-enhanced encryption structure and nonlinear dynamics.pdf'
 citation: 'Xie, Z., Lin, Y., Liu, T., & Wen, H. (2024). Face privacy protection scheme by security-enhanced encryption structure and nonlinear dynamics. In iScience (Vol. 27, Issue 9, p. 110768). Elsevier BV. https://doi.org/10.1016/j.isci.2024.110768

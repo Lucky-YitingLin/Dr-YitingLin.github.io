@@ -7,6 +7,7 @@ excerpt: 'IF:5.0  ESCI  JCR-Q2  中科院4区  \(2025\)'
 date: 2025-10-01
 venue: 'AI'
 doi: 10.3390/ai6100244
+full_citation: "Jiahe Shen; Xiyuan Cheng; Xinyu Yang; Lei Zhang; Wenbin Cheng; Yiting Lin. Efficient CNN Accelerator Based on Low-End FPGA with Optimized Depthwise Separable Convolutions and Squeeze-and-Excite Modules. AI 2025, 6 (10), 244."
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Efficient CNN Accelerator Based on Low-End FPGA with Optimized Depthwise Separable Convolutions and Squeeze-and-Excite Modules.pdf'
 citation: 'Shen, J., Cheng, X., Yang, X., Zhang, L., Cheng, W., & Lin, Y. (2025). Efficient CNN Accelerator Based on Low-End FPGA with Optimized Depthwise Separable Convolutions and Squeeze-and-Excite Modules. AI, 6(10), 244. https://doi.org/10.3390/ai6100244

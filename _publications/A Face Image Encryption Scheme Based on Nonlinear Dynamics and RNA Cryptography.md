@@ -7,6 +7,8 @@ excerpt: 'IF:2.1  ESCI  JCR-Q2  中科院4区  \(2025\)'
 date: 2025-09-04
 venue: 'Cryptography'
 doi: 10.3390/cryptography9030057
+code_url: "https://github.com/Lucky-YitingLin/A-Face-Image-Encryption-Scheme-Based-on-Nonlinear-Dynamics-and-RNA-Cryptography"
+full_citation: "Xiyuan Cheng; Tiancong Cheng; Xinyu Yang; Wenbin Cheng; Yiting Lin. A Face Image Encryption Scheme Based on Nonlinear Dynamics and RNA Cryptography. Cryptography 2025, 9 (3), 57."
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/A Face Image Encryption Scheme Based on Nonlinear Dynamics and RNA Cryptography.pdf'
 citation: 'Cheng, X., Cheng, T., Yang, X., Cheng, W., & Lin, Y. (2025). A Face Image Encryption Scheme Based on Nonlinear Dynamics and RNA Cryptography. Cryptography, 9(3), 57. https://doi.org/10.3390/cryptography9030057

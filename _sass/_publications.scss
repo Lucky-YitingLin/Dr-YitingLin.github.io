@@ -1,0 +1,131 @@
+.publication-year {
+  margin-top: 1.75em;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid $border-color;
+  font-variant-numeric: tabular-nums;
+}
+
+.publication-list {
+  margin: 0 0 1.1em;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+    padding: 0.65em 0;
+    border-bottom: 1px solid $border-color;
+  }
+
+  .publication-citation {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+}
+
+.publication-entry {
+  .publication-citation {
+    display: grid;
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+  }
+
+  .publication-meta {
+    padding-inline-start: 2.8rem;
+  }
+}
+
+.publication-number {
+  justify-self: start;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.publication-meta,
+.publication-labels,
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em 0.6em;
+}
+
+.publication-meta {
+  margin-top: 0.4em;
+}
+
+.publication-labels {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.archive__item .publication-labels {
+  margin-inline-start: 0.35em;
+}
+
+.publication-label,
+.representative-publication__new {
+  display: inline-block;
+  padding: 0.13em 0.52em;
+  border-radius: 0.25rem;
+  font-size: 0.82em;
+  font-weight: 700;
+}
+
+.publication-label + .publication-label::before {
+  margin-inline-end: 0.33em;
+  color: $dark-gray;
+  content: "·";
+}
+
+.publication-label--invited {
+  color: #613183;
+  background: #f5edfc;
+}
+
+.publication-label--hot {
+  color: #a0211c;
+  background: #fff0ee;
+}
+
+.publication-label--cited {
+  color: #17603a;
+  background: #eaf6ee;
+}
+
+.publication-links {
+  margin-inline-start: auto;
+  font-size: 0.85em;
+}
+
+.publication-link {
+  color: #285872;
+  white-space: nowrap;
+}
+
+.publication-link--code {
+  color: $github-color;
+}
+
+.representative-publications h3 {
+  margin: 1.2em 0 0.35em;
+}
+
+.publication-list > .representative-publication--new {
+  margin: 0.65em 0 0.1em;
+  padding: 0.8em;
+  border: 1px solid #d4e7ef;
+  border-inline-start: 0.2rem solid #3f849e;
+  border-radius: $border-radius;
+  background: #f4f9fc;
+}
+
+.representative-publication__new {
+  margin-inline-end: 0.25em;
+  color: #245370;
+  background: #dfedf5;
+}
+
+.representative-publication__award {
+  color: #64460e;
+  font-size: 0.82em;
+  font-weight: 600;
+}

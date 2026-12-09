@@ -8,6 +8,8 @@ excerpt: 'IF:7.5  SCIE  JCR-Q1  中科院1区  TOP期刊  EI  CCF-C  \(2024\)'
 date: 2024-08-14
 venue: 'Expert Systems with Applications'
 doi: 10.1016/j.eswa.2024.124891
+code_url: "https://github.com/Lucky-YitingLin/Image-privacy-protection-scheme-based-on-high-quality-reconstruction-DCT-compression-and-ND"
+full_citation: "Yiting Lin; Zhiyu Xie; Tingting Chen; Xiyuan Cheng; Heping Wen. Image Privacy Protection Scheme Based on High-Quality Reconstruction DCT Compression and Nonlinear Dynamics. Expert Systems with Applications 2024, 257, 124891."
 esi_hot: true
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'

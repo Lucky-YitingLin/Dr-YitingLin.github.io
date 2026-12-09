@@ -7,6 +7,8 @@ excerpt: 'IF:2.0  SCIE  JCR-Q2  中科院3区  \(2025\)'
 date: 2025-08-11
 venue: 'Entropy '
 doi: 10.3390/e27080852
+code_url: "https://github.com/Lucky-YitingLin/CIEA-RQ-Weighted-Color-Image-Encryption"
+full_citation: "Xiangyu Zhang; Heping Wen; Wei Feng; Shenghao Kang; Zhiyu Xie; Xuexi Zhang; Yiting Lin. Weighted Color Image Encryption Algorithm Based on RNA Extended Dynamic Coding and Quantum Chaotic System. Entropy 2025, 27 (8), 852."
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Weighted Color Image Encryption Algorithm Based on RNA Extended Dynamic Coding and Quantum Chaotic System.pdf'
 citation: 'Zhang, X., Wen, H., Feng, W., Kang, S., Xie, Z., Zhang, X., & Lin, Y. (2025). Weighted Color Image Encryption Algorithm Based on RNA Extended Dynamic Coding and Quantum Chaotic System. Entropy, 27(8), 852. https://doi.org/10.3390/e27080852

@@ -1,21 +1,16 @@
-{% assign recent_publications = site.publications | sort: "date" | reverse %}
-{% if recent_publications.size > 0 %}
+{% assign news_publications = site.publications | sort: "date" | reverse %}
+{% if news_publications.size > 0 %}
   {% assign archive_url = "/publications/" %}
   {% assign archive_label = "View all publications" %}
   {% if page.lang == "zh" %}
     {% assign archive_url = "/zh/publications/" %}
     {% assign archive_label = "查看全部论文" %}
   {% endif %}
-<ul class="publication-news">
-  {% for paper in recent_publications limit:8 %}
-    {% assign date_year = paper.date | date: "%Y" %}
-    {% assign paper_year = paper.publication_year | default: date_year %}
-    {% assign paper_title = paper.title | remove: "[ESI Hot Paper]" | remove: "[ESI Highly Cited Paper]" | strip %}
-    <li>
-      <a href="{{ paper.url | relative_url | escape }}">{{ paper_title | escape }}</a>
-      {% if paper.venue %} · <cite>{{ paper.venue | strip | escape }}</cite>{% endif %}{% if paper_year != "" %} ({{ paper_year }}){% endif %}{% include publication-labels.html publication=paper %}
-    </li>
+<ol class="publication-list publication-news" reversed start="{{ news_publications.size }}" role="list">
+  {% for paper in news_publications %}
+    {% assign number = news_publications.size | minus: forloop.index0 %}
+    {% include publication-entry.html paper=paper number=number %}
   {% endfor %}
-</ul>
+</ol>
 <p><a href="{{ archive_url | relative_url }}">{{ archive_label }}</a></p>
 {% endif %}

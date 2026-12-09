@@ -7,6 +7,8 @@ excerpt: 'IF:2.592  SCIE  JCR-Q1  中科院3区  \(2022\)'
 date: 2022-09-03
 venue: 'Mathematics'
 doi: 10.3390/math10173180
+code_url: "https://github.com/Lucky-YitingLin/Secure-DNA-Coding-Image-Optical-Communication-Using-Non-Degenerate-Hyperchaos-and-Dynamic-Secret-Key"
+full_citation: "Heping Wen; Zhen Liu; Haowen Lai; Chongfu Zhang; Linhao Liu; Jieyi Yang; Yiting Lin; Yunqi Li; Yunlong Liao; Linchao Ma; Zefeng Chen; Rui Li. Secure DNA-Coding Image Optical Communication Using Non-Degenerate Hyperchaos and Dynamic Secret-Key. Mathematics 2022, 10 (17), 3180."
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Secure DNA-Coding Image Optical Communication Using Non-Degenerate Hyperchaos and Dynamic Secret-Key.pdf'
 citation: 'Wen, H., Liu, Z., Lai, H., Zhang, C., Liu, L., Yang, J., Lin, Y., Li, Y., Liao, Y., Ma, L., Chen, Z., & Li, R. (2022). Secure DNA-Coding Image Optical Communication Using Non-Degenerate Hyperchaos and Dynamic Secret-Key. In Mathematics (Vol. 10, Issue 17, p. 3180). MDPI AG. https://doi.org/10.3390/math10173180

@@ -7,6 +7,8 @@ excerpt: 'IF:6.9  SCIE  JCR-Q1  中科院2区  \(2023\)'
 date: 2023-07-26
 venue: 'Journal of King Saud University - Computer and Information Sciences'
 doi: 10.1016/j.jksuci.2023.101660
+code_url: "https://github.com/Lucky-YitingLin/High-quality-color-image-compression-encryption-using-chaos-and-block-permutation"
+full_citation: "Heping Wen; Yiming Huang; Yiting Lin. High-Quality Color Image Compression-Encryption Using Chaos and Block Permutation. Journal of King Saud University - Computer and Information Sciences 2023, 35 (8), 101660."
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/High-quality color image compression-encryption using chaos and block permutation.pdf'
 citation: 'Wen, H., Huang, Y., & Lin, Y. (2023). High-quality color image compression-encryption using chaos and block permutation. In Journal of King Saud University - Computer and Information Sciences (Vol. 35, Issue 8, p. 101660). Elsevier BV. https://doi.org/10.1016/j.jksuci.2023.101660

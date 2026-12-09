@@ -6,28 +6,15 @@
   {% endif %}
 {% endif %}
 
-{% assign publications = site.publications | sort: "date" | reverse %}
-{% if site.publication_category %}
-  {% for category in site.publication_category %}
-    {% assign category_publications = publications | where: "category", category[0] %}
-    {% if category_publications.size > 0 %}
-      {% assign category_title = category[1].title %}
-      {% if page.lang == "zh" %}
-        {% assign category_title = category[1].title_zh | default: category_title %}
-      {% endif %}
-      <h2>{{ category_title | escape }}</h2><hr />
-      {% for post in category_publications %}
-        {% include archive-single.html %}
-      {% endfor %}
-    {% endif %}
-  {% endfor %}
-
-  {% assign publications = publications | where_exp: "paper", "site.publication_category[paper.category] == nil" %}
-  {% if publications.size > 0 %}
-    <h2>{% if page.lang == "zh" %}其他论文{% else %}Other Publications{% endif %}</h2><hr />
-  {% endif %}
-{% endif %}
-
-{% for post in publications %}
-  {% include archive-single.html %}
+{% assign archive_publications = site.publications | sort: "date" | reverse %}
+{% assign publication_years = archive_publications | group_by_exp: "paper", "paper.date | date: '%Y'" | sort: "name" | reverse %}
+{% assign number = archive_publications.size %}
+{% for year in publication_years %}
+  <h2 class="publication-year" id="publications-{{ year.name }}">{{ year.name }}</h2>
+  <ol class="publication-list" reversed start="{{ number }}" role="list">
+    {% for paper in year.items %}
+      {% include publication-entry.html paper=paper number=number %}
+      {% assign number = number | minus: 1 %}
+    {% endfor %}
+  </ol>
 {% endfor %}

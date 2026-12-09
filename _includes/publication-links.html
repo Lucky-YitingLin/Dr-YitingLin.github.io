@@ -1,0 +1,15 @@
+{%- assign linked_paper = include.paper -%}
+{%- assign paper_href = linked_paper.paperurl | default: linked_paper.link -%}
+{%- if linked_paper.doi -%}
+  {%- assign paper_href = linked_paper.doi | prepend: "https://doi.org/" -%}
+{%- endif -%}
+{%- assign paper_link_label = "Paper" -%}
+{%- if page.lang == "zh" -%}
+  {%- assign paper_link_label = "论文" -%}
+{%- endif -%}
+{%- if linked_paper.code_url or paper_href -%}
+<span class="publication-links">
+  {% if linked_paper.code_url %}<a class="publication-link publication-link--code" href="{{ linked_paper.code_url | escape }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>{% endif %}
+  {% if paper_href %}<a class="publication-link publication-link--paper" href="{{ paper_href | escape }}">{{ paper_link_label }}</a>{% endif %}
+</span>
+{%- endif -%}

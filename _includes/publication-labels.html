@@ -1,6 +1,17 @@
 {%- assign labelled_publication = include.publication -%}
 {%- assign publication_labels_locale = page.locale | default: site.locale -%}
 {%- assign publication_labels = site.data.ui-text[publication_labels_locale] -%}
-{%- if labelled_publication.invited %} · <small class="publication-label">{{ publication_labels.invited_paper_label | default: "Invited Paper" }}</small>{% endif -%}
-{%- if labelled_publication.esi_hot or labelled_publication.title contains "[ESI Hot Paper]" %} · <small class="publication-label">{{ publication_labels.esi_hot_paper_label | default: "ESI Hot Paper" }}</small>{% endif -%}
-{%- if labelled_publication.esi_highly_cited or labelled_publication.title contains "[ESI Highly Cited Paper]" %} · <small class="publication-label">{{ publication_labels.esi_highly_cited_label | default: "ESI Highly Cited Paper" }}</small>{% endif -%}
+{%- capture publication_badges -%}
+  {%- if labelled_publication.invited %}
+    <span class="publication-label publication-label--invited"><span aria-hidden="true">🐲</span> {{ publication_labels.invited_paper_label | default: "Invited Paper" }}</span>
+  {%- endif -%}
+  {%- if labelled_publication.esi_hot or labelled_publication.title contains "[ESI Hot Paper]" %}
+    <span class="publication-label publication-label--hot"><span aria-hidden="true">🔥</span> {{ publication_labels.esi_hot_paper_label | default: "ESI Hot Paper" }}</span>
+  {%- endif -%}
+  {%- if labelled_publication.esi_highly_cited or labelled_publication.title contains "[ESI Highly Cited Paper]" %}
+    <span class="publication-label publication-label--cited"><span aria-hidden="true">🏆</span> {{ publication_labels.esi_highly_cited_label | default: "ESI Highly Cited Paper" }}</span>
+  {%- endif -%}
+{%- endcapture -%}
+{%- if publication_badges != empty -%}
+  <span class="publication-labels">{{ publication_badges }}</span>
+{%- endif -%}

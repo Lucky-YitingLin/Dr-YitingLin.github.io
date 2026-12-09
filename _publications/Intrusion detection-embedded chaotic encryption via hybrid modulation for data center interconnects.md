@@ -7,6 +7,7 @@ excerpt: 'IF:3.3  SCIE  JCR-Q2  中科院2区  \(2025\)'
 date: 2025-06-27
 venue: 'Optics Letters'
 doi: 10.1364/ol.566608
+full_citation: "Wenjun Zeng; Chongfu Zhang; Xinshuai Liang; Jiebing Xia; Yue Lin; Yiting Lin. Intrusion Detection-Embedded Chaotic Encryption via Hybrid Modulation for Data Center Interconnects. Opt. Lett. 2025, 50 (13), 4450."
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Intrusion detection-embedded chaotic encryption via hybrid modulation for data center interconnects.pdf'

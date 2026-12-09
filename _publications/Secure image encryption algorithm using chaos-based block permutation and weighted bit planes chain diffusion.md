@@ -7,6 +7,8 @@ excerpt: 'IF:5.8  SCIE  JCR-Q1  中科院2区  \(2023\)'
 date: 2023-12-01
 venue: 'iScience'
 doi: 10.1016/j.isci.2023.108610
+code_url: "https://github.com/Lucky-YitingLin/Secure-image-encryption-algorithm-using-chaos-based-block-permutation-and-weighted-bit-planes"
+full_citation: "Heping Wen; Yiting Lin; Shenghao Kang; Xiangyu Zhang; Kun Zou. Secure Image Encryption Algorithm Using Chaos-Based Block Permutation and Weighted Bit Planes Chain Diffusion. iScience 2024, 27 (1), 108610."
 publication_year: 2024
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'

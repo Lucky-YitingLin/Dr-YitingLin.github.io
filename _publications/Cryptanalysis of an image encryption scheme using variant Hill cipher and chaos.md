@@ -7,6 +7,8 @@ excerpt: 'IF:7.5  SCIE  JCR-Q1  中科院1区  TOP期刊  EI  CCF-C  \(2024\)'
 date: 2024-04-15
 venue: 'Expert Systems with Applications'
 doi: 10.1016/j.eswa.2024.123748
+code_url: "https://github.com/Lucky-YitingLin/Cryptanalysis-of-an-image-encryption-scheme-using-variant-Hill-cipher-and-chaos"
+full_citation: "Heping Wen; Yiting Lin; Lincheng Yang; Ruiting Chen. Cryptanalysis of an Image Encryption Scheme Using Variant Hill Cipher and Chaos. Expert Systems with Applications 2024, 250, 123748."
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Cryptanalysis of an image encryption scheme using variant Hill cipher and chaos.pdf'

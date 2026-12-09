@@ -7,6 +7,8 @@ excerpt: 'IF:5.6  SCIE  JCR-Q1  中科院2区  \(2024\)'
 date: 2024-02-12
 venue: 'Engineering Science and Technology, an International Journal'
 doi: 10.1016/j.jestch.2024.101634
+code_url: "https://github.com/Lucky-YitingLin/Cryptanalyzing-a-bit-level-image-encryption-algorithm-based-on-chaotic-maps"
+full_citation: "Heping Wen; Yiting Lin; Zhaoyang Feng. Cryptanalyzing a Bit-Level Image Encryption Algorithm Based on Chaotic Maps. Engineering Science and Technology, an International Journal 2024, 51, 101634."
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Cryptanalyzing a bit-level image encryption algorithm based on chaotic maps.pdf'

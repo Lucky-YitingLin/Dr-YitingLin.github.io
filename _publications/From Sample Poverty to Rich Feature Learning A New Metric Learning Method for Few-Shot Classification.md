@@ -7,6 +7,7 @@ excerpt: 'IF:3.4  SCIE  JCR-Q2  中科院3区  EI  \(2024\)'
 date: 2024-08-16
 venue: 'IEEE Access'
 doi: 10.1109/access.2024.3444483
+full_citation: "Lei Zhang; Yiting Lin; Xinyu Yang; Tingting Chen; Xiyuan Cheng; Wenbin Cheng. From Sample Poverty to Rich Feature Learning: A New Metric Learning Method for Few-Shot Classification. IEEE Access 2024, 12, 124990–125002."
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/From_Sample_Poverty_to_Rich_Feature_Learning_A_New_Metric_Learning_Method_for_Few-Shot_Classification.pdf'
 citation: 'Zhang, L., Lin, Y., Yang, X., Chen, T., Cheng, X., & Cheng, W. (2024). From Sample Poverty to Rich Feature Learning: A New Metric Learning Method for Few-Shot Classification. In IEEE Access (Vol. 12, pp. 124990–125002). Institute of Electrical and Electronics Engineers (IEEE). https://doi.org/10.1109/access.2024.3444483

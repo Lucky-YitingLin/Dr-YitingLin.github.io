@@ -7,6 +7,8 @@ excerpt: 'IF:6.9  SCIE  JCR-Q1  中科院2区  \(2023\)'
 date: 2023-06-26
 venue: 'Journal of King Saud University - Computer and Information Sciences'
 doi: 10.1016/j.jksuci.2023.101612
+code_url: "https://github.com/Lucky-YitingLin/Cryptanalyzing-an-image-cipher-using-multiple-chaos-and-DNA-operations"
+full_citation: "Heping Wen; Yiting Lin. Cryptanalyzing an Image Cipher Using Multiple Chaos and DNA Operations. Journal of King Saud University - Computer and Information Sciences 2023, 35 (7), 101612."
 esi_hot: true
 esi_highly_cited: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'

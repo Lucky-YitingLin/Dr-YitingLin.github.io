@@ -7,6 +7,8 @@ excerpt: 'IF:6.9  SCIE  JCR-Q1  中科院2区  \(2023\)'
 date: 2023-12-14
 venue: 'Journal of King Saud University - Computer and Information Sciences'
 doi: 10.1016/j.jksuci.2023.101871
+code_url: "https://github.com/Lucky-YitingLin/Face-image-privacy-protection-scheme-based-on-chaos-and-DNA-cryptography"
+full_citation: "Heping Wen; Zhiyu Xie; Zhuxi Wu; Yiting Lin; Wei Feng. Exploring the Future Application of UAVs: Face Image Privacy Protection Scheme Based on Chaos and DNA Cryptography. Journal of King Saud University - Computer and Information Sciences 2024, 36 (1), 101871."
 publication_year: 2024
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Exploring the future application of UAVsFace image privacy protection scheme based on chaos and DNA cryptography.pdf'
