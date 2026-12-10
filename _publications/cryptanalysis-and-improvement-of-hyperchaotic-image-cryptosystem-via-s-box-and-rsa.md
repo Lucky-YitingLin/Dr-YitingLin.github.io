@@ -8,4 +8,5 @@ doi: 10.1140/epjp/s13360-026-08497-5
 journal_index: ["SCIE"]
 jcr: "JCR-Q2"
 impact_factor: "2.9"
+corresponding_author: true
 ---

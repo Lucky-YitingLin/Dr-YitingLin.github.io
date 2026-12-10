@@ -19,27 +19,29 @@
   .publication-citation {
     margin: 0;
     overflow-wrap: break-word;
-    text-align: justify;
-    text-justify: inter-ideograph;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+    line-height: 1.6;
+    text-align: left;
   }
 }
 
 .publication-author-self {
-  font-weight: 700;
-  color: #16202a;
+  font-weight: 600;
+  color: #1c2833;
 }
 
 .publication-title {
-  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 700;
-  color: #18222d;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+  font-weight: 600;
+  color: #1a242f;
+  letter-spacing: -0.01em;
 }
 
 .publication-venue {
-  font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
-  font-weight: 700;
+  font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-weight: 500;
   font-style: italic;
-  color: #1f4863;
+  color: #24506b;
 }
 
 .publication-entry {
@@ -69,7 +71,8 @@
 }
 
 .publication-meta {
-  margin-top: 0.4em;
+  margin-top: 0.48em;
+  align-items: center;
 }
 
 .publication-labels {
@@ -93,8 +96,9 @@
   display: inline-block;
   padding: 0.12em 0.5em;
   border-radius: 0.25rem;
-  font-size: 0.82em;
-  font-weight: 700;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 0.8em;
+  font-weight: 600;
   line-height: 1.35;
   white-space: nowrap;
 }
@@ -113,15 +117,19 @@
   overflow: hidden;
   background: transparent;
   font-variant-numeric: tabular-nums;
-  text-decoration: none;
+  text-decoration: none !important;
 
   &[hidden] {
     display: none !important;
   }
 
-  &[href]:hover {
-    text-decoration: none;
+  &:visited,
+  &:hover,
+  &:focus {
+    text-decoration: none !important;
+  }
 
+  &[href]:hover {
     .publication-label__cit-left {
       background: #e6e9ed;
     }
@@ -135,8 +143,7 @@
 .publication-label__cit-left {
   display: inline-flex;
   align-items: center;
-  gap: 0.32em;
-  padding: 0.13em 0.48em;
+  padding: 0.12em 0.36em;
   color: #333;
   background: #f0f2f4;
 }
@@ -151,7 +158,7 @@
 .publication-label__cit-count {
   display: inline-flex;
   align-items: center;
-  padding: 0.13em 0.5em;
+  padding: 0.12em 0.46em;
   color: #222;
   background: #9cf;
 }
@@ -259,12 +266,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3em;
-  padding: 0.1em 0.55em;
+  padding: 0.11em 0.55em;
   border-radius: 0.25rem;
-  font-size: 0.96em;
-  font-weight: 700;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 0.94em;
+  font-weight: 600;
   line-height: 1.35;
-  text-decoration: none;
+  text-decoration: none !important;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -275,6 +283,7 @@
 
   &:visited {
     color: #1b5678;
+    text-decoration: none !important;
   }
 
   &:hover,
@@ -282,7 +291,7 @@
     color: #13415c;
     background: #d0e8f7;
     border-color: #a8d0eb;
-    text-decoration: none;
+    text-decoration: none !important;
   }
 }
 
@@ -297,6 +306,7 @@
 
   &:visited {
     color: #2c343d;
+    text-decoration: none !important;
   }
 
   &:hover,
@@ -304,7 +314,7 @@
     color: #111;
     background: #e1e6ed;
     border-color: #c2ccd7;
-    text-decoration: none;
+    text-decoration: none !important;
   }
 }
 
@@ -417,10 +427,17 @@
   background: #dfedf5;
 }
 
+.representative-publication__award-row {
+  margin: 0.42em 0 0;
+  line-height: 1.45;
+}
+
 .representative-publication__award {
-  color: #64460e;
-  font-size: 0.82em;
-  font-weight: 600;
+  display: inline-block;
+  color: #7c5611;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 0.83em;
+  font-weight: 500;
 }
 
 .homepage-research-metrics {

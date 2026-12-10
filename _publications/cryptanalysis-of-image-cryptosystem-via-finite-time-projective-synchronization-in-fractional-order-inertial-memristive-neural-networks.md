@@ -9,4 +9,5 @@ invited: true
 journal_index: ["SCIE"]
 jcr: "JCR-Q1"
 impact_factor: "3.5"
+corresponding_author: true
 ---

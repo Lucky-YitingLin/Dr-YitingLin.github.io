@@ -9,4 +9,5 @@ journal_index: ["ESCI"]
 jcr: "JCR-Q1"
 impact_factor: "9.4"
 ei: true
+corresponding_author: true
 ---

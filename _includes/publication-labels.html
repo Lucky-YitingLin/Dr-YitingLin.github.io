@@ -1,39 +1,44 @@
 {%- assign labelled_publication = include.publication -%}
+{%- assign label_mode = include.mode | default: "all" -%}
 {%- assign publication_labels_locale = page.locale | default: site.locale -%}
 {%- assign publication_labels = site.data.ui-text[publication_labels_locale] -%}
 {%- assign clean_publication_title = labelled_publication.title | remove: "[ESI Hot Paper]" | remove: "[ESI Highly Cited Paper]" | strip -%}
 {%- capture publication_badges -%}
-  {%- if labelled_publication.invited -%}
-    <span class="publication-label publication-label--invited"><span aria-hidden="true">🐲</span> {{ publication_labels.invited_paper_label | default: "Invited Paper" }}</span>
+  {%- if label_mode == "all" or label_mode == "honors" -%}
+    {%- if labelled_publication.invited -%}
+      <span class="publication-label publication-label--invited"><span aria-hidden="true">🐲</span> {{ publication_labels.invited_paper_label | default: "Invited Paper" }}</span>
+    {%- endif -%}
+    {%- if labelled_publication.esi_hot or labelled_publication.title contains "[ESI Hot Paper]" -%}
+      <span class="publication-label publication-label--hot"><span aria-hidden="true">🔥</span> {{ publication_labels.esi_hot_paper_label | default: "ESI Hot Paper" }}</span>
+    {%- endif -%}
+    {%- if labelled_publication.esi_highly_cited or labelled_publication.title contains "[ESI Highly Cited Paper]" -%}
+      <span class="publication-label publication-label--cited"><span aria-hidden="true">🏆</span> {{ publication_labels.esi_highly_cited_label | default: "ESI Highly Cited Paper" }}</span>
+    {%- endif -%}
   {%- endif -%}
-  {%- if labelled_publication.esi_hot or labelled_publication.title contains "[ESI Hot Paper]" -%}
-    <span class="publication-label publication-label--hot"><span aria-hidden="true">🔥</span> {{ publication_labels.esi_hot_paper_label | default: "ESI Hot Paper" }}</span>
-  {%- endif -%}
-  {%- if labelled_publication.esi_highly_cited or labelled_publication.title contains "[ESI Highly Cited Paper]" -%}
-    <span class="publication-label publication-label--cited"><span aria-hidden="true">🏆</span> {{ publication_labels.esi_highly_cited_label | default: "ESI Highly Cited Paper" }}</span>
-  {%- endif -%}
-  {%- if labelled_publication.journal_index -%}
-    {%- for idx in labelled_publication.journal_index -%}
-      {%- assign idx_slug = idx | downcase | strip -%}
-      <span class="publication-label publication-label--index publication-label--index-{{ idx_slug }}">{{ idx }}</span>
-    {%- endfor -%}
-  {%- endif -%}
-  {%- if labelled_publication.jcr -%}
-    {%- assign jcr_slug = labelled_publication.jcr | downcase | strip -%}
-    <span class="publication-label publication-label--jcr publication-label--{{ jcr_slug }}">{{ labelled_publication.jcr }}</span>
-  {%- endif -%}
-  {%- if labelled_publication.impact_factor -%}
-    <span class="publication-label publication-label--if">IF {{ labelled_publication.impact_factor }}</span>
-  {%- endif -%}
-  {%- if labelled_publication.ccf -%}
-    {%- assign ccf_slug = labelled_publication.ccf | downcase | strip -%}
-    <span class="publication-label publication-label--ccf publication-label--{{ ccf_slug }}">{{ labelled_publication.ccf }}</span>
-  {%- endif -%}
-  {%- if labelled_publication.ei -%}
-    <span class="publication-label publication-label--ei">EI</span>
-  {%- endif -%}
-  {%- if clean_publication_title != empty -%}
-    <a class="publication-label publication-label--citations" data-scholar-title="{{ clean_publication_title | escape }}"{% if labelled_publication.scholar_pub_id %} data-scholar-id="{{ labelled_publication.scholar_pub_id | escape }}"{% endif %} hidden target="_blank" rel="noopener noreferrer"><span class="publication-label__cit-left"><svg class="publication-label__scholar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>{{ publication_labels.citations_badge_label | default: "Citations" }}</span></span><span class="publication-label__cit-count"></span></a>
+  {%- if label_mode == "all" or label_mode == "metrics" -%}
+    {%- if labelled_publication.journal_index -%}
+      {%- for idx in labelled_publication.journal_index -%}
+        {%- assign idx_slug = idx | downcase | strip -%}
+        <span class="publication-label publication-label--index publication-label--index-{{ idx_slug }}">{{ idx }}</span>
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if labelled_publication.jcr -%}
+      {%- assign jcr_slug = labelled_publication.jcr | downcase | strip -%}
+      <span class="publication-label publication-label--jcr publication-label--{{ jcr_slug }}">{{ labelled_publication.jcr }}</span>
+    {%- endif -%}
+    {%- if labelled_publication.impact_factor -%}
+      <span class="publication-label publication-label--if">IF {{ labelled_publication.impact_factor }}</span>
+    {%- endif -%}
+    {%- if labelled_publication.ccf -%}
+      {%- assign ccf_slug = labelled_publication.ccf | downcase | strip -%}
+      <span class="publication-label publication-label--ccf publication-label--{{ ccf_slug }}">{{ labelled_publication.ccf }}</span>
+    {%- endif -%}
+    {%- if labelled_publication.ei -%}
+      <span class="publication-label publication-label--ei">EI</span>
+    {%- endif -%}
+    {%- if clean_publication_title != empty -%}
+      <a class="publication-label publication-label--citations" data-scholar-title="{{ clean_publication_title | escape }}"{% if labelled_publication.scholar_pub_id %} data-scholar-id="{{ labelled_publication.scholar_pub_id | escape }}"{% endif %} aria-label="{{ publication_labels.citations_badge_label | default: 'Citations' }}" title="{{ publication_labels.citations_badge_label | default: 'Citations' }}" hidden target="_blank" rel="noopener noreferrer"><span class="publication-label__cit-left"><svg class="publication-label__scholar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></span><span class="publication-label__cit-count"></span></a>
+    {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
 {%- if publication_badges != empty -%}
