@@ -10,6 +10,7 @@ doi: 10.3390/math11143133
 code_url: "https://github.com/Lucky-YitingLin/Dynamic-RNA-Coding-Color-Image-Cipher-Based-on-Chain-Feedback-Structure"
 full_citation: "Heping Wen; Shenghao Kang; Zhuxi Wu; Yiting Lin; Yiming Huang. Dynamic RNA Coding Color Image Cipher Based on Chain Feedback Structure. Mathematics 2023, 11 (14), 3133."
 esi_highly_cited: true
+corresponding_author: true
 # slidesurl: 'https://donotwanttogrowup.github.io/YitingLin.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Dynamic RNA Coding Color Image Cipher Based on Chain Feedback Structure.pdf'
 citation: 'Wen, H., Kang, S., Wu, Z., Lin, Y., & Huang, Y. (2023). Dynamic RNA Coding Color Image Cipher Based on Chain Feedback Structure. In Mathematics (Vol. 11, Issue 14, p. 3133). MDPI AG. https://doi.org/10.3390/math11143133

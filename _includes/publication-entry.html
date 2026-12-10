@@ -22,6 +22,6 @@
 <li class="publication-entry{{ entry_highlight_class }}" value="{{ include.number }}">
   <p class="publication-citation">
     <a class="publication-number" href="{{ entry_paper.url | relative_url | escape }}" aria-label="[{{ include.number }}] {{ details_label }} · {{ entry_title | escape }}">[{{ include.number }}]</a>
-    <span class="publication-reference">{% include publication-labels.html publication=entry_paper %}{{ entry_citation | default: entry_title | escape_once }}{% include publication-links.html paper=entry_paper %}</span>
+    <span class="publication-reference">{% include publication-labels.html publication=entry_paper %} {% include publication-citation-formatted.html paper=entry_paper citation=entry_citation %}{% include publication-links.html paper=entry_paper %}</span>
   </p>
 </li>

@@ -1,0 +1,28 @@
+{%- assign fmt_paper = include.paper -%}
+{%- assign fmt_raw = include.citation | default: fmt_paper.full_citation | default: fmt_paper.citation | split: "https://doi.org/" | first | strip -%}
+{%- assign fmt_venue = fmt_paper.venue | strip -%}
+{%- if fmt_paper.corresponding_author -%}
+  {%- assign self_author_html = '<strong class="publication-author-self">Yiting Lin*</strong>' -%}
+{%- else -%}
+  {%- assign self_author_html = '<strong class="publication-author-self">Yiting Lin</strong>' -%}
+{%- endif -%}
+{%- assign fmt_parts = fmt_raw | split: ". " -%}
+{%- if fmt_parts.size >= 3 -%}
+  {%- assign fmt_authors = fmt_parts[0] | escape_once | replace: "Yiting Lin", self_author_html -%}
+  {%- assign fmt_title = fmt_parts[1] | escape_once -%}
+  {%- assign fmt_tail = fmt_parts | slice: 2, fmt_parts.size | join: ". " | escape_once -%}
+  {%- if fmt_venue != empty -%}
+    {%- assign fmt_venue_escaped = fmt_venue | escape_once -%}
+    {%- assign fmt_venue_html = '<cite class="publication-venue">' | append: fmt_venue_escaped | append: '</cite>' -%}
+    {%- if fmt_tail contains fmt_venue_escaped -%}
+      {%- assign fmt_tail = fmt_tail | replace_first: fmt_venue_escaped, fmt_venue_html -%}
+    {%- elsif fmt_venue_escaped contains " · " -%}
+      {%- assign fmt_venue_dot = fmt_venue_escaped | replace: " · ", ". " -%}
+      {%- assign fmt_venue_dot_html = '<cite class="publication-venue">' | append: fmt_venue_dot | append: '</cite>' -%}
+      {%- assign fmt_tail = fmt_tail | replace_first: fmt_venue_dot, fmt_venue_dot_html -%}
+    {%- endif -%}
+  {%- endif -%}
+  {{ fmt_authors }}. <span class="publication-title">{{ fmt_title }}</span>. {{ fmt_tail }}
+{%- else -%}
+  {{ fmt_raw | escape_once | replace: "Yiting Lin", self_author_html }}
+{%- endif -%}

@@ -19,7 +19,27 @@
   .publication-citation {
     margin: 0;
     overflow-wrap: break-word;
+    text-align: justify;
+    text-justify: inter-ideograph;
   }
+}
+
+.publication-author-self {
+  font-weight: 700;
+  color: #16202a;
+}
+
+.publication-title {
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  color: #18222d;
+}
+
+.publication-venue {
+  font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  font-weight: 700;
+  font-style: italic;
+  color: #1f4863;
 }
 
 .publication-entry {

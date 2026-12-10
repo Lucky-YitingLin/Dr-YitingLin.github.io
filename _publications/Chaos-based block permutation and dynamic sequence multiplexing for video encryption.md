@@ -10,6 +10,7 @@ doi: 10.1038/s41598-023-41082-9
 code_url: "https://github.com/Lucky-YitingLin/Chaos-based-block-permutation-and-dynamic-sequence-multiplexing-for-video-encryption"
 full_citation: "Heping Wen; Yiting Lin; Zhiyu Xie; Tengyu Liu. Chaos-Based Block Permutation and Dynamic Sequence Multiplexing for Video Encryption. Scientific Reports 2023, 13 (1)."
 esi_highly_cited: true
+corresponding_author: true
 # slidesurl: 'https://donotwanttogrowup.github.io/files/slides1.pdf'
 paperurl: 'https://donotwanttogrowup.github.io/files/Chaos-based block permutation and dynamic sequence multiplexing for video encryption.pdf'
 citation: 'Wen, H., Lin, Y., Xie, Z., & Liu, T. (2023). Chaos-based block permutation and dynamic sequence multiplexing for video encryption. In Scientific Reports (Vol. 13, Issue 1). Springer Science and Business Media LLC. https://doi.org/10.1038/s41598-023-41082-9
