@@ -57,8 +57,13 @@
         return;
       }
 
-      var label = el.getAttribute('data-citation-label') || 'Citations';
-      el.textContent = label + ': ' + count;
+      var countEl = el.querySelector('.publication-label__cit-count');
+      if (countEl) {
+        countEl.textContent = String(count);
+      } else {
+        var label = el.getAttribute('data-citation-label') || 'Citations';
+        el.textContent = label + ': ' + count;
+      }
 
       if (pub.citedby_url) {
         el.setAttribute('href', pub.citedby_url);

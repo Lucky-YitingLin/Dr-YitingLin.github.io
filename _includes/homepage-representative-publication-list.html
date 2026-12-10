@@ -33,7 +33,7 @@
           {% include publication-labels.html publication=paper %}
           {% if selected.award %}<span class="representative-publication__award">{{ selected.award[include.homepage_lang] | escape }}</span>{% endif %}
           <span class="publication-links">
-            <a class="publication-link" href="{{ paper.url | relative_url | escape }}" aria-label="{{ include.homepage_text.publication_details }}: {{ paper_title | escape }}">{{ include.homepage_text.publication_details }}</a>
+            <a class="publication-link publication-link--web" href="{{ paper.url | relative_url | escape }}" aria-label="{{ include.homepage_text.publication_details }}: {{ paper_title | escape }}"><i class="fas fa-globe" aria-hidden="true"></i> Web</a>
           </span>
         </div>
       </li>

@@ -54,6 +54,7 @@
 
 .publication-labels {
   display: inline-flex;
+  align-items: center;
   gap: 0.35em 0.42em;
   vertical-align: middle;
 }
@@ -74,8 +75,11 @@
 }
 
 .publication-label--citations {
-  color: #0e5a6d;
-  background: #ddf3f6;
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
   font-variant-numeric: tabular-nums;
   text-decoration: none;
 
@@ -84,10 +88,40 @@
   }
 
   &[href]:hover {
-    color: #094554;
-    background: #c8eaf0;
     text-decoration: none;
+
+    .publication-label__cit-left {
+      background: #e6e9ed;
+    }
+
+    .publication-label__cit-count {
+      background: #84bdf5;
+    }
   }
+}
+
+.publication-label__cit-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  padding: 0.13em 0.48em;
+  color: #333;
+  background: #f0f2f4;
+}
+
+.publication-label__scholar-icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  display: block;
+}
+
+.publication-label__cit-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.13em 0.5em;
+  color: #222;
+  background: #9cf;
 }
 
 .publication-label--invited {
@@ -168,6 +202,11 @@
 
 .publication-links {
   margin-inline-start: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35em 0.45em;
   font-size: 0.85em;
 }
 
@@ -176,8 +215,57 @@
   white-space: nowrap;
 }
 
+.publication-link--web,
 .publication-link--code {
-  color: $github-color;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  padding: 0.14em 0.62em;
+  border-radius: 0.25rem;
+  font-size: 0.94em;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.publication-link--web {
+  color: #fff;
+  background: #245370;
+  box-shadow: 0 1px 2px rgba(36, 83, 112, 0.18);
+
+  &:visited {
+    color: #fff;
+  }
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    background: #1a3f57;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(26, 63, 87, 0.24);
+  }
+}
+
+.award-card__meta > .publication-link--web {
+  margin-inline-start: auto;
+}
+
+.publication-link--code {
+  color: #24292e;
+  background: #f0f2f5;
+  border: 1px solid #d5dbe2;
+
+  &:visited {
+    color: #24292e;
+  }
+
+  &:hover,
+  &:focus {
+    color: #111;
+    background: #e3e7ec;
+    text-decoration: none;
+  }
 }
 
 .representative-publications h3 {
