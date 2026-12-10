@@ -1,0 +1,46 @@
+{%- include base_path -%}
+{%- assign blog_lang = page.lang | default: 'en' -%}
+<div class="blog-archive">
+  {%- assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+  {%- for year_group in posts_by_year %}
+    <section class="blog-year-section">
+      <h2 id="{{ year_group.name | slugify }}" class="blog-year-heading">{{ year_group.name }}</h2>
+      <ul class="blog-list" role="list">
+        {%- for post in year_group.items %}
+          {%- assign post_topic = post.topic | default: 'note' -%}
+          {%- if post_topic == 'media' -%}
+            {%- if blog_lang == 'zh' -%}{%- assign topic_label = '媒体报道' -%}{%- else -%}{%- assign topic_label = 'Media' -%}{%- endif -%}
+          {%- elsif post_topic == 'academic' -%}
+            {%- if blog_lang == 'zh' -%}{%- assign topic_label = '学术交流' -%}{%- else -%}{%- assign topic_label = 'Academic' -%}{%- endif -%}
+          {%- elsif post_topic == 'volunteering' -%}
+            {%- if blog_lang == 'zh' -%}{%- assign topic_label = '公益实践' -%}{%- else -%}{%- assign topic_label = 'Volunteering' -%}{%- endif -%}
+          {%- else -%}
+            {%- if blog_lang == 'zh' -%}{%- assign topic_label = '随笔' -%}{%- else -%}{%- assign topic_label = 'Note' -%}{%- endif -%}
+          {%- endif -%}
+          <li class="blog-card blog-card--{{ post_topic }}{% if post.cover %} blog-card--with-cover{% endif %}">
+            <div class="blog-card__body">
+              <div class="blog-card__meta">
+                <time class="blog-card__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+                <span class="blog-card__topic blog-card__topic--{{ post_topic }}">{{ topic_label }}</span>
+              </div>
+              <h3 class="blog-card__title">
+                <a href="{{ base_path }}{{ post.url }}">{{ post.title | escape }}</a>
+              </h3>
+              {%- if post.excerpt %}
+                <p class="blog-card__excerpt">{{ post.excerpt | strip_html | strip_newlines | strip | escape }}</p>
+              {%- endif %}
+              <div class="blog-card__footer">
+                <a class="publication-link" href="{{ base_path }}{{ post.url }}">{% if blog_lang == 'zh' %}阅读全文{% else %}Read more{% endif %} &rarr;</a>
+              </div>
+            </div>
+            {%- if post.cover %}
+              <a class="blog-card__cover" href="{{ base_path }}{{ post.url }}" aria-hidden="true" tabindex="-1">
+                <img src="{{ base_path }}{{ post.cover }}" alt="" loading="lazy">
+              </a>
+            {%- endif %}
+          </li>
+        {%- endfor %}
+      </ul>
+    </section>
+  {%- endfor %}
+</div>
