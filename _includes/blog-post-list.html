@@ -17,26 +17,19 @@
           {%- else -%}
             {%- if blog_lang == 'zh' -%}{%- assign topic_label = '随笔' -%}{%- else -%}{%- assign topic_label = 'Note' -%}{%- endif -%}
           {%- endif -%}
-          <li class="blog-card blog-card--{{ post_topic }}{% if post.cover %} blog-card--with-cover{% endif %}">
-            <div class="blog-card__body">
-              <div class="blog-card__meta">
-                <time class="blog-card__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-                <span class="blog-card__topic blog-card__topic--{{ post_topic }}">{{ topic_label }}</span>
-              </div>
-              <h3 class="blog-card__title">
-                <a href="{{ base_path }}{{ post.url }}">{{ post.title | escape }}</a>
-              </h3>
-              {%- if post.excerpt %}
-                <p class="blog-card__excerpt">{{ post.excerpt | strip_html | strip_newlines | strip | escape }}</p>
-              {%- endif %}
-              <div class="blog-card__footer">
-                <a class="publication-link" href="{{ base_path }}{{ post.url }}">{% if blog_lang == 'zh' %}阅读全文{% else %}Read more{% endif %} &rarr;</a>
-              </div>
+          <li class="blog-card blog-card--{{ post_topic }}">
+            <div class="blog-card__meta">
+              <time class="blog-card__date award-year--{{ year_group.name }}" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+              <span class="blog-card__topic blog-card__topic--{{ post_topic }}">{{ topic_label }}</span>
             </div>
-            {%- if post.cover %}
-              <a class="blog-card__cover" href="{{ base_path }}{{ post.url }}" aria-hidden="true" tabindex="-1">
-                <img src="{{ base_path }}{{ post.cover }}" alt="" loading="lazy">
-              </a>
+            <h3 class="blog-card__title">
+              <a href="{{ base_path }}{{ post.url }}">{{ post.title | escape }}</a>
+            </h3>
+            {%- if post.excerpt %}
+              <div class="blog-card__bottom">
+                <p class="blog-card__excerpt">{{ post.excerpt | strip_html | strip_newlines | strip | escape }}</p>
+                <a class="publication-link" href="{{ base_path }}{{ post.url }}">{% if blog_lang == 'zh' %}阅读全文{% else %}Read more{% endif %}</a>
+              </div>
             {%- endif %}
           </li>
         {%- endfor %}
