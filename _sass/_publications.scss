@@ -124,9 +124,67 @@
   color: #17603a;
 }
 
+.representative-publications__details {
+  margin: 0.9em 0 1.1em;
+  border: 1px solid #dde6ee;
+  border-radius: $border-radius;
+  background: #fafcfd;
+}
+
+.representative-publications__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  padding: 0.65em 0.9em;
+  cursor: pointer;
+  font-weight: 700;
+  color: #245370;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: "▸";
+    display: inline-block;
+    margin-inline-end: 0.45em;
+    transition: transform 0.18s ease;
+  }
+}
+
+.representative-publications__details[open] > .representative-publications__summary {
+  border-bottom: 1px solid #e4ecf2;
+
+  &::before {
+    transform: rotate(90deg);
+  }
+}
+
+.representative-publications__summary-title {
+  margin-inline-end: auto;
+}
+
+.representative-publications__summary-count {
+  padding: 0.1em 0.55em;
+  border-radius: 0.25rem;
+  background: #e6eff5;
+  color: #245370;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.representative-publications__details-body {
+  padding: 0.35em 0.9em 0.75em;
+}
+
 .publication-list > .representative-publication--new,
 .publication-list > .representative-publication--hot,
-.publication-list > .representative-publication--cited {
+.publication-list > .representative-publication--cited,
+.publication-list > .publication-entry--hot,
+.publication-list > .publication-entry--cited {
   margin: 0.65em 0;
   padding: 0.8em;
   border-radius: $border-radius;
@@ -138,7 +196,8 @@
   background: #f4f9fc;
 }
 
-.publication-list > .representative-publication--hot {
+.publication-list > .representative-publication--hot,
+.publication-list > .publication-entry--hot {
   border: 1px solid #f2d2cf;
   border-inline-start: 0.2rem solid #c94a42;
   background: #fdf5f5;
@@ -152,7 +211,8 @@
   }
 }
 
-.publication-list > .representative-publication--cited {
+.publication-list > .representative-publication--cited,
+.publication-list > .publication-entry--cited {
   border: 1px solid #cde5d5;
   border-inline-start: 0.2rem solid #2e8b57;
   background: #f3faf5;

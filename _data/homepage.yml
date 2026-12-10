@@ -6,6 +6,7 @@ research_metrics:
 
 representative_publications:
   - heading: featured_heading
+    hide_heading: true
     full_citation: true
     papers:
       - doi: 10.1109/tcsvt.2026.3761976
@@ -19,6 +20,7 @@ representative_publications:
           en: Computer Academy of Guangdong Outstanding Research Papers, Third Prize, 2025
           zh: 广东省计算机学会优秀学术论文，2025 年三等奖
   - heading: other_heading
+    collapsible: true
     subgroups:
       - heading: other_hot_heading
         tone: hot

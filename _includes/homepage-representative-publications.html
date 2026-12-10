@@ -2,14 +2,43 @@
 {%- assign homepage_text = site.data.homepage.labels[homepage_lang] -%}
 <div class="representative-publications">
 {%- for group in site.data.homepage.representative_publications %}
-  <h3>{{ homepage_text[group.heading] }}</h3>
-  {%- if group.subgroups %}
-    {%- for subgroup in group.subgroups %}
-      <h4 class="representative-publications__subheading{% if subgroup.tone %} representative-publications__subheading--{{ subgroup.tone }}{% endif %}">{{ homepage_text[subgroup.heading] }}</h4>
-      {% include homepage-representative-publication-list.html papers=subgroup.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
-    {%- endfor %}
+  {%- if group.collapsible %}
+    {%- assign group_count = 0 -%}
+    {%- if group.subgroups -%}
+      {%- for subgroup in group.subgroups -%}
+        {%- assign group_count = group_count | plus: subgroup.papers.size -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign group_count = group.papers.size -%}
+    {%- endif -%}
+    <details class="representative-publications__details">
+      <summary class="representative-publications__summary">
+        <span class="representative-publications__summary-title">{{ homepage_text[group.heading] }}</span>
+        <span class="representative-publications__summary-count">{% if homepage_lang == 'zh' %}{{ group_count }} 篇{% else %}{{ group_count }} papers{% endif %}</span>
+      </summary>
+      <div class="representative-publications__details-body">
+        {%- if group.subgroups %}
+          {%- for subgroup in group.subgroups %}
+            <h4 class="representative-publications__subheading{% if subgroup.tone %} representative-publications__subheading--{{ subgroup.tone }}{% endif %}">{{ homepage_text[subgroup.heading] }}</h4>
+            {% include homepage-representative-publication-list.html papers=subgroup.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
+          {%- endfor %}
+        {%- else %}
+          {% include homepage-representative-publication-list.html papers=group.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
+        {%- endif %}
+      </div>
+    </details>
   {%- else %}
-    {% include homepage-representative-publication-list.html papers=group.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
+    {%- unless group.hide_heading %}
+      <h3>{{ homepage_text[group.heading] }}</h3>
+    {%- endunless %}
+    {%- if group.subgroups %}
+      {%- for subgroup in group.subgroups %}
+        <h4 class="representative-publications__subheading{% if subgroup.tone %} representative-publications__subheading--{{ subgroup.tone }}{% endif %}">{{ homepage_text[subgroup.heading] }}</h4>
+        {% include homepage-representative-publication-list.html papers=subgroup.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
+      {%- endfor %}
+    {%- else %}
+      {% include homepage-representative-publication-list.html papers=group.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
+    {%- endif %}
   {%- endif %}
 {%- endfor %}
 <p><a href="{{ site.author.orcid | replace_first: 'http://', 'https://' | escape }}">{{ homepage_text.orcid }}</a></p>
