@@ -231,6 +231,18 @@
   background: #f5f9fc;
 }
 
+.award-card--personal {
+  border: 1px solid #cde5d5;
+  border-inline-start: 0.22rem solid #2e8b57;
+  background: #f4faf6;
+}
+
+.award-card--project {
+  border: 1px solid #dbdcf2;
+  border-inline-start: 0.22rem solid #5a5ea8;
+  background: #f7f7fc;
+}
+
 .award-card__header {
   display: flex;
   flex-wrap: wrap;
@@ -250,6 +262,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+.award-year--2025 {
+  color: #2b4490;
+  background: #e7ecfb;
+}
+
+.award-year--2024 {
+  color: #176370;
+  background: #e1f3f5;
+}
+
+.award-year--2023 {
+  color: #5e358c;
+  background: #f1e9fa;
+}
+
+.award-year--2022 {
+  color: #5c4d3c;
+  background: #efeae4;
+}
+
 .award-card__badge {
   display: inline-block;
   padding: 0.1em 0.55em;
@@ -258,14 +290,29 @@
   font-weight: 700;
 }
 
-.award-card__badge--gold {
-  color: #6b4a08;
-  background: #f6e7c1;
+.award-level--national {
+  color: #a0211c;
+  background: #fde8e6;
 }
 
-.award-card__badge--blue {
+.award-level--provincial {
+  color: #8a5200;
+  background: #fdf0d5;
+}
+
+.award-level--second {
   color: #245370;
   background: #dfedf5;
+}
+
+.award-level--third {
+  color: #754f12;
+  background: #f6ead2;
+}
+
+.award-level--university {
+  color: #17603a;
+  background: #e3f4ea;
 }
 
 .award-card__title {
