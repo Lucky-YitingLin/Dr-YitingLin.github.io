@@ -1,5 +1,8 @@
 {%- assign talks_lang = page.lang | default: 'en' -%}
 {%- assign talks_data = site.data.talks -%}
+{%- assign total_confs = talks_data.conference_reviewers.items | size -%}
+{%- assign ccfa_count = talks_data.conference_reviewers.items | where: "ccf", "CCF-A" | size -%}
+{%- assign ccfb_count = talks_data.conference_reviewers.items | where: "ccf", "CCF-B" | size -%}
 
 <div class="talks-page">
   <section class="talks-section">
@@ -17,14 +20,14 @@
             {%- if item.ei -%}
               <span class="publication-label publication-label--ei">EI</span>
             {%- endif -%}
-            <span class="talk-card__location">
-              <i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ item.location[talks_lang] | escape }}
-            </span>
           </div>
           <h3 class="talk-card__title">{{ item.title | escape }}</h3>
           <p class="talk-card__venue">{{ item.venue[talks_lang] | escape }}</p>
+          <p class="talk-card__meta-line">
+            <span class="talk-card__authors"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> {{ item.authors | escape }}</span>
+            <span class="talk-card__location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ item.location[talks_lang] | escape }}</span>
+          </p>
           <div class="talk-card__footer">
-            <span class="talk-card__authors">{{ item.authors | escape }}</span>
             <span class="talk-card__links">
               {%- if item.doi_url -%}
                 <a class="publication-link--web" href="{{ item.doi_url | escape }}" target="_blank" rel="noopener noreferrer">
@@ -46,7 +49,16 @@
   <section class="talks-section">
     <h2>{{ talks_data.conference_reviewers.heading[talks_lang] }}</h2>
     <div class="talks-reviewer-summary">
-      <p class="talks-reviewer-summary__text">{{ talks_data.conference_reviewers.summary[talks_lang] | escape }}</p>
+      <div class="talks-reviewer-summary__info">
+        <p class="talks-reviewer-summary__text">{{ talks_data.conference_reviewers.summary[talks_lang] | escape }}</p>
+        <div class="talks-reviewer-summary__stats">
+          <span class="talks-stat-pill">
+            {% if talks_lang == 'zh' %}共 {{ total_confs }} 个会议{% else %}{{ total_confs }} Conferences{% endif %}
+          </span>
+          <span class="publication-label publication-label--ccf-a">CCF-A × {{ ccfa_count }}</span>
+          <span class="publication-label publication-label--ccf-b">CCF-B × {{ ccfb_count }}</span>
+        </div>
+      </div>
       <a class="reviewer-profile-pill reviewer-profile-pill--orcid" href="{% if talks_lang == 'zh' %}{{ '/zh/reviewer/' | relative_url }}{% else %}{{ '/Reviewer/' | relative_url }}{% endif %}">
         <i class="fa-solid fa-book-open" aria-hidden="true"></i>
         {% if talks_lang == 'zh' %}查看期刊审稿列表{% else %}Journal Reviewer List{% endif %}

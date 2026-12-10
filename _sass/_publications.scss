@@ -1158,8 +1158,8 @@
 }
 
 .publication-label--ccf-a {
-  color: #9f1c2b;
-  background: #fde8eb;
+  color: #b43c00;
+  background: #ffe3cc;
 }
 
 .talks-page {
@@ -1167,10 +1167,10 @@
 }
 
 .talks-section {
-  margin-bottom: 1.75em;
+  margin-bottom: 1.9em;
 
   h2 {
-    margin: 1.25em 0 0.75em;
+    margin: 1.25em 0 0.8em;
     padding-bottom: 0.35em;
     border-bottom: 2px solid $border-color;
   }
@@ -1186,40 +1186,41 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.85em;
+  gap: 0.9em;
 }
 
 .talk-card {
   margin: 0;
-  padding: 0.95em 1.1em;
-  border: 1px solid #d4e3ee;
-  border-inline-start: 0.22rem solid #3f7a99;
+  padding: 1em 1.15em;
+  border: 1px solid #ece0c4;
+  border-inline-start: 0.24rem solid #b8860b;
   border-radius: $border-radius;
-  background: #f5f9fc;
+  background: #fdfaf3;
+  box-shadow: 0 1px 2px rgba(24, 39, 54, 0.04);
 }
 
 .talk-card__header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45em 0.5em;
-  margin-bottom: 0.48em;
+  gap: 0.42em 0.5em;
+  margin-bottom: 0.55em;
 }
 
 .talk-card__date {
   display: inline-block;
-  padding: 0.12em 0.52em;
+  padding: 0.12em 0.55em;
   border-radius: 0.25rem;
   font-size: 0.8em;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #176370;
-  background: #e1f3f5;
+  color: #754f12;
+  background: #f6ead2;
 }
 
 .talk-card__event {
   display: inline-block;
-  padding: 0.12em 0.55em;
+  padding: 0.12em 0.58em;
   border-radius: 0.25rem;
   font-size: 0.8em;
   font-weight: 600;
@@ -1227,56 +1228,55 @@
   background: #dfedf5;
 }
 
-.talk-card__location {
-  margin-inline-start: auto;
-  font-size: 0.82em;
-  color: $dark-gray;
-
-  i {
-    margin-inline-end: 0.25em;
-    color: #3f7a99;
-  }
-}
-
 .talk-card__title {
   margin: 0;
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
-  font-size: 1.01em;
+  font-size: 1.03em;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.48;
   color: #1a242f;
 }
 
 .talk-card__venue {
-  margin: 0.35em 0 0;
+  margin: 0.38em 0 0;
   font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: 0.93em;
+  font-size: 0.94em;
   font-style: italic;
-  line-height: 1.45;
+  line-height: 1.48;
   color: #24506b;
+}
+
+.talk-card__meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 1.25em;
+  margin: 0.52em 0 0;
+  font-size: 0.85em;
+  color: $dark-gray;
+
+  i {
+    margin-inline-end: 0.32em;
+    color: #9c7216;
+  }
 }
 
 .talk-card__footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.45em 0.8em;
-  margin-top: 0.6em;
-  padding-top: 0.5em;
-  border-top: 1px solid #e1ebf2;
-}
-
-.talk-card__authors {
-  font-size: 0.86em;
-  color: $dark-gray;
+  justify-content: flex-start;
+  gap: 0.5em;
+  margin-top: 0.65em;
+  padding-top: 0.55em;
+  border-top: 1px solid #eee3ca;
 }
 
 .talk-card__links {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.5em;
   font-size: 0.84em;
 }
 
@@ -1285,21 +1285,45 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65em 1em;
-  margin-bottom: 1em;
-  padding: 0.8em 1em;
+  gap: 0.7em 1em;
+  margin-bottom: 1.05em;
+  padding: 0.88em 1.05em;
   border: 1px solid #d4e3ee;
-  border-inline-start: 0.22rem solid #3f7a99;
+  border-inline-start: 0.24rem solid #3f7a99;
   border-radius: $border-radius;
   background: #f5f9fc;
 }
 
+.talks-reviewer-summary__info {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48em;
+}
+
 .talks-reviewer-summary__text {
   margin: 0;
-  flex: 1 1 16rem;
   font-size: 0.92em;
   color: $dark-gray;
   line-height: 1.5;
+}
+
+.talks-reviewer-summary__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42em;
+}
+
+.talks-stat-pill {
+  display: inline-block;
+  padding: 0.12em 0.55em;
+  border-radius: 0.25rem;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #1e4e79;
+  background: #e3f0fa;
 }
 
 .conf-reviewer-grid {
@@ -1308,37 +1332,50 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
-  gap: 0.72em;
+  gap: 0.78em;
 }
 
 .conf-reviewer-card {
   display: flex;
   flex-direction: column;
-  gap: 0.35em;
+  gap: 0.42em;
   margin: 0;
-  padding: 0.78em 0.95em;
+  padding: 0.85em 1em;
   border: 1px solid #e2e8ef;
-  border-inline-start: 0.2rem solid #7c8d9e;
+  border-inline-start: 0.24rem solid #7c8d9e;
   border-radius: $border-radius;
   background: #fafbfd;
+  box-shadow: 0 1px 2px rgba(24, 39, 54, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(24, 39, 54, 0.07);
+  }
 }
 
 .conf-reviewer-card--top {
-  border-color: #f0d4d8;
-  border-inline-start-color: #b54252;
-  background: #fdf6f7;
+  border-color: #f5cdb0;
+  border-inline-start-color: #d95d1e;
+  background: #fff5ed;
 }
 
 .conf-reviewer-card--high {
-  border-color: #e4d5eb;
-  border-inline-start-color: #7c4d96;
-  background: #faf7fc;
+  border-color: #ebd0e0;
+  border-inline-start-color: #9c3b6f;
+  background: #fcf4f8;
 }
 
 .conf-reviewer-card--standard {
-  border-color: #d4e3ee;
+  border-color: #cde0ee;
   border-inline-start-color: #3f7a99;
-  background: #f5f9fc;
+  background: #f4f9fc;
+}
+
+.conf-reviewer-card--other {
+  border-color: #cde5d5;
+  border-inline-start-color: #2e8b57;
+  background: #f4faf6;
 }
 
 .conf-reviewer-card__top {
@@ -1351,7 +1388,7 @@
 
 .conf-reviewer-card__acronym {
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
-  font-size: 0.96em;
+  font-size: 0.97em;
   font-weight: 600;
   color: #1c2833;
   letter-spacing: 0.01em;
@@ -1361,7 +1398,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3em;
+  gap: 0.32em;
 }
 
 .conf-reviewer-card__name {
@@ -1369,6 +1406,6 @@
   font-size: 0.9em;
   font-weight: 500;
   font-style: italic;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #24506b;
 }
