@@ -1,13 +1,14 @@
 ---
 permalink: /zh/
-excerpt: ""
+description: "林一挺（Yiting Lin），北师香港浸会大学（BNBU）科研助理，兼任电子科技大学中山学院程文斌教授研究生团队负责人之一，主要从事密码学、多媒体安全与图像隐私保护研究。"
+keywords: "林一挺, Yiting Lin, 个人主页, 北师香港浸会大学, BNBU, 密码学, 信息安全, 图像加密"
 author_profile: true
 lang: zh
 locale: zh-CN
 alternate_url: /
 ---
-<meta name="description" content="林一挺，现为北师香港浸会大学（BNBU）科研助理，同时担任电子科技大学中山学院程文斌教授研究生团队的负责人之一。">
-<meta name="keywords" content="林一挺, Yiting Lin, 个人主页, 密码学, 信息安全">
+
+<h1 class="screen-reader-text">林一挺 (Yiting Lin) — 个人学术主页</h1>
 
 {% assign research_metrics = site.data.homepage.research_metrics %}
 

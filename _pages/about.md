@@ -1,6 +1,7 @@
 ---
 permalink: /
-excerpt: ""
+description: "Yiting Lin (林一挺) is a research assistant at Beijing Normal–Hong Kong Baptist University (BNBU), researching cryptography, multimedia security, image privacy protection, and chaotic systems."
+keywords: "Yiting Lin, 林一挺, Yiting Lin's Homepage, JatTing Lam, BNBU, cryptography, image encryption, multimedia security"
 author_profile: true
 alternate_url: /zh/
 redirect_from: 
@@ -8,8 +9,7 @@ redirect_from:
   - /about.html
 ---
 
-<meta name="description" content="I am currently a research assistant at Beijing Normal-Hong Kong Baptist University (BNBU), advised by A.P. Donglong CHEN, within Guangdong Provincial/Zhuhai Key Laboratory of Interdisciplinary Research and Application for Data Science. I also help lead Prof. Wenbin Cheng's postgraduate research team at the University of Electronic Science and Technology of China, Zhongshan Institute, in a teaching and research role.">
-<meta name="keywords" content="Yiting Lin, 林一挺, Yiting Lin's Homepage, JatTing Lam">
+<h1 class="screen-reader-text">Yiting Lin (林一挺) — Academic Homepage</h1>
 
 {% assign research_metrics = site.data.homepage.research_metrics %}
 
