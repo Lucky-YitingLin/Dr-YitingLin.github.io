@@ -17,14 +17,20 @@ representative_publications:
           en: Computer Academy of Guangdong Outstanding Research Papers, Third Prize, 2025
           zh: 广东省计算机学会优秀学术论文，2025 年三等奖
   - heading: other_heading
-    papers:
-      - doi: 10.1016/j.eswa.2023.121514
-      - doi: 10.1016/j.jksuci.2023.101612
-      - doi: 10.1364/ol.566608
-      - doi: 10.1016/j.eswa.2024.123748
-      - doi: 10.1016/j.jestch.2024.101634
-      - doi: 10.1016/j.isci.2023.108610
-      - doi: 10.1038/s41598-023-41082-9
+    subgroups:
+      - heading: other_hot_heading
+        tone: hot
+        papers:
+          - doi: 10.1016/j.eswa.2023.121514
+          - doi: 10.1016/j.jksuci.2023.101612
+      - heading: other_cited_heading
+        tone: cited
+        papers:
+          - doi: 10.1364/ol.566608
+          - doi: 10.1016/j.eswa.2024.123748
+          - doi: 10.1016/j.jestch.2024.101634
+          - doi: 10.1016/j.isci.2023.108610
+          - doi: 10.1038/s41598-023-41082-9
 
 labels:
   en:
@@ -35,6 +41,8 @@ labels:
     esi_highly_cited_papers: ESI Highly Cited Papers
     featured_heading: Main Representative Publications
     other_heading: Other Representative Publications
+    other_hot_heading: ESI Hot Paper
+    other_cited_heading: ESI Highly Cited Paper
     new: New
     publication_details: Publication details
     orcid: ORCID profile
@@ -46,6 +54,8 @@ labels:
     esi_highly_cited_papers: ESI 高被引论文
     featured_heading: 主要代表性论文
     other_heading: 其他代表性论文
+    other_hot_heading: ESI 热点论文
+    other_cited_heading: ESI 高被引论文
     new: 最新
     publication_details: 论文详情
     orcid: ORCID 个人档案

@@ -109,6 +109,21 @@
   margin: 1.2em 0 0.35em;
 }
 
+.representative-publications__subheading {
+  margin: 0.9em 0 0.35em;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: $dark-gray;
+}
+
+.representative-publications__subheading--hot {
+  color: #a0211c;
+}
+
+.representative-publications__subheading--cited {
+  color: #17603a;
+}
+
 .publication-list > .representative-publication--new,
 .publication-list > .representative-publication--hot,
 .publication-list > .representative-publication--cited {

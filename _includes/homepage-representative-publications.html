@@ -3,48 +3,14 @@
 <div class="representative-publications">
 {%- for group in site.data.homepage.representative_publications %}
   <h3>{{ homepage_text[group.heading] }}</h3>
-  <ul class="publication-list" role="list">
-    {%- for selected in group.papers %}
-      {%- assign paper = site.publications | where: 'doi', selected.doi | first -%}
-      {%- if paper %}
-        {%- assign paper_title = paper.title | remove: '[ESI Hot Paper]' | remove: '[ESI Highly Cited Paper]' | strip %}
-        {%- assign representative_citation = paper.full_citation | default: paper.citation | split: 'https://doi.org/' | first | strip %}
-        {%- assign is_esi_hot = false -%}
-        {%- if paper.esi_hot or paper.title contains '[ESI Hot Paper]' -%}
-          {%- assign is_esi_hot = true -%}
-        {%- endif -%}
-        {%- assign is_esi_cited = false -%}
-        {%- if paper.esi_highly_cited or paper.title contains '[ESI Highly Cited Paper]' -%}
-          {%- assign is_esi_cited = true -%}
-        {%- endif -%}
-        {%- assign highlight_class = '' -%}
-        {%- if selected.new -%}
-          {%- assign highlight_class = ' representative-publication--new' -%}
-        {%- elsif is_esi_hot -%}
-          {%- assign highlight_class = ' representative-publication--hot' -%}
-        {%- elsif is_esi_cited -%}
-          {%- assign highlight_class = ' representative-publication--cited' -%}
-        {%- endif -%}
-        <li class="representative-publication{{ highlight_class }}">
-          <p class="publication-citation">
-            {% if selected.new %}<strong class="representative-publication__new">{{ homepage_text.new }}</strong>{% endif %}
-            {%- if group.full_citation and representative_citation != empty %}
-              {{ representative_citation | escape_once }}
-            {%- else %}
-              <strong>{{ paper_title | escape }}</strong>{% if paper.venue %} · <cite>{{ paper.venue | strip | escape }}</cite>{% endif %}
-            {%- endif %}
-          </p>
-          <div class="publication-meta">
-            {% include publication-labels.html publication=paper %}
-            {% if selected.award %}<span class="representative-publication__award">{{ selected.award[homepage_lang] | escape }}</span>{% endif %}
-            <span class="publication-links">
-              <a class="publication-link" href="{{ paper.url | relative_url | escape }}" aria-label="{{ homepage_text.publication_details }}: {{ paper_title | escape }}">{{ homepage_text.publication_details }}</a>
-            </span>
-          </div>
-        </li>
-      {%- endif %}
+  {%- if group.subgroups %}
+    {%- for subgroup in group.subgroups %}
+      <h4 class="representative-publications__subheading{% if subgroup.tone %} representative-publications__subheading--{{ subgroup.tone }}{% endif %}">{{ homepage_text[subgroup.heading] }}</h4>
+      {% include homepage-representative-publication-list.html papers=subgroup.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
     {%- endfor %}
-  </ul>
+  {%- else %}
+    {% include homepage-representative-publication-list.html papers=group.papers full_citation=group.full_citation homepage_lang=homepage_lang homepage_text=homepage_text %}
+  {%- endif %}
 {%- endfor %}
 <p><a href="{{ site.author.orcid | replace_first: 'http://', 'https://' | escape }}">{{ homepage_text.orcid }}</a></p>
 </div>
