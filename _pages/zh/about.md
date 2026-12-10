@@ -1,6 +1,5 @@
 ---
 permalink: /zh/
-title: "林一挺的主页"
 excerpt: ""
 author_profile: true
 lang: zh
@@ -12,12 +11,16 @@ alternate_url: /
 
 {% assign research_metrics = site.data.homepage.research_metrics %}
 
+<div class="homepage-intro" markdown="1">
+
 这里是 **林一挺（Yiting Lin）**。
 我目前是北师香港浸会大学（BNBU）的科研助理，指导导师（博导）是[陈东龙教授](https://staff.uic.edu.cn/donglongchen/en)，主要依托广东省/珠海市数据科学跨学科研究与应用重点实验室开展工作。同时兼任电子科技大学中山学院[程文斌教授](https://jsjxy.zsc.edu.cn/szdw/szdwzg/1dje8dg8bfln5.shtml)研究生团队的负责人之一，主要担任教学科研岗/科研助理。
 
 自 {{ research_metrics.first_publication_year }} 年以来，我已发表 {{ research_metrics.publication_count_floor }} 余篇论文。根据 Essential Science Indicators（ESI），其中有 {{ research_metrics.esi_highly_cited_papers }} 篇高被引论文和 {{ research_metrics.esi_hot_papers }} 篇热点论文。我曾为 IEEE TIFS、IEEE TDSC、IEEE TMM、IEEE TIP、IEEE TCSVT、IEEE TCYB、IEEE TSMC-S、IEEE TCAS-I、IEEE TCAS-II、IEEE TBD、IEEE TII、IEEE TCE、IEEE TIE、ACM TOMM 等知名期刊担任同行评审人，也为 Elsevier、Springer Nature、Wiley、IOP Publishing、Taylor & Francis、MDPI 等学术出版机构的期刊提供审稿服务。
 
 如果您对我的任何研究方向感兴趣，我始终乐于交流与合作。欢迎通过 YitingLin [at] ieee.org 与我联系。
+
+</div>
 
 {% include homepage-research-metrics.html %}
 

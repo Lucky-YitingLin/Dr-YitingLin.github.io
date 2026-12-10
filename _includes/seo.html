@@ -12,7 +12,7 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
+{% if page.title and page.title != "" and page.title != display_site_title %}
   {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: display_site_title %}
 {% endif %}
 

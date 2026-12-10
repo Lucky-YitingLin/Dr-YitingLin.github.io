@@ -1,6 +1,5 @@
 ---
 permalink: /
-title: "Yiting Lin's Homepage"
 excerpt: ""
 author_profile: true
 alternate_url: /zh/
@@ -14,11 +13,15 @@ redirect_from:
 
 {% assign research_metrics = site.data.homepage.research_metrics %}
 
+<div class="homepage-intro" markdown="1">
+
 I am **Yiting Lin (林一挺)**, a research assistant at Beijing Normal–Hong Kong Baptist University (BNBU). I work in the Guangdong Provincial/Zhuhai Key Laboratory of Interdisciplinary Research and Application for Data Science under [Prof. Donglong Chen](https://staff.uic.edu.cn/donglongchen/en). I also help lead [Prof. Wenbin Cheng](https://jsjxy.zsc.edu.cn/szdw/szdwzg/1dje8dg8bfln5.shtml)'s postgraduate research team at the University of Electronic Science and Technology of China, Zhongshan Institute, in a teaching and research role.
 
 I have published over {{ research_metrics.publication_count_floor }} papers since {{ research_metrics.first_publication_year }}. Essential Science Indicators (ESI) lists {{ research_metrics.esi_highly_cited_papers }} of my papers as highly cited and {{ research_metrics.esi_hot_papers }} as hot papers. I review for journals including IEEE TIFS, IEEE TDSC, IEEE TMM, IEEE TIP, IEEE TCSVT, IEEE TCYB, IEEE TSMC-S, IEEE TCAS-I, IEEE TCAS-II, IEEE TBD, IEEE TII, IEEE TCE, IEEE TIE, and ACM TOMM, as well as journals published by Elsevier, Springer Nature, Wiley, IOP Publishing, Taylor & Francis, and MDPI.
 
 I welcome discussions and research collaborations. You can reach me at YitingLin [at] ieee.org.
+
+</div>
 
 {% include homepage-research-metrics.html %}
 

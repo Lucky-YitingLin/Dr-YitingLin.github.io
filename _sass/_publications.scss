@@ -134,11 +134,13 @@
 .representative-publications__summary {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 0.45em;
   padding: 0.65em 0.9em;
   cursor: pointer;
   font-weight: 700;
   color: #245370;
+  text-align: left;
   list-style: none;
 
   &::-webkit-details-marker {
@@ -232,6 +234,11 @@
   .publication-label + .publication-label::before {
     content: none;
   }
+}
+
+.homepage-intro p {
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 .awards-section {
