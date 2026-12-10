@@ -1,14 +1,31 @@
 groups:
-  - id: academic
+  - id: working
     tone: academic
     heading:
-      en: "🎓 Higher Education & Academic Mentoring"
-      zh: "🎓 高校教学与科研指导"
+      en: "💼 Working Experience"
+      zh: "💼 工作经历"
     items:
-      - period: "2024.07"
+      - period: "2024.09 – 2026.08"
         role:
           en: "Research Assistant"
           zh: "科研助理"
+        venue:
+          en: "Beijing Normal–Hong Kong Baptist University (BNBU)"
+          zh: "北京师范大学–香港浸会大学（BNBU）"
+        location:
+          en: "Zhuhai, Guangdong"
+          zh: "广东 · 珠海"
+        highlights:
+          en:
+            - "Under the supervision of Dr. Donglong Chen, contributed to the design of a multimedia security framework integrating lightweight encryption, encrypted-domain watermarking, and forgery detection for IoT and UAV scenarios."
+            - "Reviewed literature and supported experiments on 3D watermarking and neural rendering, focusing on robustness against AI-generated forgeries."
+          zh:
+            - "在陈东龙博士指导下，参与设计面向物联网与无人机场景的多媒体安全框架，融合轻量级加密、密文域水印与伪造检测技术。"
+            - "开展 3D 水印与神经渲染方向文献调研及实验支撑，重点研究抗 AI 生成伪造的鲁棒性。"
+      - period: "2024.05 – 2026.07"
+        role:
+          en: "Teacher (Teaching & Research / Research Assistant)"
+          zh: "教研岗教师 / 科研助理"
         venue:
           en: "University of Electronic Science and Technology of China, Zhongshan Institute"
           zh: "电子科技大学中山学院"
@@ -17,12 +34,12 @@ groups:
           zh: "广东 · 中山"
         highlights:
           en:
-            - "Conducted scientific research, analyzed experimental data, published academic articles, and assisted faculty in completing research projects."
-            - "Supervised students in research competitions and instructed them in foundational laboratory practices."
+            - "Conducted scientific research, analyzed relevant data, published academic articles, and assisted professors and other research staff to complete research projects."
+            - "Supervised students in research competitions and instructed them in basic laboratory techniques."
           zh:
             - "开展科学研究与实验数据分析，发表学术论文，并协助导师与科研团队推进项目实施。"
             - "指导学生参与科研竞赛，并负责实验室基础技能培训。"
-      - period: "2020.09"
+      - period: "2020.09 – 2024.05"
         role:
           en: "Teaching Assistant"
           zh: "课程助教"
@@ -34,14 +51,61 @@ groups:
           zh: "广东 · 中山"
         highlights:
           en:
-            - "Contributed to developing new teaching materials and distributing instructional resources for four courses, including Chaotic Image Encryption Technology and Nationalized Confidential Communication System."
+            - "Involved in developing new teaching materials and distributing instructional resources for four courses, including Chaotic Image Encryption Technology and Nationalized Confidential Communication System."
           zh:
             - "参与 4 门课程的新教材与教学资料编写及分发，包括《混沌图像加密技术》与《国产化保密通信系统》等课程。"
+      - period: "2022.07 – 2022.08"
+        role:
+          en: "Marketing Assistant"
+          zh: "市场助理"
+        venue:
+          en: "Lenovo (Beijing) Co., Ltd."
+          zh: "联想（北京）有限公司"
+        location:
+          en: "Beijing"
+          zh: "北京"
+        highlights:
+          en:
+            - "One-on-one mentored by a senior manager; assisted with large-scale activity operations, planning, and on-site coordination."
+            - "Conducted market research and formulated marketing strategies such as the “Back-to-School Season” campaign; won First Place in the national scheme report and led a 7-person team to earn “The Best Team” award."
+            - "Volunteered in the “Good Holiday” public welfare projects for a total of 144 hours."
+          zh:
+            - "接受高层管理者一对一指导，协助负责大型活动的策划、运营与现场统筹。"
+            - "开展市场调研并制定“开学季”等营销策略，获全国方案报告第一名，并带领 7 人团队获评“最佳团队”。"
+            - "参与“美好假期”公益志愿项目，累计志愿服务 144 小时。"
+
+  - id: research
+    tone: research
+    heading:
+      en: "🔬 Research Experience"
+      zh: "🔬 研究经历"
+    items:
+      - period: "2021.03 – 2024.09"
+        role:
+          en: "Research Assistant & Laboratory Director"
+          zh: "科研助理 & 实验室负责人"
+        venue:
+          en: "Intelligent IoT and Secure Communication Innovation Lab, Guangdong Province University Science Park"
+          zh: "广东省大学科技园智能物联与安全通信创新实验室"
+        location:
+          en: "Supervised by Prof. Heping Wen & Prof. Chongfu Zhang"
+          zh: "指导教师：文和平教授、张崇富教授"
+        highlights:
+          en:
+            - "Research on Security Enhancement Methods of Chaotic Cryptography for Digital Images and Their Applications (Sep 2023 – Jul 2024): Analyzed classic algorithms in security, decrypted them through cryptanalysis, and improved flawed algorithms."
+            - "Research on Verifiably Secure Digital Image Compression Chaotic Secure Communication (Sep 2022 – Sep 2023): Researched joint compression based on chaos and frequency domain to improve transmission efficiency while preventing physical-layer attacks and eavesdropping."
+            - "Research on Secure Communication Technologies in Access Networks Based on Cryptanalysis (May 2021 – May 2023): Researched a new efficient secure access network mechanism based on cryptographic analysis, key security enhancement techniques, and multi-user controllable dynamic confidentiality methods."
+            - "Research on a Novel Secure Optical Access System and its Key Technology Based on Cryptanalysis (Feb 2021 – Jun 2024): Developed security algorithms and mechanisms for network communication in fiber-optic access based on cryptanalysis research and propelled its practical application."
+          zh:
+            - "数字图像混沌密码安全增强方法及其应用研究（2023.09 – 2024.07）：分析多种经典图像加密算法的安全性，通过密码分析破译并改进存在安全缺陷的算法。"
+            - "可证明安全的数字图像压缩混沌保密通信研究（2022.09 – 2023.09）：研究基于混沌与频域的联合压缩加密技术，提升传输效率并抵御物理层攻击与窃听。"
+            - "基于密码分析的接入网安全通信技术研究（2021.05 – 2023.05）：研究基于密码分析的高效安全接入网机制、密钥安全增强技术及多用户可控动态保密方法。"
+            - "基于密码分析的新型安全光接入系统及其关键技术研究（2021.02 – 2024.06）：研发光纤接入网络通信安全算法与机制，推动其实际工程应用。"
 
   - id: outreach
     tone: outreach
     heading:
-      en: "💻 Programming Instruction & Volunteering"
+      en: "💻 Teaching & Volunteering"
       zh: "💻 编程教学与志愿服务"
     items:
       - period: "2024.09"

@@ -14,8 +14,8 @@ main:
   - title: "Awards"
     url: /Awards/
 
-  - title: "Teaching"
-    url: /teaching/
+  - title: "Experience"
+    url: /experience/
 
   - title: "Blog Posts"
     url: /year-archive/
@@ -35,8 +35,8 @@ zh:
   - title: "荣誉获奖"
     url: /zh/awards/
 
-  - title: "教学经历"
-    url: /zh/teaching/
+  - title: "经历"
+    url: /zh/experience/
 
   - title: "博客文章"
     url: /zh/year-archive/

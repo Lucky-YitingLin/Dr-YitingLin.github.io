@@ -1,0 +1,47 @@
+{%- assign others_lang = page.lang | default: 'en' -%}
+{%- assign others_data = site.data.others -%}
+<div class="others-page">
+  <section class="others-section">
+    <h2>{{ others_data.research_interests.heading[others_lang] }}</h2>
+    <div class="others-intro-card">
+      <div class="others-tags">
+        {%- for tag in others_data.research_interests.tags[others_lang] -%}
+          <span class="others-tag">{{ tag | escape }}</span>
+        {%- endfor -%}
+      </div>
+      <p class="others-intro-card__desc">{{ others_data.research_interests.description[others_lang] | escape }}</p>
+    </div>
+  </section>
+
+  <section class="others-section">
+    <h2>{{ others_data.patents.heading[others_lang] }}</h2>
+    <ul class="patent-list" role="list">
+      {%- for item in others_data.patents.items -%}
+        <li class="patent-card patent-card--invention">
+          <div class="patent-card__header">
+            <span class="patent-card__year">{{ item.year }}</span>
+            <span class="patent-card__badge patent-card__badge--role">{{ item.role[others_lang] | escape }}</span>
+            <span class="patent-card__code">{{ item.number_label[others_lang] | escape }}</span>
+          </div>
+          <h3 class="patent-card__title">{{ item.title[others_lang] | escape }}</h3>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="others-section">
+    <h2>{{ others_data.software_copyrights.heading[others_lang] }}</h2>
+    <ul class="patent-list" role="list">
+      {%- for item in others_data.software_copyrights.items -%}
+        <li class="patent-card patent-card--software">
+          <div class="patent-card__header">
+            <span class="patent-card__year patent-card__year--software">{{ item.year }}</span>
+            <span class="patent-card__badge patent-card__badge--software">{{ item.reg_no[others_lang] | escape }}</span>
+            <span class="patent-card__code">{{ item.cert_no[others_lang] | escape }}</span>
+          </div>
+          <h3 class="patent-card__title">{{ item.title[others_lang] | escape }}</h3>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+</div>

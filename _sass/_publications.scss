@@ -644,6 +644,12 @@
   background: #f5f9fc;
 }
 
+.teaching-card--research {
+  border: 1px solid #dbdcf2;
+  border-inline-start: 0.22rem solid #5a5ea8;
+  background: #f7f7fc;
+}
+
 .teaching-card--outreach {
   border: 1px solid #cde5d5;
   border-inline-start: 0.22rem solid #2e8b57;
@@ -680,6 +686,11 @@
 .teaching-card__role--academic {
   color: #245370;
   background: #dfedf5;
+}
+
+.teaching-card__role--research {
+  color: #464891;
+  background: #eaeafb;
 }
 
 .teaching-card__role--outreach {
@@ -1012,4 +1023,136 @@
     color: #5b3c0b;
     background: #f2dfb3;
   }
+}
+
+.others-section {
+  margin-bottom: 1.75em;
+
+  h2 {
+    margin: 1.25em 0 0.75em;
+    padding-bottom: 0.35em;
+    border-bottom: 2px solid $border-color;
+  }
+
+  &:first-child h2 {
+    margin-top: 0.5em;
+  }
+}
+
+.others-intro-card {
+  padding: 0.95em 1.1em;
+  border: 1px solid #d4e3ee;
+  border-inline-start: 0.22rem solid #3f7a99;
+  border-radius: $border-radius;
+  background: #f5f9fc;
+}
+
+.others-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-bottom: 0.7em;
+}
+
+.others-tag {
+  display: inline-block;
+  padding: 0.14em 0.6em;
+  border-radius: 0.25rem;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: #245370;
+  background: #dfedf5;
+}
+
+.others-intro-card__desc {
+  margin: 0;
+  font-size: 0.94em;
+  line-height: 1.65;
+  color: $text-color;
+}
+
+.patent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.patent-card {
+  margin: 0;
+  padding: 0.85em 1em;
+  border-radius: $border-radius;
+}
+
+.patent-card--invention {
+  border: 1px solid #ece0c4;
+  border-inline-start: 0.22rem solid #b8860b;
+  background: #fdfaf3;
+}
+
+.patent-card--software {
+  border: 1px solid #cde5d5;
+  border-inline-start: 0.22rem solid #2e8b57;
+  background: #f4faf6;
+}
+
+.patent-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em 0.55em;
+  margin-bottom: 0.4em;
+}
+
+.patent-card__year {
+  display: inline-block;
+  padding: 0.1em 0.52em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #176370;
+  background: #e1f3f5;
+}
+
+.patent-card__year--software {
+  color: #17603a;
+  background: #dff2e6;
+}
+
+.patent-card__badge {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.patent-card__badge--role {
+  color: #754f12;
+  background: #f8ecd1;
+}
+
+.patent-card__badge--software {
+  color: #17603a;
+  background: #dff2e6;
+  font-variant-numeric: tabular-nums;
+}
+
+.patent-card__code {
+  margin-inline-start: auto;
+  font-size: 0.82em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: $dark-gray;
+}
+
+.patent-card__title {
+  margin: 0;
+  font-size: 0.98em;
+  font-weight: 600;
+  line-height: 1.45;
+  color: $text-color;
 }

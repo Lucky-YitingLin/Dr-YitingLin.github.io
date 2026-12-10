@@ -1,0 +1,84 @@
+research_interests:
+  heading:
+    en: "🔍 Research Interests"
+    zh: "🔍 研究兴趣"
+  tags:
+    en:
+      - "Cryptanalysis"
+      - "Multimedia Security"
+      - "Cryptography"
+      - "Information Security"
+      - "Blockchain"
+      - "Artificial Intelligence (ML/DL)"
+    zh:
+      - "密码分析"
+      - "多媒体安全"
+      - "密码学"
+      - "信息安全"
+      - "区块链"
+      - "人工智能（机器学习 / 深度学习）"
+  description:
+    en: "My current research focuses on practical security challenges at the intersection of cryptography, multimedia systems, and artificial intelligence—including cryptanalysis, lightweight chaotic encryption, blockchain, and fully homomorphic encryption for industrial IoT and everyday applications."
+    zh: "我目前的研究聚焦于密码学、多媒体系统与人工智能交叉领域中的实际安全问题，涵盖密码分析、轻量级混沌加密、区块链与全同态加密及其在工业物联网与日常生活中的应用，致力于让先进安全技术服务于社会。"
+
+patents:
+  heading:
+    en: "📜 Invention Patents"
+    zh: "📜 发明专利"
+  items:
+    - year: "2024"
+      role:
+        en: "Co-inventor"
+        zh: "共同发明人"
+      number_label:
+        en: "Application No. 202410438225.9"
+        zh: "申请号：202410438225.9"
+      title:
+        en: "An Image Encryption Method and System Based on IWT and Cascaded Three-Dimensional Substitution-Box"
+        zh: "基于 IWT 与级联三维 S 盒的图像加密方法及系统"
+    - year: "2024"
+      role:
+        en: "Co-inventor"
+        zh: "共同发明人"
+      number_label:
+        en: "Application No. 202410432422.X"
+        zh: "申请号：202410432422.X"
+      title:
+        en: "Security Monitoring System and Method of Industrial Internet Based on the IDPH Algorithm"
+        zh: "基于 IDPH 算法的工业互联网安全监测系统及方法"
+    - year: "2024"
+      role:
+        en: "Co-inventor"
+        zh: "共同发明人"
+      number_label:
+        en: "Application No. 202410453552.1"
+        zh: "申请号：202410453552.1"
+      title:
+        en: "An Image Encryption Method, System, Device, and Storage Medium Based on Chaotic Sequences and Scrambling"
+        zh: "基于混沌序列与置乱的图像加密方法、系统、设备及存储介质"
+    - year: "2024"
+      role:
+        en: "Co-inventor"
+        zh: "共同发明人"
+      number_label:
+        en: "Application No. 202410453537.7"
+        zh: "申请号：202410453537.7"
+      title:
+        en: "An Image Encryption Method and System Based on Bit Chain Diffusion and Dynamic Key"
+        zh: "基于位链扩散与动态密钥的图像加密方法及系统"
+
+software_copyrights:
+  heading:
+    en: "💻 Computer Software Copyright"
+    zh: "💻 软件著作权"
+  items:
+    - year: "2021"
+      reg_no:
+        en: "Registration No. 2021SR1787796"
+        zh: "登记号：2021SR1787796"
+      cert_no:
+        en: "Certificate No. 8510422"
+        zh: "证书号：8510422"
+      title:
+        en: "Encryption System of Color Digital Image Based on Python V1.0"
+        zh: "基于 Python 的彩色数字图像加密系统 V1.0"
