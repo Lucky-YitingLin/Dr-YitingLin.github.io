@@ -9,7 +9,23 @@
       {%- if paper %}
         {%- assign paper_title = paper.title | remove: '[ESI Hot Paper]' | remove: '[ESI Highly Cited Paper]' | strip %}
         {%- assign representative_citation = paper.full_citation | default: paper.citation | split: 'https://doi.org/' | first | strip %}
-        <li class="representative-publication{% if selected.new %} representative-publication--new{% endif %}">
+        {%- assign is_esi_hot = false -%}
+        {%- if paper.esi_hot or paper.title contains '[ESI Hot Paper]' -%}
+          {%- assign is_esi_hot = true -%}
+        {%- endif -%}
+        {%- assign is_esi_cited = false -%}
+        {%- if paper.esi_highly_cited or paper.title contains '[ESI Highly Cited Paper]' -%}
+          {%- assign is_esi_cited = true -%}
+        {%- endif -%}
+        {%- assign highlight_class = '' -%}
+        {%- if selected.new -%}
+          {%- assign highlight_class = ' representative-publication--new' -%}
+        {%- elsif is_esi_hot -%}
+          {%- assign highlight_class = ' representative-publication--hot' -%}
+        {%- elsif is_esi_cited -%}
+          {%- assign highlight_class = ' representative-publication--cited' -%}
+        {%- endif -%}
+        <li class="representative-publication{{ highlight_class }}">
           <p class="publication-citation">
             {% if selected.new %}<strong class="representative-publication__new">{{ homepage_text.new }}</strong>{% endif %}
             {%- if group.full_citation and representative_citation != empty %}

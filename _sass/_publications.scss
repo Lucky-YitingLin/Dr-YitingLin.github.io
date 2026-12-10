@@ -109,13 +109,42 @@
   margin: 1.2em 0 0.35em;
 }
 
-.publication-list > .representative-publication--new {
-  margin: 0.65em 0 0.1em;
+.publication-list > .representative-publication--new,
+.publication-list > .representative-publication--hot,
+.publication-list > .representative-publication--cited {
+  margin: 0.65em 0;
   padding: 0.8em;
+  border-radius: $border-radius;
+}
+
+.publication-list > .representative-publication--new {
   border: 1px solid #d4e7ef;
   border-inline-start: 0.2rem solid #3f849e;
-  border-radius: $border-radius;
   background: #f4f9fc;
+}
+
+.publication-list > .representative-publication--hot {
+  border: 1px solid #f2d2cf;
+  border-inline-start: 0.2rem solid #c94a42;
+  background: #fdf5f5;
+
+  .publication-label--hot {
+    background: #fde4e1;
+  }
+
+  .publication-label--cited {
+    background: #e6f4eb;
+  }
+}
+
+.publication-list > .representative-publication--cited {
+  border: 1px solid #cde5d5;
+  border-inline-start: 0.2rem solid #2e8b57;
+  background: #f3faf5;
+
+  .publication-label--cited {
+    background: #dff2e6;
+  }
 }
 
 .representative-publication__new {
