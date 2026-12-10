@@ -2,12 +2,14 @@ research_metrics:
   first_publication_year: 2022
   publication_count_floor: 50
   esi_hot_papers: 5
-  esi_highly_cited_papers: 12
+  esi_highly_cited_papers: 13
 
 representative_publications:
   - heading: featured_heading
     full_citation: true
     papers:
+      - doi: 10.1109/tcsvt.2026.3761976
+        new: true
       - doi: 10.1016/j.ipm.2026.105277
         new: true
       - doi: 10.1145/3808699
@@ -26,6 +28,7 @@ representative_publications:
       - heading: other_cited_heading
         tone: cited
         papers:
+          - doi: 10.1016/j.eswa.2025.130808
           - doi: 10.1364/ol.566608
           - doi: 10.1016/j.eswa.2024.123748
           - doi: 10.1016/j.jestch.2024.101634
