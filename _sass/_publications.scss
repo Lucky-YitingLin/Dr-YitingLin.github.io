@@ -173,3 +173,119 @@
   font-size: 0.82em;
   font-weight: 600;
 }
+
+.homepage-research-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em 0.5em;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .publication-label + .publication-label::before {
+    content: none;
+  }
+}
+
+.awards-section {
+  margin-bottom: 1.75em;
+
+  h2 {
+    margin: 1.25em 0 0.75em;
+    padding-bottom: 0.35em;
+    border-bottom: 2px solid $border-color;
+  }
+
+  &:first-child h2 {
+    margin-top: 0.5em;
+  }
+}
+
+.award-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.award-card {
+  margin: 0;
+  padding: 0.85em 1em;
+  border-radius: $border-radius;
+}
+
+.award-card--paper {
+  border: 1px solid #ece0c4;
+  border-inline-start: 0.22rem solid #b8860b;
+  background: #fdfaf3;
+}
+
+.award-card--honor {
+  border: 1px solid #d4e3ee;
+  border-inline-start: 0.22rem solid #3f7a99;
+  background: #f5f9fc;
+}
+
+.award-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 0.35em;
+}
+
+.award-card__year {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 0.25rem;
+  background: rgba(0, 0, 0, 0.06);
+  color: $dark-gray;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.award-card__badge {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.award-card__badge--gold {
+  color: #6b4a08;
+  background: #f6e7c1;
+}
+
+.award-card__badge--blue {
+  color: #245370;
+  background: #dfedf5;
+}
+
+.award-card__title {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.4;
+  color: $text-color;
+}
+
+.award-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35em 0.8em;
+  margin-top: 0.45em;
+  font-size: 0.88em;
+  color: $dark-gray;
+}
+
+.award-card__paper {
+  flex: 1 1 20rem;
+}

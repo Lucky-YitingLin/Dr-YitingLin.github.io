@@ -1,10 +1,12 @@
 ---
-permalink: /zh/guide/
-title: "研究指南"
+permalink: /zh/others/
+title: "其他"
 author_profile: true
 lang: zh
 locale: zh-CN
-alternate_url: /markdown/
+alternate_url: /others/
+redirect_from:
+  - /zh/guide/
 ---
 
 ## 研究兴趣

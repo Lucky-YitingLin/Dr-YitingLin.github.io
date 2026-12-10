@@ -1,9 +1,10 @@
 ---
-permalink: /markdown/
-title: "Guide"
+permalink: /others/
+title: "Others"
 author_profile: true
-alternate_url: /zh/guide/
-redirect_from: 
+alternate_url: /zh/others/
+redirect_from:
+  - /markdown/
   - /md/
   - /markdown.html
 ---

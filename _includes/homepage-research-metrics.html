@@ -12,6 +12,6 @@
   {{ homepage_text.research_metrics }}<span aria-hidden="true">{% if homepage_lang == 'zh' %}：{% else %}:{% endif %}</span>
   <a href="{{ site.author.googlescholar | escape }}"><img alt="{{ homepage_text.citations | escape }}" src="https://img.shields.io/endpoint?url={{ citations_url }}&amp;logo=Google%20Scholar&amp;labelColor=f6f6f6&amp;color=9cf&amp;style=flat&amp;label={{ homepage_text.citations | url_encode }}"></a>
   <a href="{{ site.author.googlescholar | escape }}"><img alt="{{ homepage_text.h_index | escape }}" src="https://img.shields.io/endpoint?url={{ h_index_url }}&amp;logo=Google%20Scholar&amp;labelColor=0000ff&amp;color=ffa500&amp;style=plastic&amp;label={{ homepage_text.h_index | url_encode }}"></a>
-  🔥 <span style="color: red;">{{ homepage_text.esi_hot_papers }}: {{ research_metrics.esi_hot_papers }}</span>
-  🏆 <span style="color: green;">{{ homepage_text.esi_highly_cited_papers }}: {{ research_metrics.esi_highly_cited_papers }}</span>
+  <span class="publication-label publication-label--hot"><span aria-hidden="true">🔥</span> {{ homepage_text.esi_hot_papers }}{% if homepage_lang == 'zh' %}：{% else %}: {% endif %}{{ research_metrics.esi_hot_papers }}</span>
+  <span class="publication-label publication-label--cited"><span aria-hidden="true">🏆</span> {{ homepage_text.esi_highly_cited_papers }}{% if homepage_lang == 'zh' %}：{% else %}: {% endif %}{{ research_metrics.esi_highly_cited_papers }}</span>
 </p>

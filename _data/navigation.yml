@@ -9,22 +9,19 @@ main:
     url: /publications/
 
   - title: "Talks"
-    url: /talks/    
+    url: /talks/
+
+  - title: "Awards"
+    url: /Awards/
 
   - title: "Teaching"
-    url: /teaching/    
-    
-  - title: "Portfolio"
-    url: /portfolio/
-        
+    url: /teaching/
+
   - title: "Blog Posts"
     url: /year-archive/
-    
-  - title: "CV"
-    url: /cv/
-    
-  - title: "Guide"
-    url: /markdown/
+
+  - title: "Others"
+    url: /others/
 
 # Simplified Chinese navigation.  The Chinese pages live below /zh/ so the
 # English URLs remain stable and can continue to be shared/cited.
@@ -35,17 +32,14 @@ zh:
   - title: "学术报告"
     url: /zh/talks/
 
+  - title: "荣誉获奖"
+    url: /zh/awards/
+
   - title: "教学经历"
     url: /zh/teaching/
-
-  - title: "作品集"
-    url: /zh/portfolio/
 
   - title: "博客文章"
     url: /zh/year-archive/
 
-  - title: "个人简历"
-    url: /zh/cv/
-
-  - title: "研究指南"
-    url: /zh/guide/
+  - title: "其他"
+    url: /zh/others/
