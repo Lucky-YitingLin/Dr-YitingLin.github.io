@@ -25,7 +25,7 @@
         <div class="publication-meta">
           {% include publication-labels.html publication=paper mode="metrics" %}
           <span class="publication-links">
-            {% if paper.code_url %}<a class="publication-link publication-link--code" href="{{ paper.code_url | escape }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>{% endif %}
+            {% if paper.code_url %}<a class="publication-link publication-link--code" href="{{ paper.code_url | escape }}" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
             <a class="publication-link publication-link--web" href="{{ paper.url | relative_url | escape }}" aria-label="{{ include.homepage_text.publication_details }}: {{ paper_title | escape }}"><i class="fas fa-globe" aria-hidden="true"></i> Web</a>
           </span>
         </div>

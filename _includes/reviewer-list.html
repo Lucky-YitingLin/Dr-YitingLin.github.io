@@ -1,0 +1,61 @@
+{%- assign rev_lang = page.lang | default: 'en' -%}
+{%- assign rev_data = site.data.reviewer -%}
+{%- assign orcid_raw_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/orcid_reviews.json' -%}
+{%- assign orcid_cdn_url = 'https://cdn.jsdelivr.net/gh/' | append: site.repository | append: '@google-scholar-stats/orcid_reviews.json' -%}
+{%- if site.google_scholar_stats_use_cdn -%}
+  {%- assign orcid_primary_url = orcid_cdn_url -%}
+  {%- assign orcid_fallback_url = orcid_raw_url -%}
+{%- else -%}
+  {%- assign orcid_primary_url = orcid_raw_url -%}
+  {%- assign orcid_fallback_url = orcid_cdn_url -%}
+{%- endif -%}
+
+<div class="reviewer-page">
+  <div class="reviewer-summary">
+    <p class="reviewer-summary__text">
+      {% if rev_lang == 'zh' %}
+        以下为本人担任审稿人的国际学术期刊（按字母排序，每日自动同步 ORCID 审稿期刊记录）：
+      {% else %}
+        Peer-review service for international academic journals (sorted alphabetically, synced daily with ORCID peer-review records):
+      {% endif %}
+    </p>
+    <div class="reviewer-summary__links">
+      <a class="reviewer-profile-pill reviewer-profile-pill--orcid" href="{{ rev_data.orcid_url | escape }}" target="_blank" rel="noopener noreferrer">
+        <i class="ai ai-orcid" aria-hidden="true"></i> ORCID
+      </a>
+      <a class="reviewer-profile-pill reviewer-profile-pill--wos" href="{{ rev_data.wos_url | escape }}" target="_blank" rel="noopener noreferrer">
+        <i class="ai ai-clarivate" aria-hidden="true"></i> Web of Science
+      </a>
+    </div>
+  </div>
+
+  <ul class="reviewer-grid" role="list" data-orcid-url="{{ orcid_primary_url | escape }}" data-orcid-fallback-url="{{ orcid_fallback_url | escape }}">
+    {%- for item in rev_data.journals -%}
+      {%- assign card_class = "reviewer-card" -%}
+      {%- if item.badge_type == "iop" -%}
+        {%- assign card_class = "reviewer-card reviewer-card--honor" -%}
+      {%- elsif item.badge_url -%}
+        {%- assign card_class = "reviewer-card reviewer-card--certified" -%}
+      {%- endif -%}
+      <li class="{{ card_class }}" data-journal-name="{{ item.name | escape }}">
+        <span class="reviewer-card__name">{{ item.name | escape }}</span>
+        {%- if item.badge_url -%}
+          {%- assign badge_href = item.badge_url -%}
+          {%- unless badge_href contains "://" -%}
+            {%- assign badge_href = badge_href | relative_url -%}
+          {%- endunless -%}
+          {%- if item.badge_type == "iop" -%}
+            <a class="reviewer-card__badge reviewer-card__badge--iop" href="{{ badge_href | escape }}" target="_blank" rel="noopener noreferrer">
+              {% if rev_lang == 'zh' %}IOP 可信审稿人{% else %}IOP Trusted Reviewer{% endif %}
+            </a>
+          {%- else -%}
+            <a class="reviewer-card__badge reviewer-card__badge--cert" href="{{ badge_href | escape }}" target="_blank" rel="noopener noreferrer">
+              {% if rev_lang == 'zh' %}审稿证书{% else %}Certificate{% endif %}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+<script src="{{ '/assets/js/orcid-reviews.js' | relative_url }}" defer></script>

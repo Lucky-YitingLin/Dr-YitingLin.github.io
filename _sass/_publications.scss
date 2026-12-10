@@ -300,6 +300,7 @@
 }
 
 .publication-link--code {
+  padding: 0.11em 0.42em;
   color: #2c343d;
   background: #eef1f5;
   border: 1px solid #d5dce4;
@@ -837,4 +838,178 @@
   margin: 0;
   flex: 1 1 20rem;
   line-height: 1.5;
+}
+
+.reviewer-page {
+  margin-top: 0.4em;
+}
+
+.reviewer-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65em 1em;
+  margin-bottom: 1.15em;
+  padding: 0.85em 1em;
+  border: 1px solid #d4e3ee;
+  border-inline-start: 0.22rem solid #3f7a99;
+  border-radius: $border-radius;
+  background: #f5f9fc;
+}
+
+.reviewer-summary__text {
+  margin: 0;
+  flex: 1 1 18rem;
+  font-size: 0.92em;
+  color: $dark-gray;
+  line-height: 1.5;
+}
+
+.reviewer-summary__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.reviewer-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2em 0.65em;
+  border-radius: 0.25rem;
+  font-size: 0.82em;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease;
+
+  &:visited,
+  &:hover,
+  &:focus {
+    text-decoration: none !important;
+  }
+}
+
+.reviewer-profile-pill--orcid {
+  color: #2f5e1e;
+  background: #e9f5e3;
+  border: 1px solid #c9e4bc;
+
+  &:visited {
+    color: #2f5e1e;
+  }
+
+  &:hover {
+    color: #224615;
+    background: #daedd1;
+  }
+}
+
+.reviewer-profile-pill--wos {
+  color: #4a2d7c;
+  background: #f1eafb;
+  border: 1px solid #dacaf5;
+
+  &:visited {
+    color: #4a2d7c;
+  }
+
+  &:hover {
+    color: #361f5e;
+    background: #e5d8f8;
+  }
+}
+
+.reviewer-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+  gap: 0.7em;
+}
+
+.reviewer-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45em 0.65em;
+  margin: 0;
+  padding: 0.72em 0.9em;
+  border: 1px solid #e2e8ef;
+  border-inline-start: 0.2rem solid #7c8d9e;
+  border-radius: $border-radius;
+  background: #fafbfd;
+}
+
+.reviewer-card--certified {
+  border-color: #d4e3ee;
+  border-inline-start-color: #3f7a99;
+  background: #f5f9fc;
+}
+
+.reviewer-card--honor {
+  border-color: #ece0c4;
+  border-inline-start-color: #b8860b;
+  background: #fdfaf3;
+}
+
+.reviewer-card__name {
+  flex: 1 1 10rem;
+  font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.95em;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.4;
+  color: #1f3344;
+}
+
+.reviewer-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14em 0.52em;
+  border-radius: 0.25rem;
+  font-size: 0.76em;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease;
+
+  &:visited,
+  &:hover,
+  &:focus {
+    text-decoration: none !important;
+  }
+}
+
+.reviewer-card__badge--cert {
+  color: #1b5678;
+  background: #e3f1fa;
+  border: 1px solid #c3dff2;
+
+  &:visited {
+    color: #1b5678;
+  }
+
+  &:hover {
+    color: #13415c;
+    background: #d0e8f7;
+  }
+}
+
+.reviewer-card__badge--iop {
+  color: #754f12;
+  background: #f8ecd1;
+  border: 1px solid #e7d19f;
+
+  &:visited {
+    color: #754f12;
+  }
+
+  &:hover {
+    color: #5b3c0b;
+    background: #f2dfb3;
+  }
 }
