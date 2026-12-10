@@ -11,4 +11,5 @@ jcr: "JCR-Q1"
 impact_factor: "8.9"
 ccf: "CCF-C"
 ei: true
+scholar_pub_id: "yh9vRvQAAAAJ:_kc_bZDykSQC"
 ---

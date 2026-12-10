@@ -73,6 +73,23 @@
   white-space: nowrap;
 }
 
+.publication-label--citations {
+  color: #0e5a6d;
+  background: #ddf3f6;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[href]:hover {
+    color: #094554;
+    background: #c8eaf0;
+    text-decoration: none;
+  }
+}
+
 .publication-label--invited {
   color: #613183;
   background: #f5edfc;

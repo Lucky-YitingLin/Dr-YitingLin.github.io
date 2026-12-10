@@ -15,6 +15,7 @@ citation: 'Zeng, W., Zhang, C., Liang, X., Xia, J., Lin, Y., & Lin, Y. (2025). I
 journal_index: ["SCIE"]
 jcr: "JCR-Q2"
 impact_factor: "3.3"
+scholar_pub_id: "yh9vRvQAAAAJ:3fE2CSJIrl8C"
 ---
 
 We propose a chaotic encryption scheme embedded with intrusion detection to safeguard against unauthorized optical access in data center interconnects (DCIs). A hybrid modulation scheme is designed, combining two different modulation methods to achieve dynamic spectral efficiency by adjusting a segmentation parameter. Furthermore, a chaotic hybrid symbol permutation method is introduced to disrupt the distribution characteristics of the constellation sets. An intrusion detection mechanism based on two-stage constellation same-set ratio testing is proposed, using confidence intervals to distinguish between legitimate and unauthorized signals. Finally, the encrypted 56 Gbaud signal is verified over an 80 km link. The results demonstrate that the proposed scheme can effectively detect unauthorized optical access and provide adjustable spectral efficiency, thereby enhancing the resistance of DCIs to optical intrusion.

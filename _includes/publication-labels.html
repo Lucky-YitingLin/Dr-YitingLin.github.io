@@ -1,7 +1,11 @@
 {%- assign labelled_publication = include.publication -%}
 {%- assign publication_labels_locale = page.locale | default: site.locale -%}
 {%- assign publication_labels = site.data.ui-text[publication_labels_locale] -%}
+{%- assign clean_publication_title = labelled_publication.title | remove: "[ESI Hot Paper]" | remove: "[ESI Highly Cited Paper]" | strip -%}
 {%- capture publication_badges -%}
+  {%- if clean_publication_title != empty -%}
+    <a class="publication-label publication-label--citations" data-scholar-title="{{ clean_publication_title | escape }}"{% if labelled_publication.scholar_pub_id %} data-scholar-id="{{ labelled_publication.scholar_pub_id | escape }}"{% endif %} data-citation-label="{{ publication_labels.citations_badge_label | default: 'Citations' | escape }}" hidden target="_blank" rel="noopener noreferrer"></a>
+  {%- endif -%}
   {%- if labelled_publication.invited -%}
     <span class="publication-label publication-label--invited"><span aria-hidden="true">🐲</span> {{ publication_labels.invited_paper_label | default: "Invited Paper" }}</span>
   {%- endif -%}

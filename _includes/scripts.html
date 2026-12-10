@@ -1,3 +1,13 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
+{%- assign scholar_raw_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/gs_data.json' -%}
+{%- assign scholar_cdn_url = 'https://cdn.jsdelivr.net/gh/' | append: site.repository | append: '@google-scholar-stats/gs_data.json' -%}
+{%- if site.google_scholar_stats_use_cdn -%}
+  {%- assign scholar_primary_url = scholar_cdn_url -%}
+  {%- assign scholar_fallback_url = scholar_raw_url -%}
+{%- else -%}
+  {%- assign scholar_primary_url = scholar_raw_url -%}
+  {%- assign scholar_fallback_url = scholar_cdn_url -%}
+{%- endif -%}
+<script src="{{ base_path }}/assets/js/scholar-citations.js" defer data-scholar-url="{{ scholar_primary_url | escape }}" data-scholar-fallback-url="{{ scholar_fallback_url | escape }}"></script>
 
 {% include analytics.html %}
