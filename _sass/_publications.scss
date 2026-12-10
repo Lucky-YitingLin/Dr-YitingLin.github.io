@@ -54,6 +54,7 @@
 
 .publication-labels {
   display: inline-flex;
+  gap: 0.35em 0.42em;
   vertical-align: middle;
 }
 
@@ -68,12 +69,8 @@
   border-radius: 0.25rem;
   font-size: 0.82em;
   font-weight: 700;
-}
-
-.publication-label + .publication-label::before {
-  margin-inline-end: 0.33em;
-  color: $dark-gray;
-  content: "·";
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 .publication-label--invited {
@@ -89,6 +86,67 @@
 .publication-label--cited {
   color: #17603a;
   background: #eaf6ee;
+}
+
+.publication-label--index {
+  color: #1e4e79;
+  background: #e6f0fa;
+}
+
+.publication-label--index-scie {
+  color: #1e4e79;
+  background: #e6f0fa;
+}
+
+.publication-label--index-ssci {
+  color: #1b5276;
+  background: #e3f1f8;
+}
+
+.publication-label--index-esci {
+  color: #2c5e63;
+  background: #e5f1f2;
+}
+
+.publication-label--jcr {
+  color: #754f12;
+  background: #f8ecd1;
+}
+
+.publication-label--jcr-q1 {
+  color: #754f12;
+  background: #f8ecd1;
+}
+
+.publication-label--jcr-q2 {
+  color: #176370;
+  background: #e1f3f5;
+}
+
+.publication-label--if {
+  color: #2b4490;
+  background: #e7ecfb;
+  font-variant-numeric: tabular-nums;
+}
+
+.publication-label--ccf {
+  color: #7a1f4b;
+  background: #fae8f0;
+}
+
+.publication-label--ccf-b {
+  color: #7a1f4b;
+  background: #fae8f0;
+}
+
+.publication-label--ccf-c {
+  color: #5e358c;
+  background: #f1e9fa;
+}
+
+.publication-label--ei {
+  color: #37474f;
+  background: #eceff1;
 }
 
 .publication-links {

@@ -7,4 +7,8 @@ citation: "Yiting Lin; Yunlong Liao; Wenjun Zeng; Yunan Wei; Donglong Chen; Xiao
 doi: 10.1109/tce.2026.3672135
 esi_hot: true
 esi_highly_cited: true
+journal_index: ["SCIE"]
+jcr: "JCR-Q1"
+impact_factor: "9.9"
+ei: true
 ---

@@ -2,14 +2,34 @@
 {%- assign publication_labels_locale = page.locale | default: site.locale -%}
 {%- assign publication_labels = site.data.ui-text[publication_labels_locale] -%}
 {%- capture publication_badges -%}
-  {%- if labelled_publication.invited %}
+  {%- if labelled_publication.invited -%}
     <span class="publication-label publication-label--invited"><span aria-hidden="true">🐲</span> {{ publication_labels.invited_paper_label | default: "Invited Paper" }}</span>
   {%- endif -%}
-  {%- if labelled_publication.esi_hot or labelled_publication.title contains "[ESI Hot Paper]" %}
+  {%- if labelled_publication.esi_hot or labelled_publication.title contains "[ESI Hot Paper]" -%}
     <span class="publication-label publication-label--hot"><span aria-hidden="true">🔥</span> {{ publication_labels.esi_hot_paper_label | default: "ESI Hot Paper" }}</span>
   {%- endif -%}
-  {%- if labelled_publication.esi_highly_cited or labelled_publication.title contains "[ESI Highly Cited Paper]" %}
+  {%- if labelled_publication.esi_highly_cited or labelled_publication.title contains "[ESI Highly Cited Paper]" -%}
     <span class="publication-label publication-label--cited"><span aria-hidden="true">🏆</span> {{ publication_labels.esi_highly_cited_label | default: "ESI Highly Cited Paper" }}</span>
+  {%- endif -%}
+  {%- if labelled_publication.journal_index -%}
+    {%- for idx in labelled_publication.journal_index -%}
+      {%- assign idx_slug = idx | downcase | strip -%}
+      <span class="publication-label publication-label--index publication-label--index-{{ idx_slug }}">{{ idx }}</span>
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if labelled_publication.jcr -%}
+    {%- assign jcr_slug = labelled_publication.jcr | downcase | strip -%}
+    <span class="publication-label publication-label--jcr publication-label--{{ jcr_slug }}">{{ labelled_publication.jcr }}</span>
+  {%- endif -%}
+  {%- if labelled_publication.impact_factor -%}
+    <span class="publication-label publication-label--if">IF {{ labelled_publication.impact_factor }}</span>
+  {%- endif -%}
+  {%- if labelled_publication.ccf -%}
+    {%- assign ccf_slug = labelled_publication.ccf | downcase | strip -%}
+    <span class="publication-label publication-label--ccf publication-label--{{ ccf_slug }}">{{ labelled_publication.ccf }}</span>
+  {%- endif -%}
+  {%- if labelled_publication.ei -%}
+    <span class="publication-label publication-label--ei">EI</span>
   {%- endif -%}
 {%- endcapture -%}
 {%- if publication_badges != empty -%}

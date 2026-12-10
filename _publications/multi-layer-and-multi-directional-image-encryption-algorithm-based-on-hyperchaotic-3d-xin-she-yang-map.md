@@ -7,4 +7,9 @@ citation: "Uğur Erkan; Feyza Toktas; Abdurrahim Toktas; Qiang Lai; Shuang Zhou;
 doi: 10.1016/j.eswa.2025.130808
 publication_year: 2026
 esi_highly_cited: true
+journal_index: ["SCIE"]
+jcr: "JCR-Q1"
+impact_factor: "7.5"
+ccf: "CCF-C"
+ei: true
 ---
