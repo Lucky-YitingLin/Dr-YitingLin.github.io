@@ -1,0 +1,27 @@
+{%- assign teaching_lang = page.lang | default: 'en' -%}
+<div class="teaching-page">
+  {%- for group in site.data.teaching.groups %}
+    <section class="teaching-section">
+      <h2>{{ group.heading[teaching_lang] }}</h2>
+      <ul class="teaching-list" role="list">
+        {%- for item in group.items %}
+          <li class="teaching-card teaching-card--{{ group.tone }}">
+            <div class="teaching-card__header">
+              <span class="teaching-card__period">{{ item.period }}</span>
+              <span class="teaching-card__role teaching-card__role--{{ group.tone }}">{{ item.role[teaching_lang] }}</span>
+              <span class="teaching-card__location">{{ item.location[teaching_lang] }}</span>
+            </div>
+            <h3 class="teaching-card__venue">{{ item.venue[teaching_lang] }}</h3>
+            {%- if item.highlights[teaching_lang] %}
+              <ul class="teaching-card__highlights">
+                {%- for point in item.highlights[teaching_lang] %}
+                  <li>{{ point }}</li>
+                {%- endfor %}
+              </ul>
+            {%- endif %}
+          </li>
+        {%- endfor %}
+      </ul>
+    </section>
+  {%- endfor %}
+</div>

@@ -1,0 +1,110 @@
+groups:
+  - id: academic
+    tone: academic
+    heading:
+      en: "🎓 Higher Education & Academic Mentoring"
+      zh: "🎓 高校教学与科研指导"
+    items:
+      - period: "2024.07"
+        role:
+          en: "Research Assistant"
+          zh: "科研助理"
+        venue:
+          en: "University of Electronic Science and Technology of China, Zhongshan Institute"
+          zh: "电子科技大学中山学院"
+        location:
+          en: "Zhongshan, Guangdong"
+          zh: "广东 · 中山"
+        highlights:
+          en:
+            - "Conducted scientific research, analyzed experimental data, published academic articles, and assisted faculty in completing research projects."
+            - "Supervised students in research competitions and instructed them in foundational laboratory practices."
+          zh:
+            - "开展科学研究与实验数据分析，发表学术论文，并协助导师与科研团队推进项目实施。"
+            - "指导学生参与科研竞赛，并负责实验室基础技能培训。"
+      - period: "2020.09"
+        role:
+          en: "Teaching Assistant"
+          zh: "课程助教"
+        venue:
+          en: "University of Electronic Science and Technology of China, Zhongshan Institute"
+          zh: "电子科技大学中山学院"
+        location:
+          en: "Zhongshan, Guangdong"
+          zh: "广东 · 中山"
+        highlights:
+          en:
+            - "Contributed to developing new teaching materials and distributing instructional resources for four courses, including Chaotic Image Encryption Technology and Nationalized Confidential Communication System."
+          zh:
+            - "参与 4 门课程的新教材与教学资料编写及分发，包括《混沌图像加密技术》与《国产化保密通信系统》等课程。"
+
+  - id: outreach
+    tone: outreach
+    heading:
+      en: "💻 Programming Instruction & Volunteering"
+      zh: "💻 编程教学与志愿服务"
+    items:
+      - period: "2024.09"
+        role:
+          en: "Programming Teacher (C++)"
+          zh: "C++ 编程教师"
+        venue:
+          en: "Zhongshan East District Songyuan Middle School"
+          zh: "中山市东区松苑中学"
+        location:
+          en: "Zhongshan, Guangdong"
+          zh: "广东 · 中山"
+        highlights:
+          en:
+            - "Designed and delivered C++ programming courses, evaluated student learning outcomes, and provided personalized tutoring."
+            - "Updated instructional content to keep pace with technological developments and supported students' all-round growth."
+          zh:
+            - "负责 C++ 编程课程的教学计划设计与授课，评估学习成效并开展个性化辅导。"
+            - "结合技术发展持续更新教学内容，助力学生夯实编程基础并促进全面发展。"
+      - period: "2024.06"
+        role:
+          en: "Programming Teacher (Python)"
+          zh: "Python 编程教师"
+        venue:
+          en: "Lianke High-tech Education"
+          zh: "联科高新教育"
+        location:
+          en: "Zhongshan, Guangdong"
+          zh: "广东 · 中山"
+        highlights:
+          en:
+            - "Taught youth Python programming courses and designed creative, interactive lesson plans to spark students' interest in coding."
+          zh:
+            - "主讲青少年 Python 编程课程，设计富有创意和互动性的教学方案以激发学生的编程兴趣。"
+      - period: "2024.02"
+        role:
+          en: "Substitute Teacher (IT Training Team)"
+          zh: "信息学集训队代课教师"
+        venue:
+          en: "Xianyou Fengjiang Junior High School"
+          zh: "仙游县枫江初级中学"
+        location:
+          en: "Putian, Fujian"
+          zh: "福建 · 莆田"
+        highlights:
+          en:
+            - "Delivered winter-vacation training courses and guidance for students in the Information Technology Training Team as a substitute teacher."
+          zh:
+            - "寒假期间担任代课教师，为学校信息技术集训队学生授课并提供针对性辅导。"
+      - period: "2023.09"
+        role:
+          en: "Programming Teacher (C++ & Python)"
+          zh: "C++ / Python 编程教师"
+        venue:
+          en: "Zhongshan Zhiyuan Technology Training Center Co., Ltd."
+          zh: "中山市致远科技培训中心"
+        location:
+          en: "Zhongshan, Guangdong"
+          zh: "广东 · 中山"
+        highlights:
+          en:
+            - "Taught C++ and Python programming courses for young learners, cultivating computational thinking and problem-solving skills."
+            - "Guided students through personalized mentoring and programming competitions."
+          zh:
+            - "承担青少年 C++ 与 Python 编程教学，注重培养学生的计算思维与问题解决能力。"
+            - "通过个性化指导与编程竞赛训练激发学生潜能。"

@@ -3,7 +3,7 @@ title: "Volunteering Experience 4"
 collection: teaching
 type: "Teacher"
 permalink: /teaching/FJZX
-venue: "Xianyou Fengiang Junior High School"
+venue: "Xianyou Fengjiang Junior High School"
 date: 2024-02-01
 location: "Putian, Fujian"
 ---

@@ -289,3 +289,110 @@
 .award-card__paper {
   flex: 1 1 20rem;
 }
+
+.teaching-section {
+  margin-bottom: 1.75em;
+
+  h2 {
+    margin: 1.25em 0 0.75em;
+    padding-bottom: 0.35em;
+    border-bottom: 2px solid $border-color;
+  }
+
+  &:first-child h2 {
+    margin-top: 0.5em;
+  }
+}
+
+.teaching-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+
+.teaching-card {
+  margin: 0;
+  padding: 0.9em 1.05em;
+  border-radius: $border-radius;
+}
+
+.teaching-card--academic {
+  border: 1px solid #d4e3ee;
+  border-inline-start: 0.22rem solid #3f7a99;
+  background: #f5f9fc;
+}
+
+.teaching-card--outreach {
+  border: 1px solid #cde5d5;
+  border-inline-start: 0.22rem solid #2e8b57;
+  background: #f4faf6;
+}
+
+.teaching-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em 0.55em;
+  margin-bottom: 0.4em;
+}
+
+.teaching-card__period {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 0.25rem;
+  background: rgba(0, 0, 0, 0.06);
+  color: $dark-gray;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.teaching-card__role {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.teaching-card__role--academic {
+  color: #245370;
+  background: #dfedf5;
+}
+
+.teaching-card__role--outreach {
+  color: #17603a;
+  background: #dff2e6;
+}
+
+.teaching-card__location {
+  margin-inline-start: auto;
+  font-size: 0.82em;
+  color: $dark-gray;
+}
+
+.teaching-card__venue {
+  margin: 0;
+  font-size: 1.02em;
+  line-height: 1.4;
+  color: $text-color;
+}
+
+.teaching-card__highlights {
+  margin: 0.5em 0 0;
+  padding-inline-start: 1.2em;
+  font-size: 0.9em;
+  color: $dark-gray;
+
+  li {
+    margin-bottom: 0.25em;
+    line-height: 1.5;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
