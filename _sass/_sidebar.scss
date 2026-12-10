@@ -15,9 +15,17 @@
 
   @media screen and (min-width: $sidebar-screen-min-width) {
     height: 100vh;
-    overflow-y: auto;               // Add scrollbar if the sidebar is too long
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     position: fixed;
     padding-top: $masthead-height;
+    padding-bottom: 2em;
+    box-sizing: border-box;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   @include breakpoint($large) {
@@ -90,7 +98,7 @@
   }
 
   img {
-    max-width: 175px;
+    max-width: 155px;
     border-radius: 50%;
 
     @include breakpoint($large) {
@@ -148,8 +156,8 @@
   margin: 0;
 
   @include breakpoint($large) {
-    margin-top: 10px;
-    margin-bottom: 20px;
+    margin-top: 8px;
+    margin-bottom: 12px;
   }
 }
 
@@ -245,7 +253,7 @@
 
   a {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
     padding-right: 5px;
     padding-top: 2px;
     padding-bottom: 2px;
