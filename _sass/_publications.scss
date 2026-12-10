@@ -28,6 +28,7 @@
     grid-template-columns: 2.8rem minmax(0, 1fr);
   }
 
+  .publication-badges-row,
   .publication-meta {
     padding-inline-start: 2.8rem;
   }
@@ -46,6 +47,18 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35em 0.6em;
+}
+
+.publication-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.45em;
+  margin-bottom: 0.38em;
+
+  &:not(:has(.publication-label:not([hidden]), .representative-publication__new, .representative-publication__award)) {
+    display: none;
+  }
 }
 
 .publication-meta {
@@ -210,6 +223,13 @@
   font-size: 0.85em;
 }
 
+.publication-links--inline {
+  margin-inline-start: 0.45em;
+  justify-content: flex-start;
+  vertical-align: 0.04em;
+  font-size: 0.82em;
+}
+
 .publication-link {
   color: #285872;
   white-space: nowrap;
@@ -219,31 +239,31 @@
 .publication-link--code {
   display: inline-flex;
   align-items: center;
-  gap: 0.32em;
-  padding: 0.14em 0.62em;
+  gap: 0.3em;
+  padding: 0.1em 0.55em;
   border-radius: 0.25rem;
-  font-size: 0.94em;
+  font-size: 0.96em;
   font-weight: 700;
   line-height: 1.35;
   text-decoration: none;
-  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .publication-link--web {
-  color: #fff;
-  background: #245370;
-  box-shadow: 0 1px 2px rgba(36, 83, 112, 0.18);
+  color: #1b5678;
+  background: #e3f1fa;
+  border: 1px solid #c3dff2;
 
   &:visited {
-    color: #fff;
+    color: #1b5678;
   }
 
   &:hover,
   &:focus {
-    color: #fff;
-    background: #1a3f57;
+    color: #13415c;
+    background: #d0e8f7;
+    border-color: #a8d0eb;
     text-decoration: none;
-    box-shadow: 0 2px 4px rgba(26, 63, 87, 0.24);
   }
 }
 
@@ -252,18 +272,19 @@
 }
 
 .publication-link--code {
-  color: #24292e;
-  background: #f0f2f5;
-  border: 1px solid #d5dbe2;
+  color: #2c343d;
+  background: #eef1f5;
+  border: 1px solid #d5dce4;
 
   &:visited {
-    color: #24292e;
+    color: #2c343d;
   }
 
   &:hover,
   &:focus {
     color: #111;
-    background: #e3e7ec;
+    background: #e1e6ed;
+    border-color: #c2ccd7;
     text-decoration: none;
   }
 }

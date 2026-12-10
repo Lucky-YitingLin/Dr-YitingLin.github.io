@@ -5,7 +5,7 @@ category: manuscripts
 permalink: /publication/Image Privacy Protection Communication Scheme by Fibonacci Interleaved Diffusion and Non-Degenerate Discrete Chaos
 excerpt: 'IF:2.0  SCIE  JCR-Q2  中科院3区  \(2025\)'
 date: 2025-07-25
-venue: 'Entropy '
+venue: 'Entropy'
 doi: 10.3390/e27080790
 code_url: "https://github.com/Lucky-YitingLin/Image-Privacy-Protection-Communication-Scheme-by-Fibonacci-Interleaved-Diffusion-and-NDDC"
 full_citation: "Zhiyu Xie; Weihong Xie; Xiyuan Cheng; Zhengqin Yuan; Wenbin Cheng; Yiting Lin. Image Privacy Protection Communication Scheme by Fibonacci Interleaved Diffusion and Non-Degenerate Discrete Chaos. Entropy 2025, 27 (8), 790."

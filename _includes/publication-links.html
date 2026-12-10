@@ -4,7 +4,7 @@
   {%- assign paper_href = linked_paper.doi | prepend: "https://doi.org/" -%}
 {%- endif -%}
 {%- if linked_paper.code_url or paper_href -%}
-<span class="publication-links">
+<span class="publication-links publication-links--inline">
   {% if linked_paper.code_url %}<a class="publication-link publication-link--code" href="{{ linked_paper.code_url | escape }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>{% endif %}
   {% if paper_href %}<a class="publication-link publication-link--web" href="{{ paper_href | escape }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Web</a>{% endif %}
 </span>
