@@ -3,19 +3,8 @@
 <div class="representative-publications">
 {%- for group in site.data.homepage.representative_publications %}
   {%- if group.collapsible %}
-    {%- assign group_count = 0 -%}
-    {%- if group.subgroups -%}
-      {%- for subgroup in group.subgroups -%}
-        {%- assign group_count = group_count | plus: subgroup.papers.size -%}
-      {%- endfor -%}
-    {%- else -%}
-      {%- assign group_count = group.papers.size -%}
-    {%- endif -%}
     <details class="representative-publications__details">
-      <summary class="representative-publications__summary">
-        <span class="representative-publications__summary-title">{{ homepage_text[group.heading] }}</span>
-        <span class="representative-publications__summary-count">{% if homepage_lang == 'zh' %}{{ group_count }} 篇{% else %}{{ group_count }} papers{% endif %}</span>
-      </summary>
+      <summary class="representative-publications__summary">{{ homepage_text[group.heading] }}</summary>
       <div class="representative-publications__details-body">
         {%- if group.subgroups %}
           {%- for subgroup in group.subgroups %}
@@ -41,5 +30,4 @@
     {%- endif %}
   {%- endif %}
 {%- endfor %}
-<p><a href="{{ site.author.orcid | replace_first: 'http://', 'https://' | escape }}">{{ homepage_text.orcid }}</a></p>
 </div>

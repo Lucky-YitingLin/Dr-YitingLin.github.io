@@ -134,8 +134,7 @@
 .representative-publications__summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.6em;
+  gap: 0.45em;
   padding: 0.65em 0.9em;
   cursor: pointer;
   font-weight: 700;
@@ -149,7 +148,6 @@
   &::before {
     content: "▸";
     display: inline-block;
-    margin-inline-end: 0.45em;
     transition: transform 0.18s ease;
   }
 }
@@ -160,20 +158,6 @@
   &::before {
     transform: rotate(90deg);
   }
-}
-
-.representative-publications__summary-title {
-  margin-inline-end: auto;
-}
-
-.representative-publications__summary-count {
-  padding: 0.1em 0.55em;
-  border-radius: 0.25rem;
-  background: #e6eff5;
-  color: #245370;
-  font-size: 0.8em;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 .representative-publications__details-body {
