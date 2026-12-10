@@ -20,11 +20,8 @@
   {%- assign details_label = "论文详情" -%}
 {%- endif -%}
 <li class="publication-entry{{ entry_highlight_class }}" value="{{ include.number }}">
-  <div class="publication-badges-row">
-    {% include publication-labels.html publication=entry_paper %}
-  </div>
   <p class="publication-citation">
     <a class="publication-number" href="{{ entry_paper.url | relative_url | escape }}" aria-label="[{{ include.number }}] {{ details_label }} · {{ entry_title | escape }}">[{{ include.number }}]</a>
-    <span class="publication-reference">{{ entry_citation | default: entry_title | escape_once }}{% include publication-links.html paper=entry_paper %}</span>
+    <span class="publication-reference">{% include publication-labels.html publication=entry_paper %}{{ entry_citation | default: entry_title | escape_once }}{% include publication-links.html paper=entry_paper %}</span>
   </p>
 </li>

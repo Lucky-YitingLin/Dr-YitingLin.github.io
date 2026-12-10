@@ -21,21 +21,8 @@
         {%- assign highlight_class = ' representative-publication--cited' -%}
       {%- endif -%}
       <li class="representative-publication{{ highlight_class }}">
-        <div class="publication-badges-row">
-          {% if selected.new %}<strong class="representative-publication__new">{{ include.homepage_text.new }}</strong>{% endif %}
-          {% include publication-labels.html publication=paper %}
-          {% if selected.award %}<span class="representative-publication__award">{{ selected.award[include.homepage_lang] | escape }}</span>{% endif %}
-        </div>
         <p class="publication-citation">
-          {%- if include.full_citation and representative_citation != empty -%}
-            {{ representative_citation | escape_once }}
-          {%- else -%}
-            <strong>{{ paper_title | escape }}</strong>{% if paper.venue %} · <cite>{{ paper.venue | strip | escape }}</cite>{% endif %}
-          {%- endif -%}
-          <span class="publication-links publication-links--inline">
-            {% if paper.code_url %}<a class="publication-link publication-link--code" href="{{ paper.code_url | escape }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>{% endif %}
-            <a class="publication-link publication-link--web" href="{{ paper.url | relative_url | escape }}" aria-label="{{ include.homepage_text.publication_details }}: {{ paper_title | escape }}"><i class="fas fa-globe" aria-hidden="true"></i> Web</a>
-          </span>
+          {% if selected.new %}<strong class="representative-publication__new">{{ include.homepage_text.new }}</strong>{% endif %}{% include publication-labels.html publication=paper %}{% if selected.award %}<span class="representative-publication__award">{{ selected.award[include.homepage_lang] | escape }}</span> {% endif %}{%- if include.full_citation and representative_citation != empty -%}{{ representative_citation | escape_once }}{%- else -%}<strong>{{ paper_title | escape }}</strong>{% if paper.venue %} · <cite>{{ paper.venue | strip | escape }}</cite>{% endif %}{%- endif -%}<span class="publication-links publication-links--inline">{% if paper.code_url %}<a class="publication-link publication-link--code" href="{{ paper.code_url | escape }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>{% endif %}<a class="publication-link publication-link--web" href="{{ paper.url | relative_url | escape }}" aria-label="{{ include.homepage_text.publication_details }}: {{ paper_title | escape }}"><i class="fas fa-globe" aria-hidden="true"></i> Web</a></span>
         </p>
       </li>
     {%- endif %}
