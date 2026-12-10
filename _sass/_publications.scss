@@ -1156,3 +1156,219 @@
   line-height: 1.45;
   color: $text-color;
 }
+
+.publication-label--ccf-a {
+  color: #9f1c2b;
+  background: #fde8eb;
+}
+
+.talks-page {
+  margin-top: 0.4em;
+}
+
+.talks-section {
+  margin-bottom: 1.75em;
+
+  h2 {
+    margin: 1.25em 0 0.75em;
+    padding-bottom: 0.35em;
+    border-bottom: 2px solid $border-color;
+  }
+
+  &:first-child h2 {
+    margin-top: 0.5em;
+  }
+}
+
+.talk-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+}
+
+.talk-card {
+  margin: 0;
+  padding: 0.95em 1.1em;
+  border: 1px solid #d4e3ee;
+  border-inline-start: 0.22rem solid #3f7a99;
+  border-radius: $border-radius;
+  background: #f5f9fc;
+}
+
+.talk-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em 0.5em;
+  margin-bottom: 0.48em;
+}
+
+.talk-card__date {
+  display: inline-block;
+  padding: 0.12em 0.52em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #176370;
+  background: #e1f3f5;
+}
+
+.talk-card__event {
+  display: inline-block;
+  padding: 0.12em 0.55em;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #245370;
+  background: #dfedf5;
+}
+
+.talk-card__location {
+  margin-inline-start: auto;
+  font-size: 0.82em;
+  color: $dark-gray;
+
+  i {
+    margin-inline-end: 0.25em;
+    color: #3f7a99;
+  }
+}
+
+.talk-card__title {
+  margin: 0;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 1.01em;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1a242f;
+}
+
+.talk-card__venue {
+  margin: 0.35em 0 0;
+  font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.93em;
+  font-style: italic;
+  line-height: 1.45;
+  color: #24506b;
+}
+
+.talk-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45em 0.8em;
+  margin-top: 0.6em;
+  padding-top: 0.5em;
+  border-top: 1px solid #e1ebf2;
+}
+
+.talk-card__authors {
+  font-size: 0.86em;
+  color: $dark-gray;
+}
+
+.talk-card__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.84em;
+}
+
+.talks-reviewer-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65em 1em;
+  margin-bottom: 1em;
+  padding: 0.8em 1em;
+  border: 1px solid #d4e3ee;
+  border-inline-start: 0.22rem solid #3f7a99;
+  border-radius: $border-radius;
+  background: #f5f9fc;
+}
+
+.talks-reviewer-summary__text {
+  margin: 0;
+  flex: 1 1 16rem;
+  font-size: 0.92em;
+  color: $dark-gray;
+  line-height: 1.5;
+}
+
+.conf-reviewer-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+  gap: 0.72em;
+}
+
+.conf-reviewer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  margin: 0;
+  padding: 0.78em 0.95em;
+  border: 1px solid #e2e8ef;
+  border-inline-start: 0.2rem solid #7c8d9e;
+  border-radius: $border-radius;
+  background: #fafbfd;
+}
+
+.conf-reviewer-card--top {
+  border-color: #f0d4d8;
+  border-inline-start-color: #b54252;
+  background: #fdf6f7;
+}
+
+.conf-reviewer-card--high {
+  border-color: #e4d5eb;
+  border-inline-start-color: #7c4d96;
+  background: #faf7fc;
+}
+
+.conf-reviewer-card--standard {
+  border-color: #d4e3ee;
+  border-inline-start-color: #3f7a99;
+  background: #f5f9fc;
+}
+
+.conf-reviewer-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35em 0.5em;
+}
+
+.conf-reviewer-card__acronym {
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 0.96em;
+  font-weight: 600;
+  color: #1c2833;
+  letter-spacing: 0.01em;
+}
+
+.conf-reviewer-card__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.conf-reviewer-card__name {
+  font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.9em;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.4;
+  color: #24506b;
+}

@@ -1,0 +1,76 @@
+{%- assign talks_lang = page.lang | default: 'en' -%}
+{%- assign talks_data = site.data.talks -%}
+
+<div class="talks-page">
+  <section class="talks-section">
+    <h2>{{ talks_data.presentations.heading[talks_lang] }}</h2>
+    <ul class="talk-list" role="list">
+      {%- for item in talks_data.presentations.items -%}
+        <li class="talk-card">
+          <div class="talk-card__header">
+            <span class="talk-card__date">{{ item.date[talks_lang] | escape }}</span>
+            <span class="talk-card__event">{{ item.event_badge | escape }}</span>
+            {%- if item.ccf -%}
+              {%- assign ccf_slug = item.ccf | downcase | replace: " ", "-" -%}
+              <span class="publication-label publication-label--ccf publication-label--{{ ccf_slug }}">{{ item.ccf | escape }}</span>
+            {%- endif -%}
+            {%- if item.ei -%}
+              <span class="publication-label publication-label--ei">EI</span>
+            {%- endif -%}
+            <span class="talk-card__location">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ item.location[talks_lang] | escape }}
+            </span>
+          </div>
+          <h3 class="talk-card__title">{{ item.title | escape }}</h3>
+          <p class="talk-card__venue">{{ item.venue[talks_lang] | escape }}</p>
+          <div class="talk-card__footer">
+            <span class="talk-card__authors">{{ item.authors | escape }}</span>
+            <span class="talk-card__links">
+              {%- if item.doi_url -%}
+                <a class="publication-link--web" href="{{ item.doi_url | escape }}" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Paper / DOI
+                </a>
+              {%- endif -%}
+              {%- if item.workshop_url -%}
+                <a class="publication-link--web" href="{{ item.workshop_url | escape }}" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-globe" aria-hidden="true"></i> SCIEN 2026
+                </a>
+              {%- endif -%}
+            </span>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="talks-section">
+    <h2>{{ talks_data.conference_reviewers.heading[talks_lang] }}</h2>
+    <div class="talks-reviewer-summary">
+      <p class="talks-reviewer-summary__text">{{ talks_data.conference_reviewers.summary[talks_lang] | escape }}</p>
+      <a class="reviewer-profile-pill reviewer-profile-pill--orcid" href="{% if talks_lang == 'zh' %}{{ '/zh/reviewer/' | relative_url }}{% else %}{{ '/Reviewer/' | relative_url }}{% endif %}">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        {% if talks_lang == 'zh' %}查看期刊审稿列表{% else %}Journal Reviewer List{% endif %}
+      </a>
+    </div>
+
+    <ul class="conf-reviewer-grid" role="list">
+      {%- for conf in talks_data.conference_reviewers.items -%}
+        <li class="conf-reviewer-card conf-reviewer-card--{{ conf.tier }}">
+          <div class="conf-reviewer-card__top">
+            <span class="conf-reviewer-card__acronym">{{ conf.acronym | escape }}</span>
+            <span class="conf-reviewer-card__badges">
+              {%- if conf.ccf -%}
+                {%- assign ccf_slug = conf.ccf | downcase | replace: " ", "-" -%}
+                <span class="publication-label publication-label--ccf publication-label--{{ ccf_slug }}">{{ conf.ccf | escape }}</span>
+              {%- endif -%}
+              {%- if conf.ei -%}
+                <span class="publication-label publication-label--ei">EI</span>
+              {%- endif -%}
+            </span>
+          </div>
+          <span class="conf-reviewer-card__name">{{ conf.name | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+</div>

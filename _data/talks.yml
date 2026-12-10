@@ -1,0 +1,81 @@
+presentations:
+  heading:
+    en: "Conference Presentations & Participation"
+    zh: "会议报告与参会经历"
+  items:
+    - date:
+        en: "Nov 2026"
+        zh: "2026年11月"
+      event_badge: "Inscrypt 2026 · SCIEN 2026"
+      ccf: "CCF-C"
+      ei: true
+      location:
+        en: "The Hong Kong Polytechnic University, Hong Kong SAR, China"
+        zh: "中国香港 · 香港理工大学"
+      title: "Cryptanalysis and Improvement of a Robust Image Encryption Method Based on DNA Nucleotide Randomness"
+      venue:
+        en: "7th International Workshop on Secure Cryptographic Implementations and Engineering (SCIEN 2026), held in conjunction with Inscrypt 2026"
+        zh: "第七届安全密码实现与工程国际研讨会（SCIEN 2026，与 Inscrypt 2026 联合举办）"
+      authors: "Yiting Lin, Donglong Chen"
+      doi_url: "https://doi.org/10.1007/978-981-92-7675-2_27"
+      workshop_url: "https://scien-conf.github.io/"
+
+conference_reviewers:
+  heading:
+    en: "Conference Peer-Review Service"
+    zh: "学术会议审稿服务"
+  summary:
+    en: "Reviewer / Program Committee member for the following international academic conferences:"
+    zh: "担任以下国际学术会议的审稿人："
+  items:
+    - acronym: "AAAI"
+      name: "AAAI Conference on Artificial Intelligence"
+      ccf: "CCF-A"
+      tier: "top"
+    - acronym: "ACM MM"
+      name: "ACM International Conference on Multimedia"
+      ccf: "CCF-A"
+      tier: "top"
+    - acronym: "ICCV"
+      name: "IEEE/CVF International Conference on Computer Vision"
+      ccf: "CCF-A"
+      tier: "top"
+    - acronym: "IJCAI"
+      name: "International Joint Conference on Artificial Intelligence"
+      ccf: "CCF-A"
+      tier: "top"
+    - acronym: "ECCV"
+      name: "European Conference on Computer Vision"
+      ccf: "CCF-B"
+      tier: "high"
+    - acronym: "ICASSP"
+      name: "IEEE International Conference on Acoustics, Speech and Signal Processing"
+      ccf: "CCF-B"
+      tier: "high"
+    - acronym: "ICME"
+      name: "IEEE International Conference on Multimedia and Expo"
+      ccf: "CCF-B"
+      tier: "high"
+    - acronym: "ICMR"
+      name: "ACM International Conference on Multimedia Retrieval"
+      ccf: "CCF-B"
+      tier: "high"
+    - acronym: "IJCNN"
+      name: "International Joint Conference on Neural Networks"
+      ccf: "CCF-C"
+      ei: true
+      tier: "standard"
+    - acronym: "ICECET"
+      name: "International Conference on Electrical, Computer and Energy Technologies"
+      ei: true
+      tier: "standard"
+    - acronym: "ICECCME"
+      name: "International Conference on Electrical, Computer, Communications and Mechatronics Engineering"
+      ei: true
+      tier: "standard"
+    - acronym: "ICECER"
+      name: "International Conference on Electrical and Computer Engineering Researches"
+      tier: "standard"
+    - acronym: "CSAE"
+      name: "International Conference on Computer Science and Application Engineering"
+      tier: "standard"

@@ -1,28 +1,12 @@
 ---
 layout: archive
-title: "学术报告与会议经历"
+title: "学术报告与会议服务"
 permalink: /zh/talks/
+description: "林一挺（Yiting Lin）的国际学术会议报告与参会经历（Inscrypt 2026 / SCIEN 2026）以及 AAAI、ACM MM、ICCV、IJCAI、ECCV、ICASSP、ICME、ICMR 等会议审稿服务。"
 author_profile: true
 lang: zh
 locale: zh-CN
 alternate_url: /talks/
 ---
 
-{% if site.talkmap_link == true %}
-<p style="text-decoration:underline;"><a href="/talkmap.html">查看我的学术报告地点地图</a></p>
-{% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
-
-<p>目前尚未进行正式的学术会议报告。</p>
-<p>仍需继续努力！</p>
-
-<h2>会议志愿服务经历</h2>
-<h3>以下会议的审稿人</h3>
-<p>International Joint Conference on Neural Networks <span style="color: red;">[CCF-C]</span><span style="color: blue;">[EI]</span></p>
-<p>International Conference on Electrical, Computer and Energy Technologies <span style="color: blue;">[EI]</span></p>
-<p>International Conference on Electrical, Computer, Communications and Mechatronics Engineering <span style="color: blue;">[EI]</span></p>
-<p>International Conference on Electrical and Computer Engineering Researches</p>
-<p>International Conference on Computer Science and Application Engineering</p>
+{% include talks-content.html %}

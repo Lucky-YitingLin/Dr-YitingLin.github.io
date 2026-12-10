@@ -8,14 +8,17 @@ main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Talks"
-    url: /talks/
+  - title: "Reviewer"
+    url: /Reviewer/
 
   - title: "Awards"
     url: /Awards/
 
   - title: "Experience"
     url: /experience/
+
+  - title: "Talks"
+    url: /talks/
 
   - title: "Blog Posts"
     url: /year-archive/
@@ -29,14 +32,17 @@ zh:
   - title: "发表论文"
     url: /zh/publications/
 
-  - title: "学术报告"
-    url: /zh/talks/
+  - title: "同行评审"
+    url: /zh/reviewer/
 
   - title: "荣誉获奖"
     url: /zh/awards/
 
   - title: "经历"
     url: /zh/experience/
+
+  - title: "学术报告"
+    url: /zh/talks/
 
   - title: "博客文章"
     url: /zh/year-archive/
