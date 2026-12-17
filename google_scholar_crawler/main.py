@@ -20,10 +20,134 @@ def gh_warning(msg):
     print(f"::warning::{msg}", flush=True)
 
 
-def fetch_json_url(url, headers=None, timeout=20):
+def safe_int(value):
+    if value is None:
+        return 0
+    cleaned = str(value).replace(",", "").strip()
+    if not cleaned:
+        return 0
+    try:
+        return int(cleaned)
+    except ValueError:
+        return 0
+
+
+def fetch_json_url(url, headers=None, timeout=25):
     req = urllib.request.Request(url, headers=headers or {})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def _extract_pub_id(art, fallback_index):
+    pub_id = (art.get("citation_id") or "").strip()
+    if pub_id:
+        return pub_id
+    link = art.get("link") or ""
+    if link:
+        parsed = urllib.parse.urlparse(link)
+        qs = urllib.parse.parse_qs(parsed.query)
+        vals = qs.get("citation_for_view")
+        if vals and vals[0]:
+            return vals[0].strip()
+    return f"paper_{fallback_index}"
+
+
+def _parse_author_api_payload(author_id, author_info, cited_by_table, all_articles, source_name):
+    citedby = 0
+    hindex = 0
+    i10index = 0
+    for row in cited_by_table or []:
+        if not isinstance(row, dict):
+            continue
+        if "citations" in row and isinstance(row["citations"], dict):
+            citedby = safe_int(row["citations"].get("all"))
+        elif "h_index" in row and isinstance(row["h_index"], dict):
+            hindex = safe_int(row["h_index"].get("all"))
+        elif "i10_index" in row and isinstance(row["i10_index"], dict):
+            i10index = safe_int(row["i10_index"].get("all"))
+
+    publications = {}
+    for idx, art in enumerate(all_articles):
+        if not isinstance(art, dict):
+            continue
+        pub_id = _extract_pub_id(art, idx)
+        cited_obj = art.get("cited_by") or {}
+        if isinstance(cited_obj, dict):
+            num_citations = safe_int(cited_obj.get("value") or cited_obj.get("total"))
+            citedby_url = cited_obj.get("link") or ""
+        else:
+            num_citations = safe_int(cited_obj)
+            citedby_url = ""
+
+        pub_entry = {
+            "author_pub_id": pub_id,
+            "bib": {
+                "title": (art.get("title") or "").strip(),
+                "pub_year": str(art.get("year") or "").strip(),
+                "citation": (art.get("publication") or "").strip(),
+            },
+            "num_citations": num_citations,
+        }
+        if citedby_url:
+            pub_entry["citedby_url"] = citedby_url
+        if art.get("link"):
+            pub_entry["pub_url"] = art["link"]
+        publications[pub_id] = pub_entry
+
+    return {
+        "scholar_id": author_id,
+        "name": (author_info.get("name") or "").strip(),
+        "affiliation": (author_info.get("affiliations") or "").strip(),
+        "citedby": citedby,
+        "hindex": hindex,
+        "i10index": i10index,
+        "updated": str(datetime.now()),
+        "source": source_name,
+        "publications": publications,
+    }
+
+
+def fetch_scholar_via_scrapingdog(author_id, api_key):
+    """Fetch author profile & all publications via Scrapingdog Google Scholar Author API."""
+    base_url = "https://api.scrapingdog.com/google_scholar/author"
+    all_articles = []
+    cstart = 0
+    page_size = 100
+    author_info = {}
+    cited_by_table = []
+
+    while True:
+        params = {
+            "api_key": api_key,
+            "author_id": author_id,
+            "language": "en",
+            "results": page_size,
+        }
+        if cstart > 0:
+            params["cstart"] = cstart
+
+        data = fetch_json_url(f"{base_url}?{urllib.parse.urlencode(params)}", timeout=30)
+        if isinstance(data, dict) and data.get("success") is False:
+            raise RuntimeError(f"Scrapingdog error: {data.get('message') or data}")
+        if isinstance(data, dict) and data.get("error"):
+            raise RuntimeError(f"Scrapingdog error: {data['error']}")
+
+        if not author_info:
+            author_info = data.get("author") or {}
+            cited_by = data.get("cited_by") or {}
+            cited_by_table = cited_by.get("table") or []
+
+        articles = data.get("articles") or []
+        all_articles.extend(articles)
+
+        if len(articles) >= page_size:
+            cstart += page_size
+        else:
+            break
+
+    return _parse_author_api_payload(
+        author_id, author_info, cited_by_table, all_articles, "scrapingdog"
+    )
 
 
 def fetch_scholar_via_serpapi(author_id, api_key):
@@ -63,50 +187,9 @@ def fetch_scholar_via_serpapi(author_id, api_key):
         else:
             break
 
-    citedby = 0
-    hindex = 0
-    i10index = 0
-    for row in cited_by_table:
-        if "citations" in row:
-            citedby = int(row["citations"].get("all") or 0)
-        elif "h_index" in row:
-            hindex = int(row["h_index"].get("all") or 0)
-        elif "i10_index" in row:
-            i10index = int(row["i10_index"].get("all") or 0)
-
-    publications = {}
-    for art in all_articles:
-        pub_id = art.get("citation_id")
-        if not pub_id:
-            continue
-        cited_obj = art.get("cited_by") or {}
-        num_citations = int(cited_obj.get("value") or 0)
-        pub_entry = {
-            "author_pub_id": pub_id,
-            "bib": {
-                "title": (art.get("title") or "").strip(),
-                "pub_year": str(art.get("year") or "").strip(),
-                "citation": (art.get("publication") or "").strip(),
-            },
-            "num_citations": num_citations,
-        }
-        if cited_obj.get("link"):
-            pub_entry["citedby_url"] = cited_obj["link"]
-        if art.get("link"):
-            pub_entry["pub_url"] = art["link"]
-        publications[pub_id] = pub_entry
-
-    return {
-        "scholar_id": author_id,
-        "name": (author_info.get("name") or "").strip(),
-        "affiliation": (author_info.get("affiliations") or "").strip(),
-        "citedby": citedby,
-        "hindex": hindex,
-        "i10index": i10index,
-        "updated": str(datetime.now()),
-        "source": "serpapi",
-        "publications": publications,
-    }
+    return _parse_author_api_payload(
+        author_id, author_info, cited_by_table, all_articles, "serpapi"
+    )
 
 
 def _scholarly_worker(author_id, use_proxy, queue):
@@ -182,13 +265,28 @@ def save_scholar_results(author):
 
 def update_google_scholar():
     author_id = os.environ.get("GOOGLE_SCHOLAR_ID", "").strip()
+    scrapingdog_key = os.environ.get("SCRAPINGDOG_API_KEY", "").strip()
     serpapi_key = os.environ.get("SERPAPI_KEY", "").strip()
 
     if not author_id:
         gh_warning("GOOGLE_SCHOLAR_ID secret is not set; skipping Google Scholar update.")
         return False
 
-    # Priority 1: SerpApi (fast & reliable)
+    # Priority 1: Scrapingdog Google Scholar Author API
+    if scrapingdog_key:
+        try:
+            print("Fetching Google Scholar data via Scrapingdog...", flush=True)
+            author = fetch_scholar_via_scrapingdog(author_id, scrapingdog_key)
+            save_scholar_results(author)
+            gh_notice(
+                f"Google Scholar updated via Scrapingdog: citedby={author['citedby']}, "
+                f"hindex={author['hindex']}, publications={len(author['publications'])}"
+            )
+            return True
+        except Exception as exc:
+            gh_warning(f"Scrapingdog fetch failed ({exc}); trying fallback channels...")
+
+    # Priority 2: SerpApi
     if serpapi_key:
         try:
             print("Fetching Google Scholar data via SerpApi...", flush=True)
@@ -201,13 +299,14 @@ def update_google_scholar():
             return True
         except Exception as exc:
             gh_warning(f"SerpApi fetch failed ({exc}); falling back to scholarly...")
-    else:
+
+    if not scrapingdog_key and not serpapi_key:
         gh_warning(
-            "SERPAPI_KEY secret is not configured; falling back to scholarly "
-            "(which is often blocked by Google Scholar on GitHub Actions)."
+            "Neither SCRAPINGDOG_API_KEY nor SERPAPI_KEY secret is configured; "
+            "falling back to scholarly."
         )
 
-    # Priority 2: scholarly direct with hard timeout
+    # Priority 3: scholarly direct with hard timeout
     try:
         print("Fetching Google Scholar data via scholarly (direct, 45s timeout)...", flush=True)
         author = fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=45)
@@ -220,7 +319,7 @@ def update_google_scholar():
     except Exception as exc:
         print(f"Warning: scholarly direct failed ({exc}); retrying with FreeProxies...", flush=True)
 
-    # Priority 3: scholarly with FreeProxies & hard timeout
+    # Priority 4: scholarly with FreeProxies & hard timeout
     try:
         print("Fetching Google Scholar data via scholarly (FreeProxies, 60s timeout)...", flush=True)
         author = fetch_scholar_via_scholarly(author_id, use_proxy=True, timeout=60)
@@ -235,8 +334,7 @@ def update_google_scholar():
         if os.path.exists(existing):
             gh_warning(
                 f"Google Scholar update failed ({exc}). "
-                "Preserved cached gs_data.json so citation counts were NOT updated. "
-                "Please configure the SERPAPI_KEY repository secret."
+                "Preserved cached gs_data.json so citation counts were NOT updated."
             )
         else:
             gh_warning(

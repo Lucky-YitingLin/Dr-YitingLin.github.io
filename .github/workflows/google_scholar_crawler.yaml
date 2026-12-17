@@ -2,8 +2,8 @@ name: Get Citation Data
 
 on:
   schedule:
-    # Run every 3 days at 00:00 Beijing Time (UTC+8)
-    - cron: '0 16 */3 * *'
+    # Run every 2 days at 00:00 Beijing Time (UTC+8)
+    - cron: '0 16 */2 * *'
   workflow_dispatch:
 
 permissions:
@@ -42,6 +42,7 @@ jobs:
           python main.py
         env:
           GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+          SCRAPINGDOG_API_KEY: ${{ secrets.SCRAPINGDOG_API_KEY }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           ORCID_ID: ${{ secrets.ORCID_ID }}
 
