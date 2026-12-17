@@ -1,44 +1,229 @@
-from scholarly import scholarly
-import jsonpickle
-import json
 from datetime import datetime
+import json
+import multiprocessing
 import os
-import urllib.request
+import sys
 import urllib.error
-
-author: dict = scholarly.search_author_id(os.environ['GOOGLE_SCHOLAR_ID'])
-scholarly.fill(author, sections=['basics', 'indices', 'counts', 'publications'])
-name = author['name']
-author['updated'] = str(datetime.now())
-author['publications'] = {v['author_pub_id']: v for v in author['publications']}
-print(json.dumps(author, indent=2))
-os.makedirs('results', exist_ok=True)
-with open('results/gs_data.json', 'w') as outfile:
-    json.dump(author, outfile, ensure_ascii=False)
-
-shieldio_data = {
-    "schemaVersion": 1,
-    "label": "citations",
-    "message": f"{author['citedby']}",
-}
-
-with open('results/gs_data_shieldsio.json', 'w') as outfile:
-    json.dump(shieldio_data, outfile, ensure_ascii=False)
-
-shieldio_data_hindex = {
-    "schemaVersion": 1,
-    "label": "hindex",
-    "message": f"{author['hindex']}",
-}
-
-with open('results/gs_data_shieldsio_hindex.json', 'w') as outfile:
-    json.dump(shieldio_data_hindex, outfile, ensure_ascii=False)
+import urllib.parse
+import urllib.request
 
 
-def fetch_json_url(url, headers=None, timeout=15):
+RESULTS_DIR = "results"
+
+
+def fetch_json_url(url, headers=None, timeout=20):
     req = urllib.request.Request(url, headers=headers or {})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode('utf-8'))
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_scholar_via_serpapi(author_id, api_key):
+    """Fetch author profile & all publications via SerpApi (fast, 100% reliable)."""
+    base_url = "https://serpapi.com/search.json"
+    all_articles = []
+    start = 0
+    page_size = 100
+    author_info = {}
+    cited_by_table = []
+
+    while True:
+        params = urllib.parse.urlencode(
+            {
+                "engine": "google_scholar_author",
+                "author_id": author_id,
+                "hl": "en",
+                "num": page_size,
+                "start": start,
+                "api_key": api_key,
+            }
+        )
+        data = fetch_json_url(f"{base_url}?{params}", timeout=25)
+        if "error" in data:
+            raise RuntimeError(f"SerpApi error: {data['error']}")
+
+        if not author_info:
+            author_info = data.get("author") or {}
+            cited_by_table = (data.get("cited_by") or {}).get("table") or []
+
+        articles = data.get("articles") or []
+        all_articles.extend(articles)
+
+        pagination = data.get("serpapi_pagination") or {}
+        if pagination.get("next") and len(articles) >= page_size:
+            start += page_size
+        else:
+            break
+
+    citedby = 0
+    hindex = 0
+    i10index = 0
+    for row in cited_by_table:
+        if "citations" in row:
+            citedby = int(row["citations"].get("all") or 0)
+        elif "h_index" in row:
+            hindex = int(row["h_index"].get("all") or 0)
+        elif "i10_index" in row:
+            i10index = int(row["i10_index"].get("all") or 0)
+
+    publications = {}
+    for art in all_articles:
+        pub_id = art.get("citation_id")
+        if not pub_id:
+            continue
+        cited_obj = art.get("cited_by") or {}
+        num_citations = int(cited_obj.get("value") or 0)
+        pub_entry = {
+            "author_pub_id": pub_id,
+            "bib": {
+                "title": (art.get("title") or "").strip(),
+                "pub_year": str(art.get("year") or "").strip(),
+                "citation": (art.get("publication") or "").strip(),
+            },
+            "num_citations": num_citations,
+        }
+        if cited_obj.get("link"):
+            pub_entry["citedby_url"] = cited_obj["link"]
+        if art.get("link"):
+            pub_entry["pub_url"] = art["link"]
+        publications[pub_id] = pub_entry
+
+    return {
+        "scholar_id": author_id,
+        "name": (author_info.get("name") or "").strip(),
+        "affiliation": (author_info.get("affiliations") or "").strip(),
+        "citedby": citedby,
+        "hindex": hindex,
+        "i10index": i10index,
+        "updated": str(datetime.now()),
+        "source": "serpapi",
+        "publications": publications,
+    }
+
+
+def _scholarly_worker(author_id, use_proxy, queue):
+    try:
+        from scholarly import ProxyGenerator, scholarly
+
+        if use_proxy:
+            pg = ProxyGenerator()
+            if pg.FreeProxies():
+                scholarly.use_proxy(pg)
+
+        author = scholarly.search_author_id(author_id)
+        scholarly.fill(author, sections=["basics", "indices", "counts", "publications"])
+        author["updated"] = str(datetime.now())
+        author["source"] = "scholarly_proxy" if use_proxy else "scholarly_direct"
+        author["publications"] = {
+            v["author_pub_id"]: v for v in author.get("publications", []) if v.get("author_pub_id")
+        }
+        queue.put(("ok", author))
+    except Exception as exc:
+        queue.put(("err", str(exc)))
+
+
+def fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=90):
+    """Run scholarly inside an isolated process with a strict hard timeout."""
+    ctx = multiprocessing.get_context("spawn")
+    queue = ctx.Queue()
+    proc = ctx.Process(target=_scholarly_worker, args=(author_id, use_proxy, queue))
+    proc.start()
+    proc.join(timeout)
+
+    if proc.is_alive():
+        proc.terminate()
+        proc.join(5)
+        if proc.is_alive():
+            proc.kill()
+            proc.join(2)
+        mode = "proxy" if use_proxy else "direct"
+        raise TimeoutError(f"scholarly ({mode}) timed out after {timeout}s")
+
+    if queue.empty():
+        raise RuntimeError("scholarly worker exited without returning data")
+
+    status, payload = queue.get()
+    if status != "ok":
+        raise RuntimeError(payload)
+    return payload
+
+
+def save_scholar_results(author):
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    with open(os.path.join(RESULTS_DIR, "gs_data.json"), "w", encoding="utf-8") as outfile:
+        json.dump(author, outfile, ensure_ascii=False)
+
+    shieldio_data = {
+        "schemaVersion": 1,
+        "label": "citations",
+        "message": f"{author['citedby']}",
+    }
+    with open(os.path.join(RESULTS_DIR, "gs_data_shieldsio.json"), "w", encoding="utf-8") as outfile:
+        json.dump(shieldio_data, outfile, ensure_ascii=False)
+
+    shieldio_data_hindex = {
+        "schemaVersion": 1,
+        "label": "hindex",
+        "message": f"{author['hindex']}",
+    }
+    with open(
+        os.path.join(RESULTS_DIR, "gs_data_shieldsio_hindex.json"), "w", encoding="utf-8"
+    ) as outfile:
+        json.dump(shieldio_data_hindex, outfile, ensure_ascii=False)
+
+
+def update_google_scholar():
+    author_id = os.environ.get("GOOGLE_SCHOLAR_ID", "").strip()
+    serpapi_key = os.environ.get("SERPAPI_KEY", "").strip()
+
+    if not author_id:
+        print("Warning: GOOGLE_SCHOLAR_ID is not set; skipping Google Scholar update.")
+        return False
+
+    # Priority 1: SerpApi (fast & reliable)
+    if serpapi_key:
+        try:
+            print("Fetching Google Scholar data via SerpApi...")
+            author = fetch_scholar_via_serpapi(author_id, serpapi_key)
+            save_scholar_results(author)
+            print(
+                f"SerpApi success: citedby={author['citedby']}, "
+                f"hindex={author['hindex']}, publications={len(author['publications'])}"
+            )
+            return True
+        except Exception as exc:
+            print(f"Warning: SerpApi fetch failed ({exc}); falling back to scholarly...")
+
+    # Priority 2: scholarly direct with hard timeout
+    try:
+        print("Fetching Google Scholar data via scholarly (direct, 90s timeout)...")
+        author = fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=90)
+        save_scholar_results(author)
+        print(
+            f"scholarly direct success: citedby={author['citedby']}, "
+            f"hindex={author['hindex']}, publications={len(author['publications'])}"
+        )
+        return True
+    except Exception as exc:
+        print(f"Warning: scholarly direct failed ({exc}); retrying with FreeProxies...")
+
+    # Priority 3: scholarly with FreeProxies & hard timeout
+    try:
+        print("Fetching Google Scholar data via scholarly (FreeProxies, 150s timeout)...")
+        author = fetch_scholar_via_scholarly(author_id, use_proxy=True, timeout=150)
+        save_scholar_results(author)
+        print(
+            f"scholarly proxy success: citedby={author['citedby']}, "
+            f"hindex={author['hindex']}, publications={len(author['publications'])}"
+        )
+        return True
+    except Exception as exc:
+        print(f"Warning: scholarly proxy failed ({exc}).")
+        existing = os.path.join(RESULTS_DIR, "gs_data.json")
+        if os.path.exists(existing):
+            print("Preserving previously cached gs_data*.json files.")
+        else:
+            print("No cached gs_data.json found; configure SERPAPI_KEY for reliable updates.")
+        return False
 
 
 def fetch_orcid_peer_reviews(orcid_id):
@@ -49,6 +234,7 @@ def fetch_orcid_peer_reviews(orcid_id):
             "Accept": "application/json",
             "User-Agent": "Dr-YitingLin-Homepage-Crawler/1.0 (mailto:yitinglin@ieee.org)",
         },
+        timeout=15,
     )
     journal_names = set()
     issn_cache = {}
@@ -90,17 +276,34 @@ def fetch_orcid_peer_reviews(orcid_id):
     return sorted(journal_names, key=lambda s: s.lower())
 
 
-try:
-    orcid_id = os.environ.get('ORCID_ID', '0000-0003-4159-3132').strip()
-    if orcid_id:
+def update_orcid_reviews():
+    try:
+        orcid_id = os.environ.get("ORCID_ID", "").strip() or "0000-0003-4159-3132"
         journals = fetch_orcid_peer_reviews(orcid_id)
+        os.makedirs(RESULTS_DIR, exist_ok=True)
         orcid_payload = {
             "orcid_id": orcid_id,
             "updated": str(datetime.now()),
             "journals": journals,
         }
-        with open('results/orcid_reviews.json', 'w', encoding='utf-8') as outfile:
+        with open(os.path.join(RESULTS_DIR, "orcid_reviews.json"), "w", encoding="utf-8") as outfile:
             json.dump(orcid_payload, outfile, ensure_ascii=False, indent=2)
         print(f"Fetched {len(journals)} ORCID peer-review journals.")
-except Exception as exc:
-    print(f"Warning: failed to fetch ORCID peer reviews: {exc}")
+        return True
+    except Exception as exc:
+        print(f"Warning: failed to fetch ORCID peer reviews: {exc}")
+        return False
+
+
+def main():
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    gs_ok = update_google_scholar()
+    orcid_ok = update_orcid_reviews()
+    has_cached_gs = os.path.exists(os.path.join(RESULTS_DIR, "gs_data.json"))
+
+    if not gs_ok and not orcid_ok and not has_cached_gs:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
