@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 import json
 import multiprocessing
@@ -9,6 +10,14 @@ import urllib.request
 
 
 RESULTS_DIR = "results"
+
+
+def gh_notice(msg):
+    print(f"::notice::{msg}", flush=True)
+
+
+def gh_warning(msg):
+    print(f"::warning::{msg}", flush=True)
 
 
 def fetch_json_url(url, headers=None, timeout=20):
@@ -121,7 +130,7 @@ def _scholarly_worker(author_id, use_proxy, queue):
         queue.put(("err", str(exc)))
 
 
-def fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=90):
+def fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=45):
     """Run scholarly inside an isolated process with a strict hard timeout."""
     ctx = multiprocessing.get_context("spawn")
     queue = ctx.Queue()
@@ -176,54 +185,76 @@ def update_google_scholar():
     serpapi_key = os.environ.get("SERPAPI_KEY", "").strip()
 
     if not author_id:
-        print("Warning: GOOGLE_SCHOLAR_ID is not set; skipping Google Scholar update.")
+        gh_warning("GOOGLE_SCHOLAR_ID secret is not set; skipping Google Scholar update.")
         return False
 
     # Priority 1: SerpApi (fast & reliable)
     if serpapi_key:
         try:
-            print("Fetching Google Scholar data via SerpApi...")
+            print("Fetching Google Scholar data via SerpApi...", flush=True)
             author = fetch_scholar_via_serpapi(author_id, serpapi_key)
             save_scholar_results(author)
-            print(
-                f"SerpApi success: citedby={author['citedby']}, "
+            gh_notice(
+                f"Google Scholar updated via SerpApi: citedby={author['citedby']}, "
                 f"hindex={author['hindex']}, publications={len(author['publications'])}"
             )
             return True
         except Exception as exc:
-            print(f"Warning: SerpApi fetch failed ({exc}); falling back to scholarly...")
+            gh_warning(f"SerpApi fetch failed ({exc}); falling back to scholarly...")
+    else:
+        gh_warning(
+            "SERPAPI_KEY secret is not configured; falling back to scholarly "
+            "(which is often blocked by Google Scholar on GitHub Actions)."
+        )
 
     # Priority 2: scholarly direct with hard timeout
     try:
-        print("Fetching Google Scholar data via scholarly (direct, 90s timeout)...")
-        author = fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=90)
+        print("Fetching Google Scholar data via scholarly (direct, 45s timeout)...", flush=True)
+        author = fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=45)
         save_scholar_results(author)
-        print(
-            f"scholarly direct success: citedby={author['citedby']}, "
+        gh_notice(
+            f"Google Scholar updated via scholarly (direct): citedby={author['citedby']}, "
             f"hindex={author['hindex']}, publications={len(author['publications'])}"
         )
         return True
     except Exception as exc:
-        print(f"Warning: scholarly direct failed ({exc}); retrying with FreeProxies...")
+        print(f"Warning: scholarly direct failed ({exc}); retrying with FreeProxies...", flush=True)
 
     # Priority 3: scholarly with FreeProxies & hard timeout
     try:
-        print("Fetching Google Scholar data via scholarly (FreeProxies, 150s timeout)...")
-        author = fetch_scholar_via_scholarly(author_id, use_proxy=True, timeout=150)
+        print("Fetching Google Scholar data via scholarly (FreeProxies, 60s timeout)...", flush=True)
+        author = fetch_scholar_via_scholarly(author_id, use_proxy=True, timeout=60)
         save_scholar_results(author)
-        print(
-            f"scholarly proxy success: citedby={author['citedby']}, "
+        gh_notice(
+            f"Google Scholar updated via scholarly (proxy): citedby={author['citedby']}, "
             f"hindex={author['hindex']}, publications={len(author['publications'])}"
         )
         return True
     except Exception as exc:
-        print(f"Warning: scholarly proxy failed ({exc}).")
         existing = os.path.join(RESULTS_DIR, "gs_data.json")
         if os.path.exists(existing):
-            print("Preserving previously cached gs_data*.json files.")
+            gh_warning(
+                f"Google Scholar update failed ({exc}). "
+                "Preserved cached gs_data.json so citation counts were NOT updated. "
+                "Please configure the SERPAPI_KEY repository secret."
+            )
         else:
-            print("No cached gs_data.json found; configure SERPAPI_KEY for reliable updates.")
+            gh_warning(
+                f"Google Scholar update failed ({exc}) and no cached gs_data.json exists."
+            )
         return False
+
+
+def _resolve_issn_title(issn):
+    try:
+        cr = fetch_json_url(
+            f"https://api.crossref.org/journals/{issn}",
+            headers={"User-Agent": "Dr-YitingLin-Homepage-Crawler/1.0 (mailto:yitinglin@ieee.org)"},
+            timeout=5,
+        )
+        return issn, (cr.get("message", {}).get("title") or "").strip()
+    except Exception:
+        return issn, ""
 
 
 def fetch_orcid_peer_reviews(orcid_id):
@@ -236,9 +267,9 @@ def fetch_orcid_peer_reviews(orcid_id):
         },
         timeout=15,
     )
-    journal_names = set()
-    issn_cache = {}
 
+    entries = []
+    issns = set()
     for group in data.get("group", []):
         for pg in group.get("peer-review-group", []):
             group_id = ""
@@ -249,29 +280,26 @@ def fetch_orcid_peer_reviews(orcid_id):
                 if not org_name:
                     org = summary.get("convening-organization") or {}
                     org_name = (org.get("name") or "").strip()
-
-            resolved = ""
+            issn = ""
             if group_id.lower().startswith("issn:"):
                 issn = group_id.split(":", 1)[1].strip()
-                if issn in issn_cache:
-                    resolved = issn_cache[issn]
-                else:
-                    try:
-                        cr = fetch_json_url(
-                            f"https://api.crossref.org/journals/{issn}",
-                            headers={
-                                "User-Agent": "Dr-YitingLin-Homepage-Crawler/1.0 (mailto:yitinglin@ieee.org)"
-                            },
-                            timeout=10,
-                        )
-                        resolved = (cr.get("message", {}).get("title") or "").strip()
-                    except Exception:
-                        resolved = ""
-                    issn_cache[issn] = resolved
+                if issn:
+                    issns.add(issn)
+            entries.append((issn, org_name))
 
-            final_name = resolved or org_name
-            if final_name:
-                journal_names.add(final_name)
+    issn_cache = {}
+    if issns:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futures = [pool.submit(_resolve_issn_title, issn) for issn in issns]
+            for fut in as_completed(futures):
+                issn, title = fut.result()
+                issn_cache[issn] = title
+
+    journal_names = set()
+    for issn, org_name in entries:
+        final_name = (issn_cache.get(issn) if issn else "") or org_name
+        if final_name:
+            journal_names.add(final_name)
 
     return sorted(journal_names, key=lambda s: s.lower())
 
@@ -288,10 +316,10 @@ def update_orcid_reviews():
         }
         with open(os.path.join(RESULTS_DIR, "orcid_reviews.json"), "w", encoding="utf-8") as outfile:
             json.dump(orcid_payload, outfile, ensure_ascii=False, indent=2)
-        print(f"Fetched {len(journals)} ORCID peer-review journals.")
+        gh_notice(f"ORCID peer-review sync succeeded: {len(journals)} journals.")
         return True
     except Exception as exc:
-        print(f"Warning: failed to fetch ORCID peer reviews: {exc}")
+        gh_warning(f"Failed to fetch ORCID peer reviews: {exc}")
         return False
 
 
