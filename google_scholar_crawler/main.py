@@ -10,6 +10,8 @@ import urllib.request
 
 
 RESULTS_DIR = "results"
+STATE_FILE = os.path.join(RESULTS_DIR, "gs_crawler_state.json")
+API_FALLBACK_THRESHOLD = 2
 
 
 def gh_notice(msg):
@@ -30,6 +32,28 @@ def safe_int(value):
         return int(cleaned)
     except ValueError:
         return 0
+
+
+def load_crawler_state():
+    if not os.path.exists(STATE_FILE):
+        return {"consecutive_normal_failures": 0}
+    try:
+        with open(STATE_FILE, "r", encoding="utf-8") as infile:
+            data = json.load(infile)
+            if isinstance(data, dict):
+                data["consecutive_normal_failures"] = safe_int(
+                    data.get("consecutive_normal_failures", 0)
+                )
+                return data
+    except Exception:
+        pass
+    return {"consecutive_normal_failures": 0}
+
+
+def save_crawler_state(state):
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    with open(STATE_FILE, "w", encoding="utf-8") as outfile:
+        json.dump(state, outfile, ensure_ascii=False, indent=2)
 
 
 def fetch_json_url(url, headers=None, timeout=25):
@@ -151,7 +175,7 @@ def fetch_scholar_via_scrapingdog(author_id, api_key):
 
 
 def fetch_scholar_via_serpapi(author_id, api_key):
-    """Fetch author profile & all publications via SerpApi (fast, 100% reliable)."""
+    """Fetch author profile & all publications via SerpApi."""
     base_url = "https://serpapi.com/search.json"
     all_articles = []
     start = 0
@@ -263,84 +287,123 @@ def save_scholar_results(author):
         json.dump(shieldio_data_hindex, outfile, ensure_ascii=False)
 
 
-def update_google_scholar():
-    author_id = os.environ.get("GOOGLE_SCHOLAR_ID", "").strip()
-    scrapingdog_key = os.environ.get("SCRAPINGDOG_API_KEY", "").strip()
-    serpapi_key = os.environ.get("SERPAPI_KEY", "").strip()
-
-    if not author_id:
-        gh_warning("GOOGLE_SCHOLAR_ID secret is not set; skipping Google Scholar update.")
-        return False
-
-    # Priority 1: Scrapingdog Google Scholar Author API
+def _try_api_fallback(author_id, scrapingdog_key, serpapi_key):
     if scrapingdog_key:
         try:
-            print("Fetching Google Scholar data via Scrapingdog...", flush=True)
+            print("Fetching Google Scholar data via Scrapingdog API...", flush=True)
             author = fetch_scholar_via_scrapingdog(author_id, scrapingdog_key)
             save_scholar_results(author)
-            gh_notice(
-                f"Google Scholar updated via Scrapingdog: citedby={author['citedby']}, "
-                f"hindex={author['hindex']}, publications={len(author['publications'])}"
-            )
-            return True
+            return author, "scrapingdog"
         except Exception as exc:
-            gh_warning(f"Scrapingdog fetch failed ({exc}); trying fallback channels...")
+            gh_warning(f"Scrapingdog API failed ({exc}); checking next fallback...")
 
-    # Priority 2: SerpApi
     if serpapi_key:
         try:
             print("Fetching Google Scholar data via SerpApi...", flush=True)
             author = fetch_scholar_via_serpapi(author_id, serpapi_key)
             save_scholar_results(author)
-            gh_notice(
-                f"Google Scholar updated via SerpApi: citedby={author['citedby']}, "
-                f"hindex={author['hindex']}, publications={len(author['publications'])}"
-            )
-            return True
+            return author, "serpapi"
         except Exception as exc:
-            gh_warning(f"SerpApi fetch failed ({exc}); falling back to scholarly...")
+            gh_warning(f"SerpApi failed ({exc}).")
 
     if not scrapingdog_key and not serpapi_key:
-        gh_warning(
-            "Neither SCRAPINGDOG_API_KEY nor SERPAPI_KEY secret is configured; "
-            "falling back to scholarly."
-        )
+        gh_warning("Neither SCRAPINGDOG_API_KEY nor SERPAPI_KEY secret is configured.")
 
-    # Priority 3: scholarly direct with hard timeout
+    return None, None
+
+
+def update_google_scholar():
+    author_id = os.environ.get("GOOGLE_SCHOLAR_ID", "").strip()
+    scrapingdog_key = os.environ.get("SCRAPINGDOG_API_KEY", "").strip()
+    serpapi_key = os.environ.get("SERPAPI_KEY", "").strip()
+    force_api = os.environ.get("FORCE_API_FALLBACK", "false").strip().lower() == "true"
+
+    if not author_id:
+        gh_warning("GOOGLE_SCHOLAR_ID secret is not set; skipping Google Scholar update.")
+        return False
+
+    state = load_crawler_state()
+    now_str = str(datetime.now())
+    state["last_attempt_at"] = now_str
+
+    # Step 1: Always try normal (free) scholarly channels first
+    normal_error = ""
     try:
         print("Fetching Google Scholar data via scholarly (direct, 45s timeout)...", flush=True)
         author = fetch_scholar_via_scholarly(author_id, use_proxy=False, timeout=45)
         save_scholar_results(author)
+        state["consecutive_normal_failures"] = 0
+        state["last_success_source"] = "scholarly_direct"
+        state["last_success_at"] = now_str
+        save_crawler_state(state)
         gh_notice(
             f"Google Scholar updated via scholarly (direct): citedby={author['citedby']}, "
             f"hindex={author['hindex']}, publications={len(author['publications'])}"
         )
         return True
     except Exception as exc:
+        normal_error = str(exc)
         print(f"Warning: scholarly direct failed ({exc}); retrying with FreeProxies...", flush=True)
 
-    # Priority 4: scholarly with FreeProxies & hard timeout
     try:
         print("Fetching Google Scholar data via scholarly (FreeProxies, 60s timeout)...", flush=True)
         author = fetch_scholar_via_scholarly(author_id, use_proxy=True, timeout=60)
         save_scholar_results(author)
+        state["consecutive_normal_failures"] = 0
+        state["last_success_source"] = "scholarly_proxy"
+        state["last_success_at"] = now_str
+        save_crawler_state(state)
         gh_notice(
             f"Google Scholar updated via scholarly (proxy): citedby={author['citedby']}, "
             f"hindex={author['hindex']}, publications={len(author['publications'])}"
         )
         return True
     except Exception as exc:
-        existing = os.path.join(RESULTS_DIR, "gs_data.json")
-        if os.path.exists(existing):
-            gh_warning(
-                f"Google Scholar update failed ({exc}). "
-                "Preserved cached gs_data.json so citation counts were NOT updated."
-            )
-        else:
-            gh_warning(
-                f"Google Scholar update failed ({exc}) and no cached gs_data.json exists."
-            )
+        normal_error = str(exc)
+        print(f"Warning: scholarly proxy failed ({exc}).", flush=True)
+
+    # Normal scholarly failed today -> increment consecutive failure counter
+    failures = state.get("consecutive_normal_failures", 0) + 1
+    state["consecutive_normal_failures"] = failures
+
+    # Step 2: Only call paid/quota API after 2 consecutive days of normal failure (or manual force_api)
+    if failures < API_FALLBACK_THRESHOLD and not force_api:
+        save_crawler_state(state)
+        gh_warning(
+            f"Normal scholarly fetch failed ({failures}/{API_FALLBACK_THRESHOLD} consecutive days: "
+            f"{normal_error}). Skipping API today to save credits and preserving cached gs_data.json."
+        )
         return False
+
+    trigger_reason = (
+        "manual force_api=true"
+        if force_api and failures < API_FALLBACK_THRESHOLD
+        else f"{failures} consecutive days of normal fetch failure"
+    )
+    print(f"Triggering API fallback ({trigger_reason})...", flush=True)
+    author, api_source = _try_api_fallback(author_id, scrapingdog_key, serpapi_key)
+    if author is not None:
+        state["consecutive_normal_failures"] = 0
+        state["last_success_source"] = api_source
+        state["last_success_at"] = now_str
+        save_crawler_state(state)
+        gh_notice(
+            f"Google Scholar updated via {api_source} API ({trigger_reason}): "
+            f"citedby={author['citedby']}, hindex={author['hindex']}, "
+            f"publications={len(author['publications'])}"
+        )
+        return True
+
+    save_crawler_state(state)
+    existing = os.path.join(RESULTS_DIR, "gs_data.json")
+    if os.path.exists(existing):
+        gh_warning(
+            "Both normal scholarly and API fallback failed. "
+            "Preserved cached gs_data.json so citation counts were NOT updated."
+        )
+    else:
+        gh_warning("Both normal scholarly and API fallback failed and no cached gs_data.json exists.")
+    return False
 
 
 def _resolve_issn_title(issn):
