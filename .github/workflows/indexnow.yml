@@ -1,0 +1,100 @@
+name: IndexNow Submit
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  submit-indexnow:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Submit site URLs to IndexNow (Bing / Yandex)
+        run: |
+          python3 - << 'EOF'
+          import json
+          import sys
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          HOST = "www.yitinglin.top"
+          KEY = "a7f3c91d4b82e60591c4d2e8f6a3b510"
+          KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
+          SITEMAP_URL = f"https://{HOST}/sitemap.xml"
+
+          CORE_URLS = [
+              f"https://{HOST}/",
+              f"https://{HOST}/zh/",
+              f"https://{HOST}/publications/",
+              f"https://{HOST}/zh/publications/",
+              f"https://{HOST}/Reviewer/",
+              f"https://{HOST}/zh/reviewer/",
+              f"https://{HOST}/Awards/",
+              f"https://{HOST}/zh/awards/",
+              f"https://{HOST}/experience/",
+              f"https://{HOST}/zh/experience/",
+              f"https://{HOST}/talks/",
+              f"https://{HOST}/zh/talks/",
+              f"https://{HOST}/others/",
+              f"https://{HOST}/zh/others/",
+          ]
+
+          urls = []
+          try:
+              req = urllib.request.Request(
+                  SITEMAP_URL,
+                  headers={"User-Agent": "IndexNow-GitHub-Action/1.0"},
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  xml_bytes = resp.read()
+              root = ET.fromstring(xml_bytes)
+              for elem in root.iter():
+                  if elem.tag.endswith("loc") and elem.text:
+                      u = elem.text.strip()
+                      if u.startswith(f"https://{HOST}/") and not u.endswith(f"/{KEY}.txt"):
+                          urls.append(u)
+          except Exception as exc:
+              print(f"::warning::Failed to read sitemap.xml ({exc}); falling back to core URLs.")
+
+          # Ensure core bilingual pages are always included and deduplicated
+          seen = set()
+          final_urls = []
+          for u in CORE_URLS + urls:
+              if u not in seen:
+                  seen.add(u)
+                  final_urls.append(u)
+
+          payload = json.dumps(
+              {
+                  "host": HOST,
+                  "key": KEY,
+                  "keyLocation": KEY_LOCATION,
+                  "urlList": final_urls[:10000],
+              }
+          ).encode("utf-8")
+
+          post_req = urllib.request.Request(
+              "https://api.indexnow.org/IndexNow",
+              data=payload,
+              headers={
+                  "Content-Type": "application/json; charset=utf-8",
+                  "User-Agent": "IndexNow-GitHub-Action/1.0",
+              },
+              method="POST",
+          )
+
+          try:
+              with urllib.request.urlopen(post_req, timeout=25) as resp:
+                  status = resp.status
+                  body = resp.read().decode("utf-8", errors="ignore")
+              print(f"::notice::IndexNow accepted {len(final_urls)} URLs (HTTP {status}). {body}")
+          except urllib.error.HTTPError as exc:
+              err_body = exc.read().decode("utf-8", errors="ignore")
+              print(f"::error::IndexNow submission failed (HTTP {exc.code}): {err_body}")
+              sys.exit(1)
+          EOF
