@@ -24,6 +24,8 @@ Workflow:
 from __future__ import annotations
 
 import argparse
+import difflib
+import html
 import json
 import os
 import re
@@ -66,6 +68,28 @@ PREPRINT_VENUES = (
     "medrxiv",
 )
 
+# Non-research-article titles (corrections, errata, retractions, editorials) to skip
+NON_PAPER_TITLE_RE = re.compile(
+    r"^(?:"
+    r"author\s+correction|publisher\s+correction|correction(?:\s+to)?|"
+    r"erratum(?:\s+to)?|corrigendum(?:\s+to)?|retraction(?:\s+note)?|"
+    r"editorial|addendum(?:\s+to)?|expression\s+of\s+concern|"
+    r"comment\s+on|reply\s+to"
+    r")\s*[:\-–—]",
+    flags=re.I,
+)
+NON_PAPER_CROSSREF_TYPES = {
+    "erratum",
+    "correction",
+    "retraction",
+    "editorial",
+    "peer-review",
+    "dataset",
+    "component",
+    "posted-content",
+    "grant",
+}
+
 
 def normalize_doi(doi: str | None) -> str:
     if not doi:
@@ -76,17 +100,73 @@ def normalize_doi(doi: str | None) -> str:
     return s.lower()
 
 
+def clean_html_title(title: str | None) -> str:
+    if not title:
+        return ""
+    s = html.unescape(str(title))
+    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
 def normalize_title(title: str | None) -> str:
     if not title:
         return ""
-    s = unicodedata.normalize("NFKC", str(title))
+    s = unicodedata.normalize("NFKD", clean_html_title(title))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
     s = re.sub(r"\[ESI Hot Paper\]|\[ESI Highly Cited Paper\]", "", s, flags=re.I)
     s = s.lower()
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
+def compact_title(title: str | None) -> str:
+    """Space- and punctuation-free lowercase title (catches '3D' vs '3-D', 'DetectionEmbedded' vs 'detection-embedded')."""
+    return re.sub(r"[^a-z0-9]+", "", normalize_title(title))
+
+
+def is_duplicate_title(cand_title: str, existing_titles: set[str], existing_compacts: set[str]) -> bool:
+    """
+    Match candidate title against existing site titles, resilient to Google Scholar noise:
+      - exact normalized match
+      - space/hyphen-stripped compact match ('3D S-box' == '3-D S-box')
+      - prefix/containment match (truncated GS title or trailing ': Author et al.')
+      - high SequenceMatcher ratio (>= 0.88) for minor OCR/punctuation drift
+    """
+    norm = normalize_title(cand_title)
+    if not norm:
+        return False
+    if norm in existing_titles:
+        return True
+
+    comp = compact_title(cand_title)
+    if not comp:
+        return False
+    if comp in existing_compacts:
+        return True
+
+    for ex_comp in existing_compacts:
+        shorter, longer = (comp, ex_comp) if len(comp) <= len(ex_comp) else (ex_comp, comp)
+        # Prefix / containment check when the shorter string is substantial (>= 30 alnum chars)
+        if len(shorter) >= 30 and (longer.startswith(shorter) or shorter in longer):
+            return True
+        # Fuzzy similarity safety net for titles of comparable length
+        if len(shorter) >= 25 and (len(shorter) / len(longer)) >= 0.78:
+            if difflib.SequenceMatcher(None, comp, ex_comp).ratio() >= 0.88:
+                return True
+
+    return False
+
+
+def is_non_paper(title: str, crossref_type: str = "") -> bool:
+    if crossref_type and crossref_type.lower() in NON_PAPER_CROSSREF_TYPES:
+        return True
+    if NON_PAPER_TITLE_RE.match(clean_html_title(title)):
+        return True
+    return False
+
+
 def slugify_title(title: str) -> str:
-    s = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii")
+    s = unicodedata.normalize("NFKD", clean_html_title(title)).encode("ascii", "ignore").decode("ascii")
     s = s.lower()
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     if len(s) > 120:
@@ -141,15 +221,19 @@ def parse_front_matter(md_path: Path) -> dict[str, Any]:
         return {}
 
 
-def load_existing_publications(pub_dir: Path) -> tuple[set[str], set[str], dict[str, dict[str, Any]]]:
+def load_existing_publications(pub_dir: Path) -> tuple[set[str], set[str], set[str], set[str], dict[str, dict[str, Any]]]:
     """
     Scan `_publications/*.md` and return:
       - existing_dois (normalized lowercase)
       - existing_titles (normalized alphanumeric)
+      - existing_compacts (space-free alphanumeric for fuzzy/hyphen-tolerant dedup)
+      - existing_scholar_ids (Google Scholar pub IDs already on site)
       - site_venue_cache: map[norm_venue] -> {journal_index, jcr, impact_factor, ei, category}
     """
     existing_dois: set[str] = set()
     existing_titles: set[str] = set()
+    existing_compacts: set[str] = set()
+    existing_scholar_ids: set[str] = set()
     site_venue_cache: dict[str, dict[str, Any]] = {}
 
     for md_file in sorted(pub_dir.glob("*.md")):
@@ -162,6 +246,12 @@ def load_existing_publications(pub_dir: Path) -> tuple[set[str], set[str], dict[
         title = normalize_title(fm.get("title"))
         if title:
             existing_titles.add(title)
+            comp = compact_title(fm.get("title"))
+            if comp:
+                existing_compacts.add(comp)
+        spid = str(fm.get("scholar_pub_id") or "").strip()
+        if spid:
+            existing_scholar_ids.add(spid)
 
         venue = fm.get("venue")
         if venue:
@@ -177,7 +267,7 @@ def load_existing_publications(pub_dir: Path) -> tuple[set[str], set[str], dict[
                         entry[key] = fm[key]
                 site_venue_cache[norm_v] = entry
 
-    return existing_dois, existing_titles, site_venue_cache
+    return existing_dois, existing_titles, existing_compacts, existing_scholar_ids, site_venue_cache
 
 
 def extract_date_from_parts(parts: list[int] | None) -> str | None:
@@ -299,10 +389,10 @@ def search_crossref_by_title(title: str) -> dict[str, Any] | None:
 def parse_crossref_item(item: dict[str, Any]) -> dict[str, Any]:
     """Extract normalized fields + exact published-online date from a Crossref work item."""
     titles = item.get("title") or []
-    title = re.sub(r"\s+", " ", titles[0]).strip() if titles else ""
+    title = clean_html_title(titles[0]) if titles else ""
     doi = normalize_doi(item.get("DOI"))
     container = item.get("container-title") or []
-    venue = re.sub(r"\s+", " ", container[0]).strip() if container else ""
+    venue = clean_html_title(container[0]) if container else ""
     issns = item.get("ISSN") or []
     cr_type = (item.get("type") or "").lower()
 
@@ -349,6 +439,7 @@ def parse_crossref_item(item: dict[str, Any]) -> dict[str, Any]:
         "issue": issue,
         "page": page,
         "category": category,
+        "crossref_type": cr_type,
     }
 
 
@@ -476,7 +567,7 @@ def sync_publications(
     pub_dir = repo_root / "_publications"
     homepage_path = repo_root / "_data" / "homepage.yml"
 
-    existing_dois, existing_titles, site_venue_cache = load_existing_publications(pub_dir)
+    existing_dois, existing_titles, existing_compacts, existing_scholar_ids, site_venue_cache = load_existing_publications(pub_dir)
     print(f"[info] Loaded {len(existing_dois)} existing DOIs and {len(existing_titles)} titles from _publications/")
 
     # Collect candidates
@@ -490,36 +581,42 @@ def sync_publications(
         print(f"[info] Fetched {len(orcid_works)} ORCID works and {len(gs_works)} Google Scholar works")
         # Merge ORCID first (has DOIs), then GS works not already seen
         seen_keys: set[str] = set()
-        gs_by_title = {normalize_title(w["title"]): w for w in gs_works if w.get("title")}
+        seen_compacts: set[str] = set()
+        gs_by_compact = {compact_title(w["title"]): w for w in gs_works if w.get("title")}
         for w in orcid_works:
-            nt = normalize_title(w["title"])
-            if nt in gs_by_title and gs_by_title[nt].get("scholar_pub_id"):
-                w["scholar_pub_id"] = gs_by_title[nt]["scholar_pub_id"]
-            key = w["doi"] or nt
+            ct = compact_title(w["title"])
+            if ct in gs_by_compact and gs_by_compact[ct].get("scholar_pub_id"):
+                w["scholar_pub_id"] = gs_by_compact[ct]["scholar_pub_id"]
+            key = w["doi"] or ct
             if key and key not in seen_keys:
                 seen_keys.add(key)
+                if ct:
+                    seen_compacts.add(ct)
                 candidates.append(w)
         for w in gs_works:
-            nt = normalize_title(w["title"])
-            if nt and nt not in seen_keys:
-                seen_keys.add(nt)
+            ct = compact_title(w["title"])
+            if ct and ct not in seen_compacts:
+                seen_compacts.add(ct)
                 candidates.append(w)
 
     added_records: list[dict[str, Any]] = []
-    new_featured_dois: list[str] = []
 
     with VenueMetricsDB(str(db_path)) as vdb:
         for cand in candidates:
             cand_doi = normalize_doi(cand.get("doi"))
-            cand_title = (cand.get("title") or "").strip()
-            norm_t = normalize_title(cand_title)
+            cand_title = clean_html_title(cand.get("title"))
+            cand_spid = str(cand.get("scholar_pub_id") or "").strip()
 
-            # Fast deduplication before hitting Crossref
+            # Fast deduplication & non-paper filtering before hitting Crossref
             if cand_doi and cand_doi in existing_dois:
                 continue
-            if norm_t and norm_t in existing_titles:
+            if cand_spid and cand_spid in existing_scholar_ids:
+                continue
+            if is_duplicate_title(cand_title, existing_titles, existing_compacts):
                 continue
             if is_preprint(cand_doi, cand.get("venue") or ""):
+                continue
+            if is_non_paper(cand_title, cand.get("work_type") or ""):
                 continue
 
             # Enrich via Crossref (or use pre-enriched mock payload)
@@ -537,6 +634,7 @@ def sync_publications(
                     "issue": cand.get("issue") or "",
                     "page": cand.get("page") or "",
                     "category": cand.get("category") or ("conferences" if "conference" in (cand.get("work_type") or "") else "manuscripts"),
+                    "crossref_type": cand.get("crossref_type") or "",
                 }
             else:
                 cr_item = fetch_crossref_by_doi(cand_doi) if cand_doi else search_crossref_by_title(cand_title)
@@ -558,15 +656,18 @@ def sync_publications(
                         "issue": "",
                         "page": "",
                         "category": "conferences" if "conference" in (cand.get("work_type") or "") else "manuscripts",
+                        "crossref_type": "",
                     }
 
-            # Post-enrichment deduplication & preprint check
+            # Post-enrichment deduplication, preprint & non-paper (Author Correction/Erratum) check
             final_doi = normalize_doi(enriched["doi"])
-            final_title = enriched["title"]
+            final_title = clean_html_title(enriched["title"])
             final_norm_t = normalize_title(final_title)
-            if (final_doi and final_doi in existing_dois) or (final_norm_t in existing_titles):
+            if (final_doi and final_doi in existing_dois) or is_duplicate_title(final_title, existing_titles, existing_compacts):
                 continue
             if is_preprint(final_doi, enriched["venue"]):
+                continue
+            if is_non_paper(final_title, enriched.get("crossref_type") or ""):
                 continue
 
             # Lookup compiled venue metrics database (CAS 2025 + Xinrui 2026 + CCF 7th Edition)
@@ -650,6 +751,9 @@ def sync_publications(
             if final_doi:
                 existing_dois.add(final_doi)
             existing_titles.add(final_norm_t)
+            final_comp = compact_title(final_title)
+            if final_comp:
+                existing_compacts.add(final_comp)
 
     # Sort newly added records by online date descending so newest appears first in Representative Publications
     added_records.sort(key=lambda r: r["date"], reverse=True)
