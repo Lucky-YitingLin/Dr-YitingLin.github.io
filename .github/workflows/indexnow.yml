@@ -1,4 +1,4 @@
-name: IndexNow Submit
+name: Search Engine Push (IndexNow & Others)
 
 on:
   workflow_run:
@@ -8,47 +8,55 @@ on:
   workflow_dispatch:
 
 jobs:
-  submit-indexnow:
+  submit-search-engines:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Submit site URLs to IndexNow (Bing / Yandex)
+      - name: Push site URLs to search engines
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+          SHENMA_PUSH_URL: ${{ secrets.SHENMA_PUSH_URL }}
         run: |
           python3 - << 'EOF'
           import json
+          import os
           import sys
           import urllib.error
+          import urllib.parse
           import urllib.request
           import xml.etree.ElementTree as ET
 
           HOST = "www.yitinglin.top"
-          KEY = "a7f3c91d4b82e60591c4d2e8f6a3b510"
-          KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
-          SITEMAP_URL = f"https://{HOST}/sitemap.xml"
+          SITE_URL = f"https://{HOST}"
+          INDEXNOW_KEY = "a7f3c91d4b82e60591c4d2e8f6a3b510"
+          INDEXNOW_KEY_LOCATION = f"{SITE_URL}/{INDEXNOW_KEY}.txt"
+          SITEMAP_URL = f"{SITE_URL}/sitemap.xml"
 
           CORE_URLS = [
-              f"https://{HOST}/",
-              f"https://{HOST}/zh/",
-              f"https://{HOST}/publications/",
-              f"https://{HOST}/zh/publications/",
-              f"https://{HOST}/Reviewer/",
-              f"https://{HOST}/zh/reviewer/",
-              f"https://{HOST}/Awards/",
-              f"https://{HOST}/zh/awards/",
-              f"https://{HOST}/experience/",
-              f"https://{HOST}/zh/experience/",
-              f"https://{HOST}/talks/",
-              f"https://{HOST}/zh/talks/",
-              f"https://{HOST}/others/",
-              f"https://{HOST}/zh/others/",
+              f"{SITE_URL}/",
+              f"{SITE_URL}/zh/",
+              f"{SITE_URL}/publications/",
+              f"{SITE_URL}/zh/publications/",
+              f"{SITE_URL}/Reviewer/",
+              f"{SITE_URL}/zh/reviewer/",
+              f"{SITE_URL}/Awards/",
+              f"{SITE_URL}/zh/awards/",
+              f"{SITE_URL}/experience/",
+              f"{SITE_URL}/zh/experience/",
+              f"{SITE_URL}/talks/",
+              f"{SITE_URL}/zh/talks/",
+              f"{SITE_URL}/others/",
+              f"{SITE_URL}/zh/others/",
           ]
 
-          urls = []
+          # 1. Collect all URLs from sitemap.xml + core bilingual pages
+          sitemap_urls = []
           try:
               req = urllib.request.Request(
                   SITEMAP_URL,
-                  headers={"User-Agent": "IndexNow-GitHub-Action/1.0"},
+                  headers={"User-Agent": "SearchEnginePush-GitHub-Action/1.0"},
               )
               with urllib.request.urlopen(req, timeout=20) as resp:
                   xml_bytes = resp.read()
@@ -56,45 +64,141 @@ jobs:
               for elem in root.iter():
                   if elem.tag.endswith("loc") and elem.text:
                       u = elem.text.strip()
-                      if u.startswith(f"https://{HOST}/") and not u.endswith(f"/{KEY}.txt"):
-                          urls.append(u)
+                      if u.startswith(f"{SITE_URL}/") and not u.endswith(f"/{INDEXNOW_KEY}.txt"):
+                          sitemap_urls.append(u)
           except Exception as exc:
-              print(f"::warning::Failed to read sitemap.xml ({exc}); falling back to core URLs.")
+              print(f"::warning::Failed to read sitemap.xml ({exc}); using core URLs only.")
 
-          # Ensure core bilingual pages are always included and deduplicated
           seen = set()
           final_urls = []
-          for u in CORE_URLS + urls:
+          for u in CORE_URLS + sitemap_urls:
               if u not in seen:
                   seen.add(u)
                   final_urls.append(u)
 
-          payload = json.dumps(
+          print(f"Prepared {len(final_urls)} URLs for submission.", flush=True)
+
+          any_success = False
+
+          # 2. IndexNow (fans out to Bing, Yandex, Naver, Seznam.cz, Yep, Amazon)
+          indexnow_payload = json.dumps(
               {
                   "host": HOST,
-                  "key": KEY,
-                  "keyLocation": KEY_LOCATION,
+                  "key": INDEXNOW_KEY,
+                  "keyLocation": INDEXNOW_KEY_LOCATION,
                   "urlList": final_urls[:10000],
               }
           ).encode("utf-8")
 
-          post_req = urllib.request.Request(
-              "https://api.indexnow.org/IndexNow",
-              data=payload,
-              headers={
-                  "Content-Type": "application/json; charset=utf-8",
-                  "User-Agent": "IndexNow-GitHub-Action/1.0",
-              },
-              method="POST",
-          )
+          indexnow_endpoints = [
+              ("IndexNow Hub (Bing/Yandex/Naver/Seznam/Yep)", "https://api.indexnow.org/IndexNow"),
+              ("Bing IndexNow Direct", "https://www.bing.com/indexnow"),
+              ("Yandex IndexNow Direct", "https://yandex.com/indexnow"),
+          ]
 
-          try:
-              with urllib.request.urlopen(post_req, timeout=25) as resp:
-                  status = resp.status
-                  body = resp.read().decode("utf-8", errors="ignore")
-              print(f"::notice::IndexNow accepted {len(final_urls)} URLs (HTTP {status}). {body}")
-          except urllib.error.HTTPError as exc:
-              err_body = exc.read().decode("utf-8", errors="ignore")
-              print(f"::error::IndexNow submission failed (HTTP {exc.code}): {err_body}")
+          indexnow_ok = False
+          for label, endpoint in indexnow_endpoints:
+              try:
+                  req = urllib.request.Request(
+                      endpoint,
+                      data=indexnow_payload,
+                      headers={
+                          "Content-Type": "application/json; charset=utf-8",
+                          "User-Agent": "SearchEnginePush-GitHub-Action/1.0",
+                      },
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=25) as resp:
+                      status = resp.status
+                  print(f"::notice::{label} accepted {len(final_urls)} URLs (HTTP {status}).")
+                  indexnow_ok = True
+                  any_success = True
+                  # Central hub automatically shares with all participating engines
+                  if endpoint == "https://api.indexnow.org/IndexNow":
+                      break
+              except urllib.error.HTTPError as exc:
+                  err_body = exc.read().decode("utf-8", errors="ignore")
+                  print(f"::warning::{label} failed (HTTP {exc.code}): {err_body[:200]}")
+              except Exception as exc:
+                  print(f"::warning::{label} failed: {exc}")
+
+          # 3. Optional: Bing Webmaster Tools URL Submission API (direct account-level push)
+          bing_key = os.environ.get("BING_WEBMASTER_API_KEY", "").strip()
+          if bing_key:
+              try:
+                  bing_url = (
+                      "https://ssl.bing.com/webmaster/api.svc/json/SubmitUrlbatch?"
+                      + urllib.parse.urlencode({"apikey": bing_key})
+                  )
+                  bing_payload = json.dumps(
+                      {"siteUrl": f"{SITE_URL}/", "urlList": final_urls[:500]}
+                  ).encode("utf-8")
+                  req = urllib.request.Request(
+                      bing_url,
+                      data=bing_payload,
+                      headers={"Content-Type": "application/json; charset=utf-8"},
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=25) as resp:
+                      body = resp.read().decode("utf-8", errors="ignore")
+                  print(
+                      f"::notice::Bing Webmaster API submitted {min(len(final_urls), 500)} URLs "
+                      f"(HTTP {resp.status}): {body[:150]}"
+                  )
+                  any_success = True
+              except Exception as exc:
+                  print(f"::warning::Bing Webmaster API push failed: {exc}")
+          else:
+              print("Info: BING_WEBMASTER_API_KEY not set; using IndexNow for Bing.")
+
+          # 4. Optional: Baidu Ordinary Push API (百度搜索资源平台普通收录)
+          baidu_token = os.environ.get("BAIDU_PUSH_TOKEN", "").strip()
+          if baidu_token:
+              try:
+                  baidu_endpoint = (
+                      "http://data.zz.baidu.com/urls?"
+                      + urllib.parse.urlencode({"site": SITE_URL, "token": baidu_token})
+                  )
+                  baidu_body = "\n".join(final_urls).encode("utf-8")
+                  req = urllib.request.Request(
+                      baidu_endpoint,
+                      data=baidu_body,
+                      headers={"Content-Type": "text/plain"},
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=25) as resp:
+                      res_text = resp.read().decode("utf-8", errors="ignore")
+                  print(f"::notice::Baidu push succeeded (HTTP {resp.status}): {res_text[:200]}")
+                  any_success = True
+              except urllib.error.HTTPError as exc:
+                  err_body = exc.read().decode("utf-8", errors="ignore")
+                  print(f"::warning::Baidu push failed (HTTP {exc.code}): {err_body[:200]}")
+              except Exception as exc:
+                  print(f"::warning::Baidu push failed: {exc}")
+          else:
+              print("Info: BAIDU_PUSH_TOKEN not set; skipping Baidu API push.")
+
+          # 5. Optional: Shenma / Quark Push API (神马/夸克搜索)
+          shenma_url = os.environ.get("SHENMA_PUSH_URL", "").strip()
+          if shenma_url:
+              try:
+                  shenma_body = "\n".join(final_urls).encode("utf-8")
+                  req = urllib.request.Request(
+                      shenma_url,
+                      data=shenma_body,
+                      headers={"Content-Type": "text/plain"},
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=25) as resp:
+                      res_text = resp.read().decode("utf-8", errors="ignore")
+                  print(f"::notice::Shenma/Quark push succeeded (HTTP {resp.status}): {res_text[:200]}")
+                  any_success = True
+              except Exception as exc:
+                  print(f"::warning::Shenma/Quark push failed: {exc}")
+          else:
+              print("Info: SHENMA_PUSH_URL not set; skipping Shenma/Quark API push.")
+
+          if not indexnow_ok and not any_success:
+              print("::error::All search engine push channels failed.")
               sys.exit(1)
           EOF
