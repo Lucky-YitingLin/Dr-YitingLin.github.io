@@ -1,0 +1,77 @@
+name: Sync New Publications (ORCID & Google Scholar)
+
+on:
+  schedule:
+    # Weekly on Monday at 02:00 Beijing Time (Sunday 18:00 UTC)
+    - cron: '0 18 * * 0'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run only (do not open a Pull Request)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-publications:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest gs_data.json from google-scholar-stats branch
+        continue-on-error: true
+        run: |
+          git fetch origin google-scholar-stats:google-scholar-stats
+          git show google-scholar-stats:gs_data.json > /tmp/gs_data.json
+          ls -lh /tmp/gs_data.json
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install minimal dependencies
+        run: pip install pyyaml
+
+      - name: Run publication sync script
+        id: sync
+        env:
+          ORCID_ID: '0000-0003-4159-3132'
+        run: |
+          ARGS="--repo-root . --db-path data/venue_metrics.db --summary-out /tmp/sync_summary.md"
+          if [ -s /tmp/gs_data.json ]; then
+            ARGS="$ARGS --gs-json /tmp/gs_data.json"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 publication_sync/sync_publications.py $ARGS
+
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f /tmp/sync_summary.md ]; then
+            cat /tmp/sync_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Create Pull Request for new publications
+        if: github.event.inputs.dry_run != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: auto/sync-publications
+          delete-branch: true
+          commit-message: 'chore(publications): auto-sync new publications from ORCID & Google Scholar'
+          title: '📚 Auto-Sync New Publications'
+          body-path: /tmp/sync_summary.md
+          labels: |
+            publications
+            automated

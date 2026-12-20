@@ -170,6 +170,8 @@ include:
   - files
 exclude:
   - google_scholar_crawler
+  - publication_sync
+  - data/venue_metrics.db
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
