@@ -9,6 +9,8 @@ representative_publications:
     hide_heading: true
     full_citation: true
     papers:
+      - doi: 10.1109/tce.2026.3765542
+        new: true
       - doi: 10.1109/tcsvt.2026.3761976
         new: true
       - doi: 10.1016/j.ipm.2026.105277
