@@ -64,7 +64,7 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
-          python3 publication_sync/sync_publications.py $ARGS
+          python3 -B publication_sync/sync_publications.py $ARGS
 
           if [ -n "$(git status --porcelain _publications _data/homepage.yml)" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
@@ -72,7 +72,7 @@ jobs:
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
 
-          SYNC_MODE=$(python3 -c "import json; print(json.load(open('/tmp/sync_result.json')).get('sync_mode', 'none'))")
+          SYNC_MODE=$(python3 -B -c "import json; print(json.load(open('/tmp/sync_result.json')).get('sync_mode', 'none'))")
           if [ "${{ github.event.inputs.force_pr }}" = "true" ] && [ "$SYNC_MODE" = "direct_push" ]; then
             SYNC_MODE="pull_request"
           fi
@@ -100,7 +100,7 @@ jobs:
           fi
           git commit -m "chore(publications): auto-sync verified publications from ORCID & Google Scholar"
           git fetch origin main
-          git rebase origin/main
+          git rebase --autostash origin/main
           if git push origin HEAD:main; then
             echo "Direct push to main succeeded."
             echo "fallback_pr=false" >> "$GITHUB_OUTPUT"
