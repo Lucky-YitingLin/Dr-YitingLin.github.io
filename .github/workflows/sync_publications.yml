@@ -32,17 +32,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Fetch latest gs_data.json from google-scholar-stats branch
         continue-on-error: true
         run: |
-          git fetch origin google-scholar-stats:google-scholar-stats
-          git show google-scholar-stats:gs_data.json > /tmp/gs_data.json
+          git fetch origin google-scholar-stats
+          git show FETCH_HEAD:gs_data.json > /tmp/gs_data.json
           ls -lh /tmp/gs_data.json
 
       - name: Set up Python 3
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -84,24 +87,38 @@ jobs:
           fi
 
       - name: Direct push high-confidence updates to main
+        id: direct_push
         if: github.event.inputs.dry_run != 'true' && steps.sync.outputs.has_changes == 'true' && steps.sync.outputs.sync_mode == 'direct_push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add _publications _data/homepage.yml
+          if git diff --cached --quiet; then
+            echo "Nothing staged to commit."
+            echo "fallback_pr=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git commit -m "chore(publications): auto-sync verified publications from ORCID & Google Scholar"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git fetch origin main
+          git rebase origin/main
+          if git push origin HEAD:main; then
+            echo "Direct push to main succeeded."
+            echo "fallback_pr=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Direct push to main failed (e.g., branch protection); falling back to Pull Request."
+            git reset --mixed origin/main
+            echo "fallback_pr=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Create or update Pull Request when manual review is needed
-        if: github.event.inputs.dry_run != 'true' && steps.sync.outputs.has_changes == 'true' && steps.sync.outputs.sync_mode == 'pull_request'
-        uses: peter-evans/create-pull-request@v7
+      - name: Create or update Pull Request when manual review or fallback is needed
+        if: github.event.inputs.dry_run != 'true' && steps.sync.outputs.has_changes == 'true' && (steps.sync.outputs.sync_mode == 'pull_request' || steps.direct_push.outputs.fallback_pr == 'true')
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: auto/sync-publications
           delete-branch: true
           commit-message: 'chore(publications): auto-sync publications (needs review)'
-          title: '📚 Auto-Sync New Publications (Needs Review)'
+          title: '📚 Auto-Sync New Publications'
           body-path: /tmp/sync_summary.md
           labels: |
             publications
