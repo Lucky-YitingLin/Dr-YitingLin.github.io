@@ -7,7 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run only (do not open/update a Pull Request)'
+        description: 'Dry run only (do not push or open a Pull Request)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      force_pr:
+        description: 'Always open a Pull Request instead of direct push'
         required: false
         default: 'false'
         type: choice
@@ -46,7 +54,7 @@ jobs:
         env:
           ORCID_ID: '0000-0003-4159-3132'
         run: |
-          ARGS="--repo-root . --db-path data/venue_metrics.db --summary-out /tmp/sync_summary.md"
+          ARGS="--repo-root . --db-path data/venue_metrics.db --summary-out /tmp/sync_summary.md --result-json /tmp/sync_result.json"
           if [ -s /tmp/gs_data.json ]; then
             ARGS="$ARGS --gs-json /tmp/gs_data.json"
           fi
@@ -61,6 +69,13 @@ jobs:
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
 
+          SYNC_MODE=$(python3 -c "import json; print(json.load(open('/tmp/sync_result.json')).get('sync_mode', 'none'))")
+          if [ "${{ github.event.inputs.force_pr }}" = "true" ] && [ "$SYNC_MODE" = "direct_push" ]; then
+            SYNC_MODE="pull_request"
+          fi
+          echo "sync_mode=$SYNC_MODE" >> "$GITHUB_OUTPUT"
+          echo "Resolved sync_mode=$SYNC_MODE"
+
       - name: Publish job summary
         if: always()
         run: |
@@ -68,15 +83,25 @@ jobs:
             cat /tmp/sync_summary.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Create or update Pull Request for new publications
-        if: github.event.inputs.dry_run != 'true' && steps.sync.outputs.has_changes == 'true'
+      - name: Direct push high-confidence updates to main
+        if: github.event.inputs.dry_run != 'true' && steps.sync.outputs.has_changes == 'true' && steps.sync.outputs.sync_mode == 'direct_push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _publications _data/homepage.yml
+          git commit -m "chore(publications): auto-sync verified publications from ORCID & Google Scholar"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Create or update Pull Request when manual review is needed
+        if: github.event.inputs.dry_run != 'true' && steps.sync.outputs.has_changes == 'true' && steps.sync.outputs.sync_mode == 'pull_request'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: auto/sync-publications
           delete-branch: true
-          commit-message: 'chore(publications): auto-sync new publications from ORCID & Google Scholar'
-          title: '📚 Auto-Sync New Publications'
+          commit-message: 'chore(publications): auto-sync publications (needs review)'
+          title: '📚 Auto-Sync New Publications (Needs Review)'
           body-path: /tmp/sync_summary.md
           labels: |
             publications

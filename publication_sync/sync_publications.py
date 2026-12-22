@@ -157,6 +157,56 @@ def is_duplicate_title(cand_title: str, existing_titles: set[str], existing_comp
     return False
 
 
+def max_title_similarity(cand_title: str, existing_compacts: set[str]) -> float:
+    """Return highest SequenceMatcher ratio between cand_title and existing titles."""
+    comp = compact_title(cand_title)
+    if not comp or not existing_compacts:
+        return 0.0
+    best = 0.0
+    for ex in existing_compacts:
+        r = difflib.SequenceMatcher(None, comp, ex).ratio()
+        if r > best:
+            best = r
+    return best
+
+
+def assess_confidence(
+    *,
+    final_doi: str,
+    crossref_verified: bool,
+    exact_online_date: bool,
+    authors: list[str],
+    venue: str,
+    category: str,
+    db_metrics: dict[str, Any],
+    jcr: str | None,
+    impact_factor: str | None,
+    max_sim: float,
+) -> tuple[bool, list[str]]:
+    """
+    Evaluate whether a newly discovered publication has high enough confidence
+    for automatic direct push to `main`, or should be routed to a Pull Request.
+    """
+    reasons: list[str] = []
+    if not final_doi or not crossref_verified:
+        reasons.append("缺少 DOI 或未经 Crossref 权威校验")
+    if not exact_online_date:
+        reasons.append("缺少精确 online 日期（仅年份回退）")
+    if not authors:
+        reasons.append("缺少作者列表")
+    elif not any(is_yiting_lin(a) for a in authors):
+        reasons.append("作者列表中未确认包含 Yiting Lin（防重名误抓）")
+    if not venue:
+        reasons.append("缺少期刊/会议名称")
+    if not db_metrics.get("matched"):
+        reasons.append("期刊/会议未在指标数据库中命中")
+    if category == "manuscripts" and (not jcr or not impact_factor):
+        reasons.append("新期刊缺少 JCR 分区或影响因子，需人工核补")
+    if max_sim >= 0.75:
+        reasons.append(f"标题与已有论文较相似（相似度 {max_sim:.2f}），请确认非重复")
+    return (len(reasons) == 0, reasons)
+
+
 def is_non_paper(title: str, crossref_type: str = "") -> bool:
     if crossref_type and crossref_type.lower() in NON_PAPER_CROSSREF_TYPES:
         return True
@@ -398,11 +448,13 @@ def parse_crossref_item(item: dict[str, Any]) -> dict[str, Any]:
 
     # Exact online date priority: published-online > created > issued > published-print
     online_date = None
+    exact_online_date = False
     for field in ("published-online", "created", "issued", "published-print"):
         dp = (item.get(field) or {}).get("date-parts")
         if dp and dp[0]:
             online_date = extract_date_from_parts(dp[0])
             if online_date:
+                exact_online_date = len(dp[0]) >= 3
                 break
 
     # Official publication year (may be next year for early-access/in-press papers)
@@ -433,6 +485,8 @@ def parse_crossref_item(item: dict[str, Any]) -> dict[str, Any]:
         "venue": venue,
         "issns": issns,
         "online_date": online_date,
+        "exact_online_date": exact_online_date,
+        "crossref_verified": True,
         "publication_year": pub_year,
         "authors": authors,
         "volume": volume,
@@ -563,6 +617,7 @@ def sync_publications(
     mock_json_path: Path | None = None,
     dry_run: bool = False,
     summary_out: Path | None = None,
+    result_json_out: Path | None = None,
 ) -> dict[str, Any]:
     pub_dir = repo_root / "_publications"
     homepage_path = repo_root / "_data" / "homepage.yml"
@@ -622,13 +677,16 @@ def sync_publications(
             # Enrich via Crossref (or use pre-enriched mock payload)
             enriched: dict[str, Any]
             if mock_json_path:
+                odate = cand.get("online_date") or cand.get("date") or datetime.utcnow().strftime("%Y-%m-%d")
                 enriched = {
                     "title": cand_title,
                     "doi": cand_doi,
                     "venue": cand.get("venue") or "",
                     "issns": cand.get("issns") or [],
-                    "online_date": cand.get("online_date") or cand.get("date") or datetime.utcnow().strftime("%Y-%m-%d"),
-                    "publication_year": cand.get("publication_year") or int((cand.get("online_date") or cand.get("date") or "2026")[:4]),
+                    "online_date": odate,
+                    "exact_online_date": bool(cand.get("exact_online_date", not odate.endswith("-01-01"))),
+                    "crossref_verified": bool(cand.get("crossref_verified", bool(cand_doi))),
+                    "publication_year": cand.get("publication_year") or int(odate[:4]),
                     "authors": cand.get("authors") or [],
                     "volume": cand.get("volume") or "",
                     "issue": cand.get("issue") or "",
@@ -650,6 +708,8 @@ def sync_publications(
                         "venue": cand.get("venue") or "",
                         "issns": [],
                         "online_date": cand.get("date") or datetime.utcnow().strftime("%Y-%m-%d"),
+                        "exact_online_date": False,
+                        "crossref_verified": False,
                         "publication_year": int((cand.get("date") or datetime.utcnow().strftime("%Y"))[:4]),
                         "authors": cand.get("authors") or [],
                         "volume": "",
@@ -669,6 +729,9 @@ def sync_publications(
                 continue
             if is_non_paper(final_title, enriched.get("crossref_type") or ""):
                 continue
+
+            # Borderline title similarity check (computed before adding this paper to existing_compacts)
+            max_sim = max_title_similarity(final_title, existing_compacts)
 
             # Lookup compiled venue metrics database (CAS 2025 + Xinrui 2026 + CCF 7th Edition)
             prefer_conf = enriched["category"] == "conferences"
@@ -713,6 +776,19 @@ def sync_publications(
             is_top, top_reasons = is_top_tier_venue(enriched["venue"], db_metrics)
             qualifies_rep = is_first_author and is_top and bool(final_doi)
 
+            high_conf, review_reasons = assess_confidence(
+                final_doi=final_doi,
+                crossref_verified=bool(enriched.get("crossref_verified")),
+                exact_online_date=bool(enriched.get("exact_online_date")),
+                authors=enriched["authors"],
+                venue=enriched["venue"],
+                category=enriched["category"],
+                db_metrics=db_metrics,
+                jcr=jcr,
+                impact_factor=impact_factor,
+                max_sim=max_sim,
+            )
+
             slug = slugify_title(final_title)
             target_file = pub_dir / f"{slug}.md"
             # Avoid filename collision
@@ -741,6 +817,8 @@ def sync_publications(
                 "is_first_author": is_first_author,
                 "qualifies_rep": qualifies_rep,
                 "top_reasons": top_reasons,
+                "high_confidence": high_conf,
+                "review_reasons": review_reasons,
             }
 
             md_content = render_publication_markdown(record)
@@ -760,8 +838,30 @@ def sync_publications(
     qualifying_dois = [r["doi"] for r in added_records if r["qualifies_rep"]]
     inserted_featured = update_homepage_yml(homepage_path, qualifying_dois, dry_run=dry_run)
 
-    # Build Markdown PR summary
-    summary_lines = [f"## 📚 Auto-Sync Publications Summary ({len(added_records)} new)", ""]
+    # Determine delivery mode: direct_push vs pull_request vs none
+    batch_review_reasons: list[str] = []
+    if not added_records:
+        sync_mode = "none"
+    else:
+        if len(added_records) > 3:
+            batch_review_reasons.append(f"单次新增 {len(added_records)} 篇论文（超过自动直推上限 3 篇），转 PR 人工确认")
+        for r in added_records:
+            if not r["high_confidence"]:
+                batch_review_reasons.append(f"{r['title'][:60]}: {'; '.join(r['review_reasons'])}")
+        sync_mode = "direct_push" if not batch_review_reasons else "pull_request"
+
+    mode_label = {
+        "none": "⏭️ No changes",
+        "direct_push": "🚀 High Confidence → Auto Direct Push to main",
+        "pull_request": "🔍 Needs Review → Pull Request",
+    }[sync_mode]
+
+    # Build Markdown summary
+    summary_lines = [
+        f"## 📚 Auto-Sync Publications Summary ({len(added_records)} new)",
+        f"**Mode:** {mode_label}",
+        "",
+    ]
     if not added_records:
         summary_lines.append("No new publications were detected from ORCID / Google Scholar.")
     else:
@@ -780,27 +880,41 @@ def sync_publications(
                 badges.append(f"IF {r['impact_factor']}")
             badge_str = " / ".join(badges) if badges else "Pending manual metrics"
             rep_tag = f" **[Representative: New — {', '.join(r['top_reasons'])}]**" if r["qualifies_rep"] else ""
+            conf_tag = "✅ 高置信" if r["high_confidence"] else f"⚠️ 需确认（{'; '.join(r['review_reasons'])}）"
             summary_lines.append(
                 f"- `{r['date']}` **{r['title']}** — *{r['venue']}* (`{badge_str}`){rep_tag}\n"
-                f"  - File: `_publications/{r['filename']}` | DOI: `{r['doi'] or 'N/A'}`"
+                f"  - File: `_publications/{r['filename']}` | DOI: `{r['doi'] or 'N/A'}` | {conf_tag}"
             )
-        summary_lines.extend([
-            "",
-            "### Manual Review Checklist before Merging",
-            "- [ ] Verify `impact_factor`, `jcr`, and `ei` for any newly added journal not previously on the site.",
-            "- [ ] Add `corresponding_author: true` or `code_url` if applicable.",
-            "- [ ] Add `esi_hot: true` / `esi_highly_cited: true` if later selected as ESI Hot / Highly Cited Paper.",
-            "- [ ] Confirm `new: true` flags under `_data/homepage.yml` → `representative_publications`.",
-        ])
+        if batch_review_reasons:
+            summary_lines.extend([
+                "",
+                "### Why Routed to Pull Request",
+                *[f"- {reason}" for reason in batch_review_reasons],
+                "",
+                "### Manual Review Checklist before Merging",
+                "- [ ] Verify `impact_factor`, `jcr`, and `ei` for any newly added journal not previously on the site.",
+                "- [ ] Add `corresponding_author: true` or `code_url` if applicable.",
+                "- [ ] Add `esi_hot: true` / `esi_highly_cited: true` if later selected as ESI Hot / Highly Cited Paper.",
+                "- [ ] Confirm `new: true` flags under `_data/homepage.yml` → `representative_publications`.",
+            ])
 
     summary_md = "\n".join(summary_lines) + "\n"
     if summary_out:
         summary_out.write_text(summary_md, encoding="utf-8")
 
-    return {
+    result_payload = {
+        "sync_mode": sync_mode,
         "added_count": len(added_records),
-        "added_records": added_records,
+        "high_confidence_count": sum(1 for r in added_records if r["high_confidence"]),
         "inserted_featured": inserted_featured,
+        "batch_review_reasons": batch_review_reasons,
+    }
+    if result_json_out:
+        result_json_out.write_text(json.dumps(result_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    return {
+        **result_payload,
+        "added_records": added_records,
         "summary_md": summary_md,
     }
 
@@ -811,7 +925,8 @@ def main() -> int:
     parser.add_argument("--db-path", default="", help="Path to venue_metrics.db (default: <repo>/data/venue_metrics.db)")
     parser.add_argument("--gs-json", default="", help="Optional path to gs_data.json from google-scholar-stats")
     parser.add_argument("--mock-json", default="", help="Optional mock candidates JSON for offline testing")
-    parser.add_argument("--summary-out", default="", help="Optional path to write Markdown PR summary")
+    parser.add_argument("--summary-out", default="", help="Optional path to write Markdown summary")
+    parser.add_argument("--result-json", default="", help="Optional path to write machine-readable sync_mode JSON")
     parser.add_argument("--dry-run", action="store_true", help="Run without writing files")
     args = parser.parse_args()
 
@@ -820,6 +935,7 @@ def main() -> int:
     gs_json = Path(args.gs_json).resolve() if args.gs_json else None
     mock_json = Path(args.mock_json).resolve() if args.mock_json else None
     summary_out = Path(args.summary_out).resolve() if args.summary_out else None
+    result_json_out = Path(args.result_json).resolve() if args.result_json else None
 
     result = sync_publications(
         repo_root=repo_root,
@@ -828,6 +944,7 @@ def main() -> int:
         mock_json_path=mock_json,
         dry_run=args.dry_run,
         summary_out=summary_out,
+        result_json_out=result_json_out,
     )
     print(result["summary_md"])
     return 0
