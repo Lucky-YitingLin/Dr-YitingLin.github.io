@@ -2,12 +2,12 @@ name: Sync New Publications (ORCID & Google Scholar)
 
 on:
   schedule:
-    # Weekly on Monday at 02:00 Beijing Time (Sunday 18:00 UTC)
-    - cron: '0 18 * * 0'
+    # Daily at 02:00 Beijing Time (18:00 UTC)
+    - cron: '0 18 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run only (do not open a Pull Request)'
+        description: 'Dry run only (do not open/update a Pull Request)'
         required: false
         default: 'false'
         type: choice
@@ -55,6 +55,12 @@ jobs:
           fi
           python3 publication_sync/sync_publications.py $ARGS
 
+          if [ -n "$(git status --porcelain _publications _data/homepage.yml)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish job summary
         if: always()
         run: |
@@ -62,8 +68,8 @@ jobs:
             cat /tmp/sync_summary.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Create Pull Request for new publications
-        if: github.event.inputs.dry_run != 'true'
+      - name: Create or update Pull Request for new publications
+        if: github.event.inputs.dry_run != 'true' && steps.sync.outputs.has_changes == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
