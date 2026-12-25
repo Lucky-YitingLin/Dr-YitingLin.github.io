@@ -16,6 +16,15 @@
   </ul>
 </div>
 
+{%- assign status_raw_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/data_status.json' -%}
+{%- assign status_cdn_url = 'https://cdn.jsdelivr.net/gh/' | append: site.repository | append: '@google-scholar-stats/data_status.json' -%}
+{%- if site.google_scholar_stats_use_cdn -%}
+  {%- assign status_primary_url = status_cdn_url -%}
+  {%- assign status_fallback_url = status_raw_url -%}
+{%- else -%}
+  {%- assign status_primary_url = status_raw_url -%}
+  {%- assign status_fallback_url = status_cdn_url -%}
+{%- endif -%}
 <div class="page__footer-copyright">
-  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }} &middot; {% if page.lang == "zh" %}最后更新：{% else %}Last updated {% endif %}{{ "now" | date: '%Y-%m-%d' }}
+  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }} &middot; {% if page.lang == "zh" %}页面更新：{% else %}Site updated {% endif %}{{ "now" | date: '%Y-%m-%d' }}<span id="footer-data-updated" hidden data-status-url="{{ status_primary_url | escape }}" data-status-fallback-url="{{ status_fallback_url | escape }}" data-lang="{{ page.lang | default: 'en' }}"> &middot; {% if page.lang == "zh" %}数据更新：{% else %}Data updated {% endif %}<span class="footer-data-updated__date"></span></span>
 </div>

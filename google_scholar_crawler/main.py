@@ -484,10 +484,52 @@ def update_orcid_reviews():
         return False
 
 
+def update_data_status(gs_ok, orcid_ok):
+    """Persist truthful last-updated dates (UTC+8) only for sources that actually updated."""
+    from datetime import timedelta, timezone
+
+    bj_today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+    status_path = os.path.join(RESULTS_DIR, "data_status.json")
+    status = {}
+    if os.path.exists(status_path):
+        try:
+            with open(status_path, "r", encoding="utf-8") as infile:
+                loaded = json.load(infile)
+                if isinstance(loaded, dict):
+                    status = loaded
+        except Exception:
+            status = {}
+
+    if gs_ok:
+        status["citations_updated"] = bj_today
+    elif not status.get("citations_updated"):
+        gs_path = os.path.join(RESULTS_DIR, "gs_data.json")
+        if os.path.exists(gs_path):
+            try:
+                with open(gs_path, "r", encoding="utf-8") as infile:
+                    gs_obj = json.load(infile)
+                    raw_u = str(gs_obj.get("updated") or "").strip()
+                    if len(raw_u) >= 10:
+                        status["citations_updated"] = raw_u[:10]
+            except Exception:
+                pass
+
+    if orcid_ok:
+        status["orcid_updated"] = bj_today
+
+    dates = [d for d in (status.get("citations_updated"), status.get("orcid_updated")) if d]
+    if dates:
+        status["last_updated"] = max(dates)
+        os.makedirs(RESULTS_DIR, exist_ok=True)
+        with open(status_path, "w", encoding="utf-8") as outfile:
+            json.dump(status, outfile, ensure_ascii=False, indent=2)
+
+
 def main():
     os.makedirs(RESULTS_DIR, exist_ok=True)
     gs_ok = update_google_scholar()
     orcid_ok = update_orcid_reviews()
+    update_data_status(gs_ok, orcid_ok)
     has_cached_gs = os.path.exists(os.path.join(RESULTS_DIR, "gs_data.json"))
 
     if not gs_ok and not orcid_ok and not has_cached_gs:

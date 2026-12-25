@@ -5,14 +5,34 @@
   }
 
   var badges = document.querySelectorAll('.publication-label--citations[data-scholar-title]');
-  if (!badges.length) {
+  var footerDataEl = document.getElementById('footer-data-updated');
+  if (!badges.length && !footerDataEl) {
     return;
   }
 
   var primaryUrl = scriptEl.getAttribute('data-scholar-url');
   var fallbackUrl = scriptEl.getAttribute('data-scholar-fallback-url');
-  if (!primaryUrl && !fallbackUrl) {
-    return;
+
+  function formatDateOnly(raw) {
+    if (!raw) {
+      return '';
+    }
+    var m = String(raw).match(/(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : '';
+  }
+
+  function renderFooterDataUpdated(dateStr, tooltip) {
+    if (!footerDataEl || !dateStr) {
+      return;
+    }
+    var dateNode = footerDataEl.querySelector('.footer-data-updated__date');
+    if (dateNode) {
+      dateNode.textContent = dateStr;
+    }
+    if (tooltip) {
+      footerDataEl.setAttribute('title', tooltip);
+    }
+    footerDataEl.hidden = false;
   }
 
   function normalizeTitle(title) {
@@ -24,7 +44,19 @@
   }
 
   function renderCitations(data) {
-    if (!data || !data.publications) {
+    if (!data) {
+      return;
+    }
+
+    // Fallback footer date from gs_data.json if data_status.json hasn't populated it yet
+    if (footerDataEl && footerDataEl.hidden && data.updated) {
+      var gsDate = formatDateOnly(data.updated);
+      if (gsDate) {
+        renderFooterDataUpdated(gsDate, '');
+      }
+    }
+
+    if (!badges.length || !data.publications) {
       return;
     }
 
@@ -76,17 +108,6 @@
   }
 
   var hourBucket = new Date().toISOString().slice(0, 13);
-  var cacheKey = 'gs_citations_v2_' + hourBucket;
-
-  try {
-    var cached = window.sessionStorage && window.sessionStorage.getItem(cacheKey);
-    if (cached) {
-      renderCitations(JSON.parse(cached));
-      return;
-    }
-  } catch (e) {
-    // Ignore storage errors (e.g. private browsing).
-  }
 
   function fetchJson(url) {
     var sep = url.indexOf('?') === -1 ? '?' : '&';
@@ -98,33 +119,69 @@
     });
   }
 
-  var urls = [];
-  if (primaryUrl) {
-    urls.push(primaryUrl);
-  }
-  if (fallbackUrl && fallbackUrl !== primaryUrl) {
-    urls.push(fallbackUrl);
-  }
-
-  function tryNext(index) {
-    if (index >= urls.length) {
-      return;
+  function fetchWithFallback(urls, storageKey, onSuccess) {
+    try {
+      var cached = window.sessionStorage && window.sessionStorage.getItem(storageKey);
+      if (cached) {
+        onSuccess(JSON.parse(cached));
+        return;
+      }
+    } catch (e) {
+      // Ignore storage errors (e.g. private browsing).
     }
-    fetchJson(urls[index])
-      .then(function (data) {
-        try {
-          if (window.sessionStorage) {
-            window.sessionStorage.setItem(cacheKey, JSON.stringify(data));
+
+    function tryNext(index) {
+      if (index >= urls.length) {
+        return;
+      }
+      fetchJson(urls[index])
+        .then(function (data) {
+          try {
+            if (window.sessionStorage) {
+              window.sessionStorage.setItem(storageKey, JSON.stringify(data));
+            }
+          } catch (e) {
+            // Ignore storage quota errors.
           }
-        } catch (e) {
-          // Ignore storage quota errors.
-        }
-        renderCitations(data);
-      })
-      .catch(function () {
-        tryNext(index + 1);
-      });
+          onSuccess(data);
+        })
+        .catch(function () {
+          tryNext(index + 1);
+        });
+    }
+
+    tryNext(0);
   }
 
-  tryNext(0);
+  // 1. Load live data_status.json for the footer "Data updated" timestamp
+  if (footerDataEl) {
+    var statusUrls = [];
+    var sPrimary = footerDataEl.getAttribute('data-status-url');
+    var sFallback = footerDataEl.getAttribute('data-status-fallback-url');
+    if (sPrimary) statusUrls.push(sPrimary);
+    if (sFallback && sFallback !== sPrimary) statusUrls.push(sFallback);
+    if (statusUrls.length) {
+      fetchWithFallback(statusUrls, 'gs_data_status_v1_' + hourBucket, function (status) {
+        var lastDate = formatDateOnly(status.last_updated || status.citations_updated || status.orcid_updated);
+        if (!lastDate) return;
+        var isZh = footerDataEl.getAttribute('data-lang') === 'zh';
+        var parts = [];
+        if (status.citations_updated) {
+          parts.push((isZh ? '引用数据：' : 'Citations: ') + formatDateOnly(status.citations_updated));
+        }
+        if (status.orcid_updated) {
+          parts.push((isZh ? '审稿记录：' : 'ORCID reviews: ') + formatDateOnly(status.orcid_updated));
+        }
+        renderFooterDataUpdated(lastDate, parts.join(' · '));
+      });
+    }
+  }
+
+  // 2. Load gs_data.json for per-paper citations (and fallback footer date)
+  var gsUrls = [];
+  if (primaryUrl) gsUrls.push(primaryUrl);
+  if (fallbackUrl && fallbackUrl !== primaryUrl) gsUrls.push(fallbackUrl);
+  if (gsUrls.length) {
+    fetchWithFallback(gsUrls, 'gs_citations_v2_' + hourBucket, renderCitations);
+  }
 })();
