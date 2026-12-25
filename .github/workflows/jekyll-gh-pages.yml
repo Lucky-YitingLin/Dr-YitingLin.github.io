@@ -1,10 +1,16 @@
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
+# Build and deploy Jekyll site to GitHub Pages
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
   # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
+
+  # Automatically rebuild when Sync New Publications direct-pushes new papers to main
+  workflow_run:
+    workflows: ["Sync New Publications (ORCID & Google Scholar)"]
+    types:
+      - completed
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -24,10 +30,11 @@ concurrency:
 jobs:
   # Build job
   build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll

@@ -2,7 +2,9 @@ name: Search Engine Push (IndexNow & Others)
 
 on:
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows:
+      - "pages build and deployment"
+      - "Deploy Jekyll with GitHub Pages dependencies preinstalled"
     types: [completed]
     branches: [main]
   workflow_dispatch:

@@ -75,8 +75,8 @@
     });
   }
 
-  var today = new Date().toISOString().slice(0, 10);
-  var cacheKey = 'gs_citations_v1_' + today;
+  var hourBucket = new Date().toISOString().slice(0, 13);
+  var cacheKey = 'gs_citations_v2_' + hourBucket;
 
   try {
     var cached = window.sessionStorage && window.sessionStorage.getItem(cacheKey);
@@ -90,7 +90,7 @@
 
   function fetchJson(url) {
     var sep = url.indexOf('?') === -1 ? '?' : '&';
-    return fetch(url + sep + 'd=' + today, { cache: 'default' }).then(function (res) {
+    return fetch(url + sep + 't=' + hourBucket, { cache: 'no-cache' }).then(function (res) {
       if (!res.ok) {
         throw new Error('HTTP ' + res.status);
       }
