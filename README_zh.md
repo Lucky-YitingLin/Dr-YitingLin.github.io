@@ -110,7 +110,7 @@ docker run --rm -p 4000:4000 -v "$PWD":/usr/src/app homepage
 - **站点构建部署（`jekyll-gh-pages.yml`）**：推送到 `main` 分支或手动触发（`workflow_dispatch`）时自动构建并发布至 GitHub Pages。
 - **引用与审稿数据更新（`google_scholar_crawler.yaml`）**：
   - 每日北京时间 **00:00（`0 16 * * *`）** 自动运行（硬超时 `10 分钟`），也支持手动触发并通过 `force_api` 开关按需立即启用 API 兜底。
-  - **智能分级抓取策略**：每天先尝试免费 `scholarly`（45 秒直连 → 60 秒 FreeProxies），通过 `google-scholar-stats` 分支中的 `gs_crawler_state.json` 记录连续失败天数；仅在**连续 2 天普通抓取失败**（或手动勾选 `force_api`）时才调用 **Scrapingdog**（或 **SerpApi**）接口，成功后自动清零计数。
+  - **智能分级抓取策略**：每天先尝试免费 `scholarly`（45 秒直连 → 60 秒 FreeProxies），通过 `google-scholar-stats` 分支中的 `gs_crawler_state.json` 记录连续失败天数；仅在**连续 6 天普通抓取失败**（或手动勾选 `force_api`）时才调用 **Scrapingdog**（或 **SerpApi**）接口，成功后自动清零计数。
   - 每次将 `gs_data.json`、`gs_data_shieldsio.json`、`gs_data_shieldsio_hindex.json`、`orcid_reviews.json` 与 `gs_crawler_state.json` 同步推送至 `google-scholar-stats` 分支。
 
 | Repository Secret | 是否必填 | 用途说明 |

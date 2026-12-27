@@ -11,7 +11,8 @@ import urllib.request
 
 RESULTS_DIR = "results"
 STATE_FILE = os.path.join(RESULTS_DIR, "gs_crawler_state.json")
-API_FALLBACK_THRESHOLD = 2
+# 6 consecutive normal-fetch failures -> ~5 API calls per 30-day month (matches Scrapingdog's 25 monthly free credits)
+API_FALLBACK_THRESHOLD = 6
 
 
 def gh_notice(msg):
@@ -57,9 +58,24 @@ def save_crawler_state(state):
 
 
 def fetch_json_url(url, headers=None, timeout=25):
-    req = urllib.request.Request(url, headers=headers or {})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    req_headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json",
+    }
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", errors="ignore").strip()[:200]
+        except Exception:
+            pass
+        detail = f"{exc} — {body}" if body else str(exc)
+        raise RuntimeError(detail) from exc
 
 
 def _extract_pub_id(art, fallback_index):
@@ -366,7 +382,7 @@ def update_google_scholar():
     failures = state.get("consecutive_normal_failures", 0) + 1
     state["consecutive_normal_failures"] = failures
 
-    # Step 2: Only call paid/quota API after 2 consecutive days of normal failure (or manual force_api)
+    # Step 2: Only call paid/quota API after 6 consecutive days of normal failure (or manual force_api)
     if failures < API_FALLBACK_THRESHOLD and not force_api:
         save_crawler_state(state)
         gh_warning(

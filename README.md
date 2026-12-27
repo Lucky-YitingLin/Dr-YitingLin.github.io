@@ -15,7 +15,7 @@ Built with **Jekyll** (based on Academic Pages / Minimal Mistakes), the site fea
   - **Experience (`/experience/` & `/zh/experience/`)**: Unified Working Experience, Research Experience, Programming Teaching, and Volunteering backed by `_data/teaching.yml` (with redirects from `/teaching/`).
   - **Talks & Conference Service (`/talks/` & `/zh/talks/`)**: Conference presentations & participation (including Inscrypt 2026 · SCIEN 2026) and color-tiered conference peer-review cards (`CCF-A`, `CCF-B`, `CCF-C`, `EI`, and others) backed by `_data/talks.yml`.
   - **Others (`/others/` & `/zh/others/`)**: Research interests, invention patents, and computer software copyrights backed by `_data/others.yml`.
-- **Resilient Google Scholar & ORCID Automation**: A scheduled GitHub Actions workflow runs daily at **00:00 Beijing Time (`16:00 UTC`)** with a 10-minute hard timeout, trying free `scholarly` (direct → FreeProxies) first and automatically falling back to **Scrapingdog** or **SerpApi** only after **2 consecutive days** of normal failure, while preserving cached stats and syncing ORCID peer reviews independently.
+- **Resilient Google Scholar & ORCID Automation**: A scheduled GitHub Actions workflow runs daily at **00:00 Beijing Time (`16:00 UTC`)** with a 10-minute hard timeout, trying free `scholarly` (direct → FreeProxies) first and automatically falling back to **Scrapingdog** or **SerpApi** only after **6 consecutive days** of normal failure, while preserving cached stats and syncing ORCID peer reviews independently.
 - **Technical SEO Ready**: Standard `<meta name="description">`, `<meta name="keywords">`, Open Graph metadata, bilingual `hreflang` (`en`, `zh-CN`, `x-default`), Schema.org `Person` & `WebSite` JSON-LD, single canonical `CNAME` (`www.yitinglin.top`), and `robots.txt` pointing to `sitemap.xml`.
 
 ## Repository Structure
@@ -110,7 +110,7 @@ docker run --rm -p 4000:4000 -v "$PWD":/usr/src/app homepage
 - **Deploy Jekyll (`jekyll-gh-pages.yml`)**: Automatically builds and deploys the site to GitHub Pages on pushes to `main` (or manual `workflow_dispatch`).
 - **Get Citation Data (`google_scholar_crawler.yaml`)**:
   - Runs **daily at 00:00 Beijing Time (`0 16 * * *`)** with `timeout-minutes: 10`, plus manual `workflow_dispatch` (with an optional `force_api` boolean input).
-  - **Smart Fallback Logic**: Always tries free `scholarly` (45s direct → 60s FreeProxies) first. Tracks consecutive normal failures in `gs_crawler_state.json` on the `google-scholar-stats` branch; only after **2 consecutive days** of normal failure (or `force_api: true`) does it call **Scrapingdog** (or **SerpApi**), then resets the counter on success.
+  - **Smart Fallback Logic**: Always tries free `scholarly` (45s direct → 60s FreeProxies) first. Tracks consecutive normal failures in `gs_crawler_state.json` on the `google-scholar-stats` branch; only after **6 consecutive days** of normal failure (or `force_api: true`) does it call **Scrapingdog** (or **SerpApi**), then resets the counter on success.
   - Publishes `gs_data.json`, `gs_data_shieldsio.json`, `gs_data_shieldsio_hindex.json`, `orcid_reviews.json`, and `gs_crawler_state.json` to the `google-scholar-stats` branch.
 
 | Repository Secret | Required | Purpose |
